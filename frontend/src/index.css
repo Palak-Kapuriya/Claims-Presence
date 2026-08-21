@@ -15,6 +15,18 @@ h3, h4 { color: #dfe8f4; margin: 8px 0 6px; }
 .muted { color: var(--muted); }
 .small { font-size: 11px; }
 
+.cold-start-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: #1a2a3f; border-bottom: 1px solid var(--accent);
+  color: var(--text); font-size: 12px; padding: 8px 16px;
+}
+.cold-start-banner span { flex: 1; }
+.cold-start-banner button {
+  background: transparent; border: none; color: var(--muted);
+  font-size: 16px; line-height: 1; padding: 0 4px; cursor: pointer;
+}
+.cold-start-banner button:hover { color: var(--text); border-color: transparent; }
+
 header {
   display: flex; align-items: center; gap: 20px;
   padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel);

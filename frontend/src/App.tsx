@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from "react";
+import ColdStartBanner from "./components/ColdStartBanner";
 import { openEvents, post, type PipelineEvent } from "./api";
 import FlowDiagram, { type AgentInfo } from "./components/FlowDiagram";
 import ReasoningPanel from "./components/ReasoningPanel";
@@ -84,6 +85,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <ColdStartBanner />
       <header>
         <h1>Claims Presence <span className="tag">agentic FNOL discovery prototype</span></h1>
         <nav>
