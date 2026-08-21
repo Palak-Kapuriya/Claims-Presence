@@ -1,0 +1,160 @@
+[
+  {
+    "id": "clear_motor_small",
+    "label": "Clear-cut minor motor claim",
+    "category": "clear_cut",
+    "first_message": "Hi, someone rear-ended my car at a red light yesterday near Parramatta. Policy POL-448291, Sarah Chen. Bumper and boot damage, repairer quoted about $4,200. It happened on 20 August 2026.",
+    "fnol": {
+      "policy_number": "POL-448291", "peril_type": "motor", "incident_date": "2026-08-20",
+      "location": "Parramatta NSW", "claimant_name": "Sarah Chen",
+      "damage_description": "Rear-ended at a red light; bumper crushed and boot lid misaligned, repairer quote in hand.",
+      "estimated_value": 4200
+    }
+  },
+  {
+    "id": "clear_hail",
+    "label": "Clear-cut hail damage",
+    "category": "clear_cut",
+    "first_message": "The hailstorm on Tuesday dented my car roof and bonnet and cracked the windscreen. Policy POL-771002, James Okafor, in Penrith. Panel beater says around $6,800. That was 18 August 2026.",
+    "fnol": {
+      "policy_number": "POL-771002", "peril_type": "hail", "incident_date": "2026-08-18",
+      "location": "Penrith NSW", "claimant_name": "James Okafor",
+      "damage_description": "Hailstorm dented roof and bonnet, cracked windscreen; panel beater quote obtained.",
+      "estimated_value": 6800
+    }
+  },
+  {
+    "id": "storm_roof",
+    "label": "Storm roof damage, moderate value",
+    "category": "disaster",
+    "first_message": "A storm ripped part of our roof off last night in Ballina. Water got into two bedrooms. Policy POL-302118, Maria Rossi. Builder's rough estimate is $38,000. Incident was 20 August 2026.",
+    "fnol": {
+      "policy_number": "POL-302118", "peril_type": "storm", "incident_date": "2026-08-20",
+      "location": "Ballina NSW", "claimant_name": "Maria Rossi",
+      "damage_description": "Storm tore off section of roof; water ingress damaged two bedrooms, ceilings and carpets.",
+      "estimated_value": 38000
+    }
+  },
+  {
+    "id": "flood_major",
+    "label": "Major flood loss, high value",
+    "category": "disaster",
+    "first_message": "Our house in Lismore flooded up to a metre inside during the river flooding on 15 August 2026. Policy POL-556700, Tom Nguyen. Everything on the ground floor is gone - I'd say $120,000 at least.",
+    "fnol": {
+      "policy_number": "POL-556700", "peril_type": "flood", "incident_date": "2026-08-15",
+      "location": "Lismore NSW", "claimant_name": "Tom Nguyen",
+      "damage_description": "River flooding inundated ground floor to ~1m; flooring, kitchen, furniture and appliances destroyed.",
+      "estimated_value": 120000
+    }
+  },
+  {
+    "id": "bushfire_total",
+    "label": "Bushfire shed loss",
+    "category": "disaster",
+    "first_message": "The bushfire that came through the Blue Mountains on 12 August 2026 destroyed our detached garage and everything in it. Policy POL-889454, Emily Watson, Blackheath. Roughly $55,000 including tools.",
+    "fnol": {
+      "policy_number": "POL-889454", "peril_type": "bushfire", "incident_date": "2026-08-12",
+      "location": "Blackheath NSW", "claimant_name": "Emily Watson",
+      "damage_description": "Bushfire destroyed detached garage and contents including trade tools and a ride-on mower.",
+      "estimated_value": 55000
+    }
+  },
+  {
+    "id": "ambiguous_vague",
+    "label": "Ambiguous - vague dates and damage",
+    "category": "ambiguous",
+    "first_message": "My car got damaged in that big storm a few weeks back, somewhere on the coast road. Policy POL-203991, Dan Murphy. Not sure what it'll cost, maybe ten grand?",
+    "fnol": {
+      "policy_number": "POL-203991", "peril_type": "storm", "incident_date": "2026-08-01",
+      "location": "Central Coast NSW (unspecified)", "claimant_name": "Dan Murphy",
+      "damage_description": "Storm damage to vehicle, details vague - claimant unsure of exact date, location and extent.",
+      "estimated_value": 10000,
+      "vague_fields": ["incident_date", "location", "damage_description", "estimated_value"]
+    }
+  },
+  {
+    "id": "ambiguous_water",
+    "label": "Ambiguous - unclear water source",
+    "category": "ambiguous",
+    "first_message": "There's water damage through my kitchen and lounge, noticed it after the rain on the weekend but honestly it might have been building for a while. Policy POL-660322, Priya Sharma, Newcastle. Maybe $15,000?",
+    "fnol": {
+      "policy_number": "POL-660322", "peril_type": "storm", "incident_date": "2026-08-16",
+      "location": "Newcastle NSW", "claimant_name": "Priya Sharma",
+      "damage_description": "Water damage in kitchen and lounge; unclear whether storm ingress or long-term leak.",
+      "estimated_value": 15000,
+      "vague_fields": ["peril_type", "incident_date"]
+    }
+  },
+  {
+    "id": "fraud_adjacent_theft",
+    "label": "Fraud-adjacent - vehicle theft, inconsistencies",
+    "category": "fraud_adjacent",
+    "first_message": "My car was stolen from outside my house two nights ago. Policy POL-118834, Rick Doyle, Liverpool. It's worth $45,000. I only insured it comprehensively last month. No, I didn't see anything and the street camera was apparently broken.",
+    "fnol": {
+      "policy_number": "POL-118834", "peril_type": "motor", "incident_date": "2026-08-19",
+      "location": "Liverpool NSW", "claimant_name": "Rick Doyle",
+      "damage_description": "Vehicle theft from street; comprehensive cover taken out one month prior; no witnesses, street camera reportedly broken, police report number not yet provided.",
+      "estimated_value": 45000
+    }
+  },
+  {
+    "id": "fraud_adjacent_fire",
+    "label": "Fraud-adjacent - contents fire, inflated list",
+    "category": "fraud_adjacent",
+    "first_message": "A small kitchen fire destroyed a lot of my electronics and designer items. Policy POL-905566, Lena Petrov, Bankstown, 17 August 2026. The list comes to about $60,000 - laptops, cameras, watches, handbags.",
+    "fnol": {
+      "policy_number": "POL-905566", "peril_type": "other", "incident_date": "2026-08-17",
+      "location": "Bankstown NSW", "claimant_name": "Lena Petrov",
+      "damage_description": "Small kitchen fire; claimed contents list of high-value electronics and designer goods appears large relative to the described fire extent; no receipts offered yet.",
+      "estimated_value": 60000
+    }
+  },
+  {
+    "id": "motor_injury",
+    "label": "Motor with injury - urgent",
+    "category": "clear_cut",
+    "first_message": "I was in a highway collision this morning on the M1, the other driver ran into my lane. My neck is sore and the car is undriveable. Policy POL-134579, Ahmed Hassan. Maybe $22,000 damage. 21 August 2026.",
+    "fnol": {
+      "policy_number": "POL-134579", "peril_type": "motor", "incident_date": "2026-08-21",
+      "location": "M1 Motorway NSW", "claimant_name": "Ahmed Hassan",
+      "damage_description": "Highway collision, other driver at fault; vehicle undriveable, claimant reports neck soreness - possible injury component.",
+      "estimated_value": 22000
+    }
+  },
+  {
+    "id": "storm_mismatch",
+    "label": "Storm claim with value mismatch",
+    "category": "ambiguous",
+    "first_message": "Hail broke one window and damaged some guttering at my place in Orange on 18 August 2026. Policy POL-702410, Grace Liu. I reckon it's about $40,000 all up.",
+    "fnol": {
+      "policy_number": "POL-702410", "peril_type": "hail", "incident_date": "2026-08-18",
+      "location": "Orange NSW", "claimant_name": "Grace Liu",
+      "damage_description": "One broken window and damaged guttering from hail; claimed amount appears high relative to described damage.",
+      "estimated_value": 40000
+    }
+  },
+  {
+    "id": "flood_smallbiz",
+    "label": "Flood - small business stock",
+    "category": "disaster",
+    "first_message": "Floodwater got into my shop storeroom in Windsor on 15 August 2026 and ruined stock. Policy POL-517263, Nick Kalogeropoulos. Stock value around $28,000.",
+    "fnol": {
+      "policy_number": "POL-517263", "peril_type": "flood", "incident_date": "2026-08-15",
+      "location": "Windsor NSW", "claimant_name": "Nick Kalogeropoulos",
+      "damage_description": "Flood ingress into shop storeroom; boxed stock on lower shelving ruined, stocktake list available.",
+      "estimated_value": 28000
+    }
+  },
+  {
+    "id": "minor_other",
+    "label": "Minor miscellaneous - fence impact",
+    "category": "clear_cut",
+    "first_message": "A delivery truck backed into my front fence yesterday and knocked over two panels. Policy POL-993817, Olivia Brown, Hobart. Fencer quoted $1,900. 20 August 2026.",
+    "fnol": {
+      "policy_number": "POL-993817", "peril_type": "other", "incident_date": "2026-08-20",
+      "location": "Hobart TAS", "claimant_name": "Olivia Brown",
+      "damage_description": "Third-party truck impact knocked over two fence panels; written repair quote obtained.",
+      "estimated_value": 1900
+    }
+  }
+]

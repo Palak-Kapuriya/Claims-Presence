@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+openai
+pandas
+python-dotenv
+httpx
+pytest
+sse-starlette
