@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from claims_triage.main import app
+from claims_triage.agents.specialists import document_agent
 from claims_triage.schemas import Claim, TriageResponse
 from claims_triage.supervisor import triage
 
@@ -13,6 +14,28 @@ FIXTURE = json.loads((Path(__file__).parents[1] / 'data/synthetic_claim.json').r
 
 def test_health():
     assert client.get('/health').json() == {'status': 'ok', 'mode': 'deterministic_stub'}
+
+
+@pytest.mark.parametrize('documents', [[], [{
+    'document_id': 'SYN-PHOTO-1', 'kind': 'photo',
+    'description': 'Invented damage photo',
+}]])
+def test_document_agent_flags_missing_invoice(documents):
+    result = document_agent(Claim(**{**FIXTURE, 'documents': documents}))
+    assert 'invoice_missing' in result.flags
+    assert ('documents_missing' in result.flags) == (not documents)
+
+
+def test_document_agent_accepts_invoice():
+    documents = [{
+        'document_id': 'SYN-INVOICE-1', 'kind': 'invoice',
+        'description': 'Invented repair invoice',
+    }]
+    claim = Claim(**{**FIXTURE, 'documents': documents})
+    assert 'invoice_missing' not in document_agent(claim).flags
+    response = triage(claim)
+    assert response.routing == 'human_review_required'
+    assert response.decision == 'not_made'
 
 
 @pytest.mark.parametrize('patch', [

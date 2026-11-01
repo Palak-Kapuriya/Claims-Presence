@@ -3,9 +3,15 @@ from claims_triage.schemas import AgentName, AgentResult, Claim
 
 
 def document_agent(claim: Claim) -> AgentResult:
+    flags = []
+    if not claim.documents:
+        flags.append("documents_missing")
+    if not any(doc.kind == "invoice" for doc in claim.documents):
+        flags.append("invoice_missing")
+
     return AgentResult(agent=AgentName.DOCUMENT, status="completed",
                        summary=f"Received {len(claim.documents)} document metadata entries; contents not verified.",
-                       flags=[] if claim.documents else ["documents_missing"])
+                       flags=flags)
 
 
 def policy_agent(claim: Claim) -> AgentResult:
