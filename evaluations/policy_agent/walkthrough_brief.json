@@ -1,0 +1,89 @@
+{
+  "synthetic_case": {
+    "id": "SYN-SPRINT5-WALKTHROUGH",
+    "brand": "chubb",
+    "event": "stolen_baggage",
+    "missing_invoice": true,
+    "missing_police": true
+  },
+  "policy_selection": {
+    "insurer_id": "chubb-au",
+    "product_id": "leisure-travel-single-trip",
+    "plan_id": "overseas-comprehensive",
+    "edition": "prepared-2025-10-30-cah-auctis-pds-1025"
+  },
+  "status": "completed",
+  "mode": "deterministic",
+  "support_status": "applicability_unresolved",
+  "fact_origins": {
+    "user_declared": 2,
+    "document_extracted": 4
+  },
+  "questions": [
+    {
+      "topic": "benefit",
+      "question": "baggage luggage personal effects loss theft benefit what is covered"
+    },
+    {
+      "topic": "condition",
+      "question": "baggage luggage personal effects loss theft conditions must evidence safeguards"
+    },
+    {
+      "topic": "exclusion",
+      "question": "baggage luggage personal effects loss theft exclusions unattended what is not covered"
+    },
+    {
+      "topic": "claims_evidence",
+      "question": "claims supporting evidence police reports receipts invoices documentation"
+    },
+    {
+      "topic": "limits_and_excess",
+      "question": "baggage luggage personal effects loss theft limits sub-limits excess schedule of benefits"
+    },
+    {
+      "topic": "general_exclusions",
+      "question": "general exclusions conditions applying to all policy benefits"
+    }
+  ],
+  "finding_categories": {
+    "possible_exclusion": 6,
+    "condition": 4,
+    "limits_and_excess": 2,
+    "potential_coverage": 1
+  },
+  "missing_information": [
+    "Successfully extracted invoice evidence is missing.",
+    "Successfully extracted police-report evidence is missing; relevance must be checked by a human."
+  ],
+  "brief_citation": {
+    "evidence_id": "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+    "insurer_id": "chubb-au",
+    "insurer_legal_name": "Chubb Insurance Australia Limited",
+    "product_id": "leisure-travel-single-trip",
+    "plan_id": "overseas-comprehensive",
+    "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+    "pds_id": "chubb-au-single-trip",
+    "document_id": "sha256:aee67585d9144f329624f8b658b05f8f5876c9b2fb3a3eec4e512371feb5ae76",
+    "document_sha256": "aee67585d9144f329624f8b658b05f8f5876c9b2fb3a3eec4e512371feb5ae76",
+    "document_title": "Chubb Travel Insurance Single Trip Product Disclosure Statement (PDS)",
+    "source_url": "https://edocs.chubbtravelinsurance.com/app/documents/alias/AUCTI_II_PW_EN_ST/download",
+    "source_acquisition": "official_download",
+    "remote_bytes_verified": true,
+    "page": 64,
+    "section": "What will I need to submit a claim online?",
+    "chunk_id": "5d808ae3744100aceaabb2aeda0dc76ad23d7e2a5b9b94ecab4b97e706f79cfa",
+    "start": 940,
+    "end": 1220,
+    "retrieval_rank": 1,
+    "bm25_rank": 2,
+    "semantic_rank": 6,
+    "fused_score": 0.03128054740957967,
+    "plan_applicability": "not_established"
+  },
+  "brief_quote": "4. Supporting documents. The documents reasonably required vary based on claim type, but may include",
+  "brief_quote_start": 940,
+  "brief_quote_end": 1040,
+  "requires_human_review": true,
+  "decision": "not_made",
+  "paid_api_calls": 0
+}

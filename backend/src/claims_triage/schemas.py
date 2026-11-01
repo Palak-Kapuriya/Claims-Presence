@@ -3,6 +3,7 @@ from enum import StrEnum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from claims_triage.documents.models import DocumentEvidence
+from claims_triage.policy.models import SelectionInput, PolicyAnalysis
 
 
 class Contract(BaseModel):
@@ -24,6 +25,7 @@ class Claim(Contract):
     incident_description: str = Field(min_length=10, max_length=5000)
     claimed_amount_aud: float = Field(gt=0, le=100000000, allow_inf_nan=False)
     documents: list[Document] = Field(default_factory=list, max_length=10)
+    policy_selection: SelectionInput | None = None
 
 
     @model_validator(mode="after")
@@ -80,6 +82,7 @@ class AgentResult(Contract):
     flags: list[str] = Field(default_factory=list)
     citations: list[PolicyCitation] = Field(default_factory=list)
     document_evidence: list[DocumentEvidence] = Field(default_factory=list)
+    policy_analysis: PolicyAnalysis | None = None
 
 
 class TriageResponse(Contract):

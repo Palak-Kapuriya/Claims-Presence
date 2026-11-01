@@ -217,3 +217,17 @@ See multi_insurer_rag.md for the selection diagram and API, and
 multi_insurer_sources.md for official provenance and failed source attempts.
 
 Cover-More upload completion uses hash-verified --source-file ingestion, explicit source provenance in selection/results and a source-specific heading profile. See covermore_upload.md; no interpretation integration or Sprint 5 changes.
+
+## Sprint 5 Policy specialist
+
+The existing graph is preserved: Document and History start independently; Policy
+consumes Document, Risk consumes Document+History, and Triage joins all four. Policy
+now runs `policy/agent.py` → `PolicyWorkflow`, with explicit staged state, selected
+hybrid retrieval, structured proposals and independent exact-citation validation.
+Risk remains an independent completeness check and does not consume Policy output.
+Triage receives the validated report and escalates abstentions/failures.
+
+Claim adds an optional backwards-compatible typed policy selection; AgentResult adds
+a typed policy analysis. No new graph or duplicate retrieval engine exists. Policy
+managed failures preserve their report and terminal trace. See [policy_agent.md](policy_agent.md)
+for architecture diagram, limits, optional LLM gates and security boundaries.

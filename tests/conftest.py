@@ -4,6 +4,8 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def offline_extractors(monkeypatch):
+    monkeypatch.setenv('POLICY_ANALYSIS_MODE', 'deterministic')
+    monkeypatch.setenv('POLICY_ENABLE_LIVE_ANALYSIS', 'false')
     monkeypatch.setenv('CLAIMS_EXTRACTOR', 'deterministic')
     monkeypatch.setenv('CLAIMS_ENABLE_LIVE_EXTRACTION', 'false')
     # No real SDK client may be constructed; fake-client injection remains allowed.

@@ -22,9 +22,8 @@ def document_agent(claim: Claim, extractor: Extractor | None = None) -> AgentRes
 
 
 def policy_agent(claim: Claim, document: AgentResult) -> AgentResult:
-    return AgentResult(agent=AgentName.POLICY, status="not_configured",
-                       summary="PDS retrieval unavailable; coverage has not been assessed.",
-                       flags=["policy_review_required", *document.flags])
+    from claims_triage.policy.agent import run_policy_agent
+    return run_policy_agent(claim, document)
 
 
 def history_agent(claim: Claim) -> AgentResult:
@@ -41,9 +40,14 @@ def risk_agent(claim: Claim, document: AgentResult, history: AgentResult) -> Age
 
 
 def triage_agent(claim: Claim, upstream: dict[str, AgentResult]) -> AgentResult:
+    policy = upstream['policy'].policy_analysis
+    policy_flags = []
+    if policy is not None:
+        policy_flags = ['policy_review_required']
+        if policy.status != 'completed': policy_flags.append('policy_abstention_escalation')
     return AgentResult(agent=AgentName.TRIAGE, status="completed",
                        summary="Refer to a human claims professional. No insurance decision made.",
-                       flags=["human_review_required"] + (
+                       flags=["human_review_required", *policy_flags] + (
                            ["specialist_error_escalation"] if any(
                                r.status in {"failed", "timed_out", "blocked"}
                                for r in upstream.values()) else []) + (

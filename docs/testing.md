@@ -327,3 +327,63 @@ edition or decision. Both real commands were also executed successfully.
 Full suite: **222 passed in 4.93s**, no failures/skips. Frontend TypeScript and
 production build passed. Paid API spending: **US$0**. No retrieval/index, original
 Allianz baseline or claim-routing changes; no Sprint 5 implementation.
+
+# Sprint 5: evidence-grounded Policy Agent
+
+Validated 2 November 2026 (Australia/Sydney). Full suite: **269 passed in 4.49s**,
+zero failures/skips, including all 222 starting cases. New Policy tests add 47 cases
+in `tests/test_policy_agent.py`: fact provenance, selection resolution, bounded
+query generation, exact identity/hash/page/span validation, structured findings,
+forged citations and unsupported proposals, missing/conflicting evidence, unavailable
+retrieval, unknown plans/editions, untrusted claim/PDS instructions, optional live
+gates, fake-client timeouts/refusals/malformed responses, persistent budget caps,
+API integration, LangGraph failure visibility, human review and no decision.
+Automated tests block network and real OpenAI clients; embeddings are deterministic
+test doubles. The actual local-model evaluation is separate from these unit tests.
+
+Frontend `npm run build` executes TypeScript `tsc --noEmit` and Vite production
+build. Both pass (28 modules). `pip check`: no broken requirements. `git diff --check`:
+passed. No additional dependencies were introduced. No browser-driven UI, live LLM,
+production load/security fuzzing or deployment checks were performed.
+
+## Separate Policy evaluation
+
+Reproduce with `.venv/bin/python -m evaluations.policy_agent.runner` after preparing
+registered indexes and cached local MiniLM artifacts. Inputs and actual outcomes:
+`evaluations/policy_agent/cases.json` and `results.json`. These do not alter any
+existing retrieval labels/results. Full licensed excerpts remain in ignored caches.
+
+34 synthetic cases cover all four brands (five event topics each) plus missing
+invoice/police reports, conflicting dates, wrong insurer/plan/edition, missing
+selection, uncertain plan applicability, exclusions, injection, outage, missing
+index, empty evidence and corrupted retrieved identity. Failure cases inject
+faults without modifying original caches. Source-anchor labels reference inspected
+registered canonical spans, not invented expected coverage decisions. No clinical,
+financial or coverage correctness labels are asserted.
+
+| Measured property | Actual result |
+| --- | --- |
+| Structured output validity | 34/34 (100%) |
+| Exact citation validity | 327/327 findings (100%) |
+| Correct selected identity | 34/34 (100%; no-citation abstentions are vacuous) |
+| Unsupported category/template/reference rate, mechanical | 0/327 (0%) |
+| Expected abstention/failure behaviour | 34/34 (100%) |
+| Human-review and no-decision invariant | 34/34 (100%) |
+| Abstentions / failures | 6 / 3 |
+| Related labelled source anchor retrieved | 12/21 (57.14%) |
+| Paid API calls / actual spending | 0 / US$0 |
+
+These are small curated integration/safety measurements, not production legal
+reasoning quality. The unsupported rate only checks allowed templates, wording
+cues and exact source correspondence; it does not establish semantic entailment,
+correct clause applicability or exhaustive exclusions. Retrieval misses 9/21
+related anchors and includes irrelevant sections. The graph walkthrough also
+retrieves some delay/cruise wording for suitcase theft; that remains explicitly
+unresolved evidence. Semantic policy interpretation and optional live model quality
+were not evaluated. The original Sprint 4 retrieval evaluations remain unchanged.
+
+The real graph walkthrough is `.venv/bin/python -m scripts.policy_walkthrough`.
+It verifies every returned citation and preserves human routing. A brief committed
+record is `evaluations/policy_agent/walkthrough_brief.json`; full output lives only
+in ignored `.cache/policy/walkthrough.json`. See policy_agent.md for the intentionally
+unfinished offset-boundary regression exercise.

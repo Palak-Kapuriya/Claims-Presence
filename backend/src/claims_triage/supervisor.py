@@ -59,7 +59,7 @@ async def history(claim, upstream):
 
 
 async def policy(claim, upstream):
-    return policy_agent(claim, upstream[AgentName.DOCUMENT])
+    return await asyncio.to_thread(policy_agent, claim, upstream[AgentName.DOCUMENT])
 
 
 async def risk(claim, upstream):
@@ -97,14 +97,18 @@ def specialist_node(name: AgentName, specialist: Specialist, policy: ExecutionPo
                 attempt_start = datetime.now(timezone.utc)
                 attempt_timer = perf_counter()
                 error_code = None
+                managed_failure = False
                 try:
                     # Copies prevent one specialist mutating shared state or sibling input.
                     result = await asyncio.wait_for(specialist(
                         state['claim'].model_copy(deep=True),
                         {key: value.model_copy(deep=True) for key, value in upstream.items()},
                     ), timeout=policy.timeout_seconds)
-                    if not isinstance(result, AgentResult) or result.agent != name or result.status not in {'completed', 'not_configured'}:
+                    managed_failure = (isinstance(result, AgentResult) and name == AgentName.POLICY
+                                       and result.policy_analysis is not None and result.status == 'failed')
+                    if not isinstance(result, AgentResult) or result.agent != name or (result.status not in {'completed', 'not_configured'} and not managed_failure):
                         raise ValueError('Invalid specialist result')
+                    if managed_failure: error_code = 'specialist_failure'
                 except TimeoutError:
                     result = safe_result(name, 'timed_out')
                     error_code = 'specialist_timeout'
@@ -117,7 +121,7 @@ def specialist_node(name: AgentName, specialist: Specialist, policy: ExecutionPo
                     started_at=attempt_start, ended_at=datetime.now(timezone.utc),
                     duration_ms=(perf_counter() - attempt_timer) * 1000,
                 ))
-                if error_code is None:
+                if error_code is None or managed_failure:
                     break
         trace = ExecutionTrace(
             agent=name, status=result.status, dependencies=list(dependencies),
@@ -145,7 +149,7 @@ def build_graph(specialists: dict[AgentName, Specialist] | None = None,
 
 
 # Ten PDF parses have individual 3-second hard deadlines; do not retry this read-only batch.
-graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1)})
+graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1), AgentName.POLICY: ExecutionPolicy(30, 1)})
 
 
 async def atriage(claim: Claim, workflow=None) -> TriageResponse:

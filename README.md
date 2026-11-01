@@ -62,7 +62,7 @@ persistence, OCR, policy interpretation, history integrations,
 durable tracing, and deployment hardening are not implemented. Documents support bounded UTF-8 text and text-based PDF parsing with validated
 source references. Parsed evidence cannot establish authenticity, coverage or fraud.
 Execution traces are returned per request; they are not persisted.
-Sprint 4 adds retrieval only; Sprint 5 has not started.
+Sprint 4 adds retrieval only; Historical Sprint 4 status; Sprint 5 integration is described below.
 
 
 ## Synthetic travel documents (Sprint 3)
@@ -120,7 +120,7 @@ See [docs/rag.md](docs/rag.md) for architecture, limits, the real retrieval
 walkthrough, code explanations and your unfinished exercise. Final 12-query
 Recall@5: BM25 0.8333, semantic 0.7083, hybrid 0.8333. Detailed actual results and
 limitations: [docs/retrieval_evaluation.md](docs/retrieval_evaluation.md).
-Sprint 5 has not started.
+Historical Sprint 4 status; Sprint 5 integration is described below.
 
 ## Sprint 4B: explicit multi-insurer selection
 
@@ -148,7 +148,7 @@ not established; no plan-column interpretation or customer policy inference occu
 The original Allianz 12-query files/index remain unchanged. Per-edition retrieval
 metrics are in [retrieval evaluation](docs/retrieval_evaluation.md). Full text,
 PDFs and model artifacts remain local-only. Actual paid API spend: US$0.
-Sprint 4B only; Sprint 5 has not started.
+Sprint 4B only; Historical Sprint 4 status; Sprint 5 integration is described below.
 
 Cover-More upload completion: [source/provenance, reproduction and evaluation](docs/covermore_upload.md). The six registered document editions now cover all four target brands; Business/Corporate remain outside the leisure corpus.
 
@@ -158,3 +158,17 @@ Read-only plan discovery (no index/model/PDF loading or policy selection):
 ```sh
 .venv/bin/python -m rag policy-list-plans --insurer-id chubb-au --product-id leisure-travel-single-trip
 ```
+
+## Sprint 5: evidence-grounded Policy Agent
+
+Explicit `policy_selection` (insurer_id, product_id, plan_id, edition) now reaches
+the Policy specialist through the existing graph. Deterministic analysis validates
+Document facts, asks six bounded retrieval questions, uses the existing isolated
+hybrid engine, verifies exact citations and returns typed findings and uncertainties.
+Missing/invalid selections abstain visibly. Every result still requires human review
+and `decision=not_made`. The frontend exposes explicit selection and verified findings.
+
+See [Policy workflow, real walkthrough, optional gates and learning exercise](docs/policy_agent.md)
+and [actual test/evaluation results](docs/testing.md). No paid inference was used.
+Optional LLM assistance is disabled by default and restricted to validated evidence
+classification; it cannot select policies or make claim decisions. Sprint 6 is not implemented.
