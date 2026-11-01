@@ -150,3 +150,22 @@ No real claim data or paid API calls. No automatic approval/rejection. No durabl
 human queue, persistence, auth, real parsing, policy retrieval, history connection,
 production observability or deployment hardening. No browser automation suite.
 Sprint 3 has not started.
+
+## Completed multiple-invoice exercise
+
+Document Agent now counts invoice metadata deterministically:
+
+```python
+invoice_count = sum(doc.kind == "invoice" for doc in claim.documents)
+if invoice_count == 0:
+    flags.append("invoice_missing")
+elif invoice_count > 1:
+    flags.append("multiple_invoices_supplied")
+```
+
+The comparison yields True for each invoice and False for every other document.
+Python's sum counts True as 1 and False as 0. Zero invoices produces the existing
+missing flag; one produces neither invoice flag; two or more produces the multiple
+flag. Policy receives it through the existing document-result dependency, without
+recounting or using a model. This counts supplied entries, not unique verified
+invoices, and does not imply fraud, authenticity, coverage or a claim decision.

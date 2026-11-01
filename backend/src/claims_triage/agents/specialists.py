@@ -6,8 +6,11 @@ def document_agent(claim: Claim) -> AgentResult:
     flags = []
     if not claim.documents:
         flags.append("documents_missing")
-    if not any(doc.kind == "invoice" for doc in claim.documents):
+    invoice_count = sum(doc.kind == "invoice" for doc in claim.documents)
+    if invoice_count == 0:
         flags.append("invoice_missing")
+    elif invoice_count > 1:
+        flags.append("multiple_invoices_supplied")
 
     return AgentResult(agent=AgentName.DOCUMENT, status="completed",
                        summary=f"Received {len(claim.documents)} document metadata entries; contents not verified.",

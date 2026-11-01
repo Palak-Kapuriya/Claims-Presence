@@ -86,3 +86,14 @@ termination of arbitrary blocking code.
 against `data/synthetic_claim.json`. It records all five terminal agent statuses,
 one attempt each, explicit dependencies and UTC timestamps. Policy and History
 report not_configured as intended. No trace text contains claim content.
+
+## Completed multiple-invoice exercise
+
+`test_multiple_invoices_flag_and_policy_propagation[zero]`, `[one]`, and `[two]`
+all pass. Each case includes a photo to verify that non-invoice documents are not
+counted. Assertions cover direct Document output, graph output, flag propagation
+to Policy, absence of duplicate flags, preservation of invoice_missing and the
+human-review/no-decision response.
+
+Full suite: **50 passed**, no failures or skips. Frontend TypeScript check and
+production build also passed. Existing invoice_missing tests remain passing.

@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from claims_triage.main import app
+from claims_triage.agents.specialists import document_agent
 from claims_triage.schemas import AgentName, AgentResult, Claim
 from claims_triage.supervisor import (
     DEFAULT_SPECIALISTS, DEPENDENCIES, ORDER, ExecutionPolicy,
@@ -13,6 +14,29 @@ from claims_triage.supervisor import (
 )
 
 FIXTURE = json.loads((Path(__file__).parents[1] / 'data/synthetic_claim.json').read_text())
+
+
+@pytest.mark.parametrize('invoice_count', [0, 1, 2], ids=['zero', 'one', 'two'])
+def test_multiple_invoices_flag_and_policy_propagation(invoice_count):
+    documents = [{
+        'document_id': 'SYN-PHOTO', 'kind': 'photo',
+        'description': 'Invented damage photo',
+    }] + [{
+        'document_id': f'SYN-INVOICE-{number}', 'kind': 'invoice',
+        'description': 'Invented repair invoice',
+    } for number in range(invoice_count)]
+    claim = Claim(**{**FIXTURE, 'documents': documents})
+    direct_result = document_agent(claim)
+    response = triage(claim)
+    results = {result.agent: result for result in response.agent_results}
+
+    assert results[AgentName.DOCUMENT] == direct_result
+    for result in [direct_result, results[AgentName.POLICY]]:
+        assert ('multiple_invoices_supplied' in result.flags) == (invoice_count > 1)
+        assert ('invoice_missing' in result.flags) == (invoice_count == 0)
+        assert len(result.flags) == len(set(result.flags))
+    assert response.routing == 'human_review_required'
+    assert response.decision == 'not_made'
 
 
 def test_reducer_is_order_independent_idempotent_and_detects_conflicts():
