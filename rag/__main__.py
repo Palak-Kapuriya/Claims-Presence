@@ -14,7 +14,7 @@ CACHE = Path('.cache/rag')
 
 def main():
     parser = argparse.ArgumentParser(description='Version-isolated PDS evidence retrieval; no coverage decisions')
-    parser.add_argument('command', choices=['ingest', 'model-download', 'embed', 'search', 'evaluate', 'policy-search', 'policy-ingest', 'policy-embed', 'policy-evaluate'])
+    parser.add_argument('command', choices=['ingest', 'model-download', 'embed', 'search', 'evaluate', 'policy-search', 'policy-ingest', 'policy-embed', 'policy-evaluate', 'policy-list-plans'])
     parser.add_argument('--pds-id')
     parser.add_argument('--edition')
     parser.add_argument('--insurer-id')
@@ -31,6 +31,16 @@ def main():
     args = parser.parse_args()
     if args.source_file is not None and args.command not in {'ingest', 'policy-ingest'}:
         parser.error('--source-file is only valid for ingestion')
+    if args.command == 'policy-list-plans':
+        if any([args.pds_id, args.plan_id, args.edition, args.query]):
+            parser.error('policy-list-plans uses insurer/product only; it does not select a policy or accept a query')
+        from rag.selection import list_plans
+        try:
+            plans = list_plans(args.insurer_id, args.product_id)
+        except RagError as exc:
+            parser.error(str(exc))
+        print(json.dumps(plans, indent=2))
+        return
     if args.command in {'search', 'policy-search'}:
         if not 1 <= args.candidate_k <= 100 or args.candidate_k < args.top_k:
             parser.error('--candidate-k must be 1–100 and at least --top-k')

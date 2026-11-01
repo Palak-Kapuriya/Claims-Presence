@@ -306,3 +306,74 @@ def test_uploaded_source_cannot_drop_provenance_through_legacy_cli(monkeypatch,c
     with pytest.raises(SystemExit) as error:cli.main()
     assert error.value.code==2
     assert 'policy-search' in capsys.readouterr().err
+
+
+@pytest.mark.parametrize('insurer,product,expected',[
+    ('chubb-au','leisure-travel-single-trip',{
+        'overseas-essential','overseas-comprehensive','overseas-prestige','domestic'}),
+    ('covermore-au','travel',{
+        'international-basic','international-comprehensive','international-comprehensive-plus',
+        'domestic-basic','domestic-comprehensive','domestic-comprehensive-plus','inbound'}),
+])
+def test_list_plans_cli_is_catalogue_only(insurer,product,expected,monkeypatch,capsys):
+    import rag.__main__ as cli
+    import rag.service as service
+    import rag.semantic as semantic
+    def prohibited(*args,**kwargs):
+        pytest.fail('Plan listing must not load an index, model or selected policy')
+    monkeypatch.setattr(cli,'load_index',prohibited)
+    monkeypatch.setattr(cli,'ingest',prohibited)
+    monkeypatch.setattr(service,'open_selected',prohibited)
+    monkeypatch.setattr(semantic,'MiniLM',prohibited)
+    monkeypatch.setattr('sys.argv',['rag','policy-list-plans','--insurer-id',insurer,'--product-id',product])
+    cli.main()
+    result=json.loads(capsys.readouterr().out)
+    assert {p['plan_id'] for p in result['plans']}==expected
+    assert all(p['name'] for p in result['plans'])
+    assert result['scope']=='catalogue_only'
+    assert result['plan_applicability']=='not_established'
+    assert 'plan_id' not in result and 'edition' not in result and 'decision' not in result
+    if insurer=='covermore-au':
+        assert result['source_editions'][0]['source_acquisition']=='user_upload'
+        assert result['source_editions'][0]['remote_bytes_verified'] is False
+
+
+@pytest.mark.parametrize('insurer,product',[
+    (None,'travel'),('chubb-au',None),('unknown','travel'),('chubb-au','unknown'),
+])
+def test_list_plans_missing_or_unknown_identifiers(insurer,product,monkeypatch,capsys):
+    import rag.__main__ as cli
+    arguments=['rag','policy-list-plans']
+    if insurer:arguments+=['--insurer-id',insurer]
+    if product:arguments+=['--product-id',product]
+    monkeypatch.setattr('sys.argv',arguments)
+    with pytest.raises(SystemExit) as error:cli.main()
+    assert error.value.code==2
+    assert capsys.readouterr().err
+
+
+def test_list_plans_unavailable_product_is_not_guessed(tmp_path):
+    from rag.selection import CATALOG,list_plans
+    data=json.loads(CATALOG.read_text());insurer=data['insurers'][0]
+    insurer.update(availability='unavailable',unavailable_reason='Synthetic unavailable source',products=[])
+    path=tmp_path/'catalog.json';path.write_text(json.dumps(data))
+    with pytest.raises(RagError,match='unavailable'):
+        list_plans(insurer['insurer_id'],'travel',catalog_path=path)
+
+
+def test_list_plans_does_not_pick_latest_nib_edition():
+    from rag.selection import list_plans
+    result=list_plans('nib-travel-au','international-travel')
+    assert len(result['plans'])==3
+    assert {e['edition'] for e in result['source_editions']}=={N[3],N_OLD[3]}
+    assert 'edition' not in result
+
+
+@pytest.mark.parametrize('flag,value',[('--edition',C[3]),('--plan-id',C[2]),('--query','baggage')])
+def test_list_plans_rejects_policy_selection_and_query(flag,value,monkeypatch,capsys):
+    import rag.__main__ as cli
+    monkeypatch.setattr('sys.argv',['rag','policy-list-plans','--insurer-id',C[0],
+                                   '--product-id',C[1],flag,value])
+    with pytest.raises(SystemExit) as error:cli.main()
+    assert error.value.code==2
+    assert 'does not select a policy' in capsys.readouterr().err

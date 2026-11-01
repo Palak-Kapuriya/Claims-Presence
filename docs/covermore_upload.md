@@ -111,6 +111,5 @@ Issue 21 (CMB). Corporate upload: 52 pages, prepared 25 November 2025, effective
 but not registered/indexed/evaluated in this leisure-travel addition.
 
 Paid API spending: US$0. No intelligent policy interpretation, claim decision,
-plan-column filtering or Sprint 5 work. The unfinished policy-list-plans exercise
-remains unimplemented; add tests for Chubb's four and Cover-More's seven plans,
-plus unknown-product rejection, without loading models/indexes.
+plan-column filtering or Sprint 5 work. The policy-list-plans exercise is now completed: it lists Chubb's four and
+Cover-More's seven plans, rejects unknown products and does not load models/indexes.

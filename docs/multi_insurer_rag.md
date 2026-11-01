@@ -174,14 +174,30 @@ Allianz evaluations/example_citation.json (preserved), Chubb
 All were independently sliced from the appropriate canonical page and checked
 inside the retrieved parent chunk. Full citations are evidence only.
 
-## Your ONE unfinished exercise
+## Completed plan-listing exercise
 
-Add a read-only `policy-list-plans` command requiring insurer ID and product ID.
-It should list verified plan IDs/names without loading a PDF, model or index.
-Unknown products should fail clearly. Add tests for Chubb's four plans
-and Cover-More's seven plans, plus unknown-product rejection. Start with load_catalog/resolve_policy
-in rag/selection.py and argparse handling in rag/__main__.py. Do not infer an edition
-or customer policy, and do not change retrieval. This command is NOT implemented.
+The read-only command lists registered plan IDs/names for an explicitly named
+insurer/product, without choosing a customer policy or edition:
+
+```sh
+.venv/bin/python -m rag policy-list-plans --insurer-id chubb-au --product-id leisure-travel-single-trip
+.venv/bin/python -m rag policy-list-plans --insurer-id covermore-au --product-id travel
+```
+
+It returns Chubb's four plans and Cover-More's seven plans. `resolve_product`
+validates required IDs and catalogue availability; `list_plans` keeps only plans
+bound to registered source editions and returns a stable ID-sorted list. The CLI
+prints JSON and returns before retrieval/index/model loading. The output declares
+scope=catalogue_only and plan_applicability=not_established; source edition metadata
+preserves Cover-More's upload provenance. Multiple nib editions are listed as
+source context, never collapsed into a guessed latest edition.
+
+Unknown/missing identifiers and unavailable catalogue entries fail clearly.
+--edition, --plan-id, --pds-id and --query are rejected for this command: listing
+is not selection or retrieval. PDF ingestion is not invoked and no state is written.
+Tests prove no index/model/ingestion calls and cover both plan counts, input errors,
+unavailable fixtures, edition non-selection and provenance. Actual full suite:
+222 passed; TypeScript and frontend build passed. Paid API spend: US$0.
 
 ## Three interview questions
 

@@ -314,3 +314,16 @@ verified. Source provenance is returned explicitly on selected results. Original
 full text, indexes and vectors stay ignored/local-only; reproduction requires a
 matching original provided by the user. No redistribution permission established,
 no live LLM inference, no commercial-product expansion and no Sprint 5 work.
+
+## Completed read-only plan-listing exercise
+
+Eleven cases added: two real catalogue CLI plan lists (Chubb four/Cover-More seven),
+four missing/unknown identifier cases, a synthetic unavailable-source case, nib
+multiple-edition non-selection, and three forbidden selection/query arguments.
+Tests replace index loading, model construction, selected retrieval and ingestion
+with failure spies. Output preserves upload provenance and never selects a plan,
+edition or decision. Both real commands were also executed successfully.
+
+Full suite: **222 passed in 4.93s**, no failures/skips. Frontend TypeScript and
+production build passed. Paid API spending: **US$0**. No retrieval/index, original
+Allianz baseline or claim-routing changes; no Sprint 5 implementation.

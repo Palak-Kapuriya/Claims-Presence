@@ -140,7 +140,7 @@ verified because the URL returns HTTP 403. No fictional edition was substituted.
 
 Use policy-ingest, policy-embed and policy-evaluate with the same explicit fields.
 See [multi-insurer RAG](docs/multi_insurer_rag.md) for every product/edition, the
-selection-first API, evidence-only comparison and your unfinished exercise.
+selection-first API, evidence-only comparison and completed plan-listing exercise.
 [Source register](docs/multi_insurer_sources.md) documents verified dates, hashes,
 plans and limitations. Plan context is validated, but passage applicability is
 not established; no plan-column interpretation or customer policy inference occurs.
@@ -151,3 +151,10 @@ PDFs and model artifacts remain local-only. Actual paid API spend: US$0.
 Sprint 4B only; Sprint 5 has not started.
 
 Cover-More upload completion: [source/provenance, reproduction and evaluation](docs/covermore_upload.md). The six registered document editions now cover all four target brands; Business/Corporate remain outside the leisure corpus.
+
+
+Read-only plan discovery (no index/model/PDF loading or policy selection):
+
+```sh
+.venv/bin/python -m rag policy-list-plans --insurer-id chubb-au --product-id leisure-travel-single-trip
+```

@@ -105,11 +105,10 @@ def load_catalog(path: Path = CATALOG, registry_path: Path = REGISTRY) -> Catalo
         raise RagError('Invalid or missing policy catalogue') from exc
 
 
-def resolve_policy(insurer_id: str | None, product_id: str | None,
-                   plan_id: str | None, edition: str | None,
-                   catalog_path: Path = CATALOG, registry_path: Path = REGISTRY) -> PolicySelection:
-    if any(not isinstance(v, str) or not v.strip() for v in [insurer_id, product_id, plan_id, edition]):
-        raise RagError('Explicit insurer, product, plan and edition are required')
+def resolve_product(insurer_id: str | None, product_id: str | None,
+                    catalog_path: Path = CATALOG, registry_path: Path = REGISTRY) -> tuple[Insurer, Product]:
+    if any(not isinstance(v, str) or not v.strip() for v in [insurer_id, product_id]):
+        raise RagError('Explicit insurer and product are required')
     catalog = load_catalog(catalog_path, registry_path)
     insurers = [i for i in catalog.insurers if i.insurer_id == insurer_id]
     if len(insurers) != 1:
@@ -120,7 +119,36 @@ def resolve_policy(insurer_id: str | None, product_id: str | None,
     products = [p for p in insurer.products if p.product_id == product_id]
     if len(products) != 1:
         raise RagError('Unknown or ambiguous product')
-    product = products[0]
+    return insurer, products[0]
+
+
+def list_plans(insurer_id: str | None, product_id: str | None,
+               catalog_path: Path = CATALOG, registry_path: Path = REGISTRY) -> dict:
+    insurer, product = resolve_product(insurer_id, product_id, catalog_path, registry_path)
+    registered = {plan_id for binding in product.editions for plan_id in binding.plan_ids}
+    if not registered:
+        raise RagError('No registered plan evidence for this product')
+    return {
+        'insurer_id': insurer.insurer_id, 'insurer_name': insurer.name,
+        'insurer_legal_name': insurer.legal_name,
+        'product_id': product.product_id, 'product_name': product.name,
+        'scope': 'catalogue_only', 'plan_applicability': 'not_established',
+        'plans': [p.model_dump() for p in sorted(product.plans, key=lambda p: p.plan_id)
+                  if p.plan_id in registered],
+        'source_editions': [
+            {'edition': e.edition, 'source_acquisition': e.source_acquisition,
+             'remote_bytes_verified': e.remote_bytes_verified}
+            for e in sorted(product.editions, key=lambda e: e.edition)
+        ],
+    }
+
+
+def resolve_policy(insurer_id: str | None, product_id: str | None,
+                   plan_id: str | None, edition: str | None,
+                   catalog_path: Path = CATALOG, registry_path: Path = REGISTRY) -> PolicySelection:
+    if any(not isinstance(v, str) or not v.strip() for v in [insurer_id, product_id, plan_id, edition]):
+        raise RagError('Explicit insurer, product, plan and edition are required')
+    insurer, product = resolve_product(insurer_id, product_id, catalog_path, registry_path)
     editions = [e for e in product.editions if e.edition == edition]
     if len(editions) != 1:
         raise RagError('Unknown or ambiguous edition')
