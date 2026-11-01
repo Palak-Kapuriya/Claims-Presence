@@ -1,0 +1,8 @@
+# Development instructions
+Use the existing isolated checkout; do not create worktrees unless requested.
+Work on build/australian-claims-ai; never modify main or archive/claims-presence-v1.
+Use synthetic data only. Never add credentials or make paid model calls.
+No automatic claim approval or rejection. All outputs require human review.
+Specialists live in backend/src/claims_triage/agents; supervisor.py owns orchestration.
+Run .venv/bin/python -m pytest tests and npm run build in frontend before committing.
+Do not start Sprint 2 without explicit instruction.

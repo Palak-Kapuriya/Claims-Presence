@@ -1,0 +1,32 @@
+"""Deterministic specialists; no tools, models, or external requests."""
+from claims_triage.schemas import AgentName, AgentResult, Claim
+
+
+def document_agent(claim: Claim) -> AgentResult:
+    return AgentResult(agent=AgentName.DOCUMENT, status="completed",
+                       summary=f"Received {len(claim.documents)} document metadata entries; contents not verified.",
+                       flags=[] if claim.documents else ["documents_missing"])
+
+
+def policy_agent(claim: Claim) -> AgentResult:
+    return AgentResult(agent=AgentName.POLICY, status="not_configured",
+                       summary="PDS retrieval unavailable; coverage has not been assessed.",
+                       flags=["policy_review_required"])
+
+
+def history_agent(claim: Claim) -> AgentResult:
+    return AgentResult(agent=AgentName.HISTORY, status="not_configured",
+                       summary="No claims history connected; history is unknown.",
+                       flags=["history_unknown"])
+
+
+def risk_agent(claim: Claim) -> AgentResult:
+    return AgentResult(agent=AgentName.RISK, status="completed",
+                       summary="Stub checks input completeness only; no fraud or coverage inference.",
+                       flags=[] if claim.documents else ["supporting_evidence_required"])
+
+
+def triage_agent(claim: Claim) -> AgentResult:
+    return AgentResult(agent=AgentName.TRIAGE, status="completed",
+                       summary="Refer to a human claims professional. No insurance decision made.",
+                       flags=["human_review_required"])
