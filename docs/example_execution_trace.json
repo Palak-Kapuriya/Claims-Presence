@@ -1,0 +1,102 @@
+[
+  {
+    "agent": "document",
+    "status": "completed",
+    "dependencies": [],
+    "started_at": "2026-11-01T11:02:38.139308Z",
+    "ended_at": "2026-11-01T11:02:38.139385Z",
+    "duration_ms": 0.07646500012015167,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "completed",
+        "error_code": null,
+        "started_at": "2026-11-01T11:02:38.139312Z",
+        "ended_at": "2026-11-01T11:02:38.139374Z",
+        "duration_ms": 0.06181300000207557
+      }
+    ]
+  },
+  {
+    "agent": "policy",
+    "status": "not_configured",
+    "dependencies": [
+      "document"
+    ],
+    "started_at": "2026-11-01T11:02:38.140031Z",
+    "ended_at": "2026-11-01T11:02:38.140079Z",
+    "duration_ms": 0.04776199989464658,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "not_configured",
+        "error_code": null,
+        "started_at": "2026-11-01T11:02:38.140034Z",
+        "ended_at": "2026-11-01T11:02:38.140074Z",
+        "duration_ms": 0.03951999997298117
+      }
+    ]
+  },
+  {
+    "agent": "history",
+    "status": "not_configured",
+    "dependencies": [],
+    "started_at": "2026-11-01T11:02:38.139399Z",
+    "ended_at": "2026-11-01T11:02:38.139433Z",
+    "duration_ms": 0.03401100002520252,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "not_configured",
+        "error_code": null,
+        "started_at": "2026-11-01T11:02:38.139402Z",
+        "ended_at": "2026-11-01T11:02:38.139428Z",
+        "duration_ms": 0.026050000087707303
+      }
+    ]
+  },
+  {
+    "agent": "risk",
+    "status": "completed",
+    "dependencies": [
+      "document",
+      "history"
+    ],
+    "started_at": "2026-11-01T11:02:38.140088Z",
+    "ended_at": "2026-11-01T11:02:38.140128Z",
+    "duration_ms": 0.039088999983505346,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "completed",
+        "error_code": null,
+        "started_at": "2026-11-01T11:02:38.140091Z",
+        "ended_at": "2026-11-01T11:02:38.140124Z",
+        "duration_ms": 0.033390999988114345
+      }
+    ]
+  },
+  {
+    "agent": "triage",
+    "status": "completed",
+    "dependencies": [
+      "document",
+      "policy",
+      "history",
+      "risk"
+    ],
+    "started_at": "2026-11-01T11:02:38.140447Z",
+    "ended_at": "2026-11-01T11:02:38.140509Z",
+    "duration_ms": 0.061431999938577064,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "completed",
+        "error_code": null,
+        "started_at": "2026-11-01T11:02:38.140449Z",
+        "ended_at": "2026-11-01T11:02:38.140504Z",
+        "duration_ms": 0.054622000106974156
+      }
+    ]
+  }
+]

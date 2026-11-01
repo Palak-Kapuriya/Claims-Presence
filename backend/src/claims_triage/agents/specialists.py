@@ -14,10 +14,10 @@ def document_agent(claim: Claim) -> AgentResult:
                        flags=flags)
 
 
-def policy_agent(claim: Claim) -> AgentResult:
+def policy_agent(claim: Claim, document: AgentResult) -> AgentResult:
     return AgentResult(agent=AgentName.POLICY, status="not_configured",
                        summary="PDS retrieval unavailable; coverage has not been assessed.",
-                       flags=["policy_review_required"])
+                       flags=["policy_review_required", *document.flags])
 
 
 def history_agent(claim: Claim) -> AgentResult:
@@ -26,13 +26,17 @@ def history_agent(claim: Claim) -> AgentResult:
                        flags=["history_unknown"])
 
 
-def risk_agent(claim: Claim) -> AgentResult:
+def risk_agent(claim: Claim, document: AgentResult, history: AgentResult) -> AgentResult:
     return AgentResult(agent=AgentName.RISK, status="completed",
                        summary="Stub checks input completeness only; no fraud or coverage inference.",
-                       flags=[] if claim.documents else ["supporting_evidence_required"])
+                       flags=[*document.flags, *history.flags] + (
+                           ["supporting_evidence_required"] if "documents_missing" in document.flags else []))
 
 
-def triage_agent(claim: Claim) -> AgentResult:
+def triage_agent(claim: Claim, upstream: dict[str, AgentResult]) -> AgentResult:
     return AgentResult(agent=AgentName.TRIAGE, status="completed",
                        summary="Refer to a human claims professional. No insurance decision made.",
-                       flags=["human_review_required"])
+                       flags=["human_review_required"] + (
+                           ["specialist_error_escalation"] if any(
+                               r.status in {"failed", "timed_out", "blocked"}
+                               for r in upstream.values()) else []))

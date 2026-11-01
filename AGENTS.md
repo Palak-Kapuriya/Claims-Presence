@@ -5,4 +5,4 @@ Use synthetic data only. Never add credentials or make paid model calls.
 No automatic claim approval or rejection. All outputs require human review.
 Specialists live in backend/src/claims_triage/agents; supervisor.py owns orchestration.
 Run .venv/bin/python -m pytest tests and npm run build in frontend before committing.
-Do not start Sprint 2 without explicit instruction.
+Sprint 2 is authorized. Do not start Sprint 3 without explicit instruction.

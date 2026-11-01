@@ -1,70 +1,152 @@
-# Architecture and learning guide
+# Sprint 2 architecture and learning guide
 
 ## Repository structure
 
-`backend/` is an installable FastAPI Python package. Its `schemas.py` holds runtime
-Pydantic contracts. `backend/src/claims_triage/agents/` is the agents directory,
-nested inside the backend package: five independent deterministic specialists.
-`supervisor.py` owns LangGraph state, ordering and response assembly.
-`frontend/` contains the new React/TypeScript/Vite intake form and HTTP client.
-`data/` holds only an invented fixture; `tests/` holds executable regression tests.
-`mcp/`, `rag/`, and `evaluations/` document future integration/evaluation boundaries.
-`docs/` records design, learning notes and test evidence.
+`backend/src/claims_triage/` contains the FastAPI app, Pydantic contracts and
+LangGraph supervisor. `agents/specialists.py` contains the five deterministic
+specialists. `frontend/` is the React/TypeScript/Vite intake UI, including status,
+flags and expandable execution traces. `data/` holds invented fixtures.
+`tests/` holds API and orchestration tests. `mcp/`, `rag/`, and `evaluations/`
+remain future integration areas. No model client or external tool is connected.
 
-## Request lifecycle
+## State, reducers and parallel execution
 
-1. The form collects synthetic details and posts JSON to `/api/v1/claims/triage`.
-2. Pydantic validates supported insurance types, Australian states/territories,
-   positive finite AUD amounts, document metadata and bounded text. Invalid input
-   returns HTTP 422 before any specialist runs.
-3. FastAPI calls `triage`, initializing isolated per-request graph state.
-4. LangGraph executes Document → Policy → History → Risk → Triage.
-5. Each node receives the claim and returns an AgentResult. The supervisor appends
-   it to state. Specialists do not yet reason over each other's results.
-6. TriageResponse permits only human review and `decision=not_made`.
-7. FastAPI serializes the result and React displays summaries or a request error.
+State is the typed per-request working data: `claim`, `results`, and `traces`.
+LangGraph nodes return partial updates rather than mutating that shared state.
+A reducer specifies how concurrent updates to one field are merged. Both result
+and trace maps use `Annotated[dict[...], merge_by_agent]`.
 
-The supervisor is explicit orchestration, not an LLM deciding which agent to call.
-An agent owns a specialist task; a tool provides a callable capability such as
-policy search; an orchestrator controls execution order and shared state.
-No tools or LLMs are connected. Policy/history report unknown or not configured,
-not fabricated evidence. Document processing inspects metadata, not file contents.
-No citation is invented. Risk checks completeness, not fraud or coverage.
-The API's synchronous handler runs in FastAPI's worker thread pool.
-No checkpointer, persistence, authentication or durable human queue is implemented.
-This is a production-style foundation, not a production-ready insurance service.
+The graph uses bulk-synchronous steps: independent nodes in a step are scheduled
+concurrently, then updates are merged before the next step. Therefore Policy
+will not start midway through the initial step while History is still running,
+even though its declared dependency is only Document. Policy and Risk then run
+in parallel. The tiny default specialist functions do not perform I/O; parallel
+scheduling is valuable as future nonblocking work is added, not a claim of CPU
+speedup for these stubs.
 
-## Important code path, line by line
-
-From `backend/src/claims_triage/supervisor.py`:
-
-```python
-def specialist_node(specialist):
-    def run(state: SupervisorState) -> dict:
-        result = specialist(state["claim"])
-        return {"results": [*state["results"], result]}
-    return run
+```mermaid
+flowchart TD
+    S[Start] --> D[Document]
+    S --> H[History]
+    D --> P[Policy]
+    D --> R[Risk]
+    H --> R
+    D --> T[Triage]
+    H --> T
+    P --> T
+    R --> T
+    T --> E[End: human review; no decision]
 ```
 
-1. `specialist_node` accepts one specialist function.
-2. The inner `run` function is the callback LangGraph will execute with state.
-3. It passes the validated Claim to the specialist and receives its typed result.
-4. It creates a new list containing previous results plus the new result.
-   LangGraph replaces the results field while retaining the unchanged claim.
-5. It returns the callback without running it immediately.
+Risk uses an explicit Document+History join. Triage uses an explicit four-agent
+join, so it runs once after every upstream result is terminal. A dependency is
+terminal when completed, not configured, failed, timed out, or blocked; terminal
+does not mean successful. Failed or blocked evidence never masquerades as valid.
 
-This replacement strategy is suitable for sequential execution. Parallel writers
-would need an explicit merge/reducer strategy to avoid conflicting state updates.
+## Request lifecycle and responsibilities
+
+1. React posts synthetic claim JSON. Pydantic validates it; invalid input is 422.
+2. The async API awaits `atriage`, initializing isolated state and invoking the graph.
+3. Document and History run independently. The document invoice flag remains
+   derived solely from supplied document types, never a model's opinion.
+4. Policy consumes document flags; Risk consumes document and history flags.
+   Policy/history remain explicitly not configured; no coverage or fraud inference
+   is made. Input copies prevent specialists mutating shared/sibling state.
+5. Triage receives all four results, adds an escalation flag on upstream errors,
+   and recommends human review. The supervisor guarantees the response's literal
+   routing and no-decision fields even if Triage itself fails.
+6. FastAPI returns five results and five traces, in fixed enum order:
+   Document, Policy, History, Risk, Triage. This is display order, not chronology.
+
+The supervisor owns graph topology, execution limits, retry handling, trace
+assembly and response construction. Agents own specialist tasks and receive only
+their declared upstream results. A deterministic tool implements a precise
+capability or rule, such as checking invoice metadata; there are no connected
+MCP tools yet. Triage waits because missing upstream output must not be confused
+with a successful agent finding no issues.
+
+## Reducer, line by line
+
+```python
+def merge_by_agent(left, right):
+    merged = dict(left)
+    for agent_id, value in right.items():
+        if agent_id in merged and merged[agent_id] != value:
+            raise ValueError(f'Conflicting update for agent {agent_id}')
+        merged[agent_id] = value
+    return dict(sorted(merged.items()))
+```
+
+1. Accept accumulated state and a new partial update.
+2. Copy the accumulated map, avoiding mutation of its input.
+3. Visit each new stable agent ID and value.
+4. Detect an existing ID with a different value.
+5. Reject conflicting writes rather than silently choosing whichever finishes last.
+6. Insert a new value; an identical duplicate write is idempotent.
+7. Sort keys to make map iteration stable across arrival orders.
+
+For compatible updates this merge is associative, commutative and idempotent.
+Retries stay inside a node; it publishes only one final result/trace. Final API
+lists are separately ordered by the canonical enum. Graph topology, state
+contracts and reducer conflicts are programmer errors and are not converted into
+specialist success or hidden by a blanket exception handler.
+
+## Status, timeouts, failures and retries
+
+`agent` is the stable enum identifier, shared across result, trace and dependencies.
+The result/trace terminal status is one of completed, not_configured, failed,
+timed_out or blocked. Each trace includes a list of structured attempts.
+Default execution policy: 2 seconds per attempt, at most 2 attempts. Internal
+configuration supports 1–3 attempts and positive timeouts up to 60 seconds.
+Failures/timeouts retry immediately; completed/not_configured results do not retry.
+Invalid result identity/status is a specialist failure. Exception messages are
+never included in responses or traces: only fixed error codes are exposed.
+
+Failed Document blocks Policy and Risk; failed History blocks Risk. Unaffected
+branches continue. Blocked nodes have a terminal trace and zero attempts.
+Triage always runs after the join, including on upstream errors. If it also
+fails, its fallback result explicitly requires human review. All response routes
+remain human_review_required with decision=not_made.
+
+Timeouts use asyncio.wait_for and cooperative cancellation, including cleanup
+before retry. The async specialist interface must yield and respect cancellation.
+Current synchronous metadata rules are tiny bounded operations inside async
+adapters. An infinite CPU loop, blocking I/O, or cancellation-swallowing coroutine
+cannot be forcibly stopped by this design. Future blocking tools need process
+isolation or native timeouts. Retries are safe for these side-effect-free stubs;
+future tools need idempotency controls. There is no durable retry queue or global
+request deadline. External request cancellation is propagated, not retried.
+
+## Trace privacy and example
+
+Traces contain agent IDs, dependencies, status, UTC start/end timestamps, monotonic
+elapsed milliseconds, attempt numbers and fixed error codes. No claim text,
+claim IDs, documents, exception messages, or credentials are included. Wall clocks
+can change; durations use a monotonic clock. Timing is naturally nondeterministic,
+while business results and result ordering remain deterministic.
+
+See `docs/example_execution_trace.json` for a real synthetic run. It contains only
+execution metadata and is not a latency benchmark. Timestamps identify a run,
+not reproducible fixture values. Traces are returned to the caller, not persisted.
 
 ## Small exercise
 
-Add an `invoice_missing` document flag when no document has kind `invoice`.
-Test one claim with an invoice and one without. Keep human routing and the
-no-decision response unchanged.
+Add a deterministic `multiple_invoices_supplied` flag when the document list has
+more than one invoice. Test zero, one and two invoices, then verify that Policy
+receives the flag and all responses still require human review with no decision.
 
-## Interview questions
+## Three technical interview questions
 
-1. How does Pydantic runtime validation differ from TypeScript compile-time checks?
-2. What must change in shared-state handling before graph nodes can run in parallel?
-3. Where would you enforce the no-automatic-decision invariant, and how would you
-   test that a future change cannot introduce approval or rejection?
+1. Why is list replacement unsafe for concurrent graph writers, and what algebraic
+   properties make this keyed reducer independent of completion order?
+2. How does an explicit multi-node join differ from separate incoming edges,
+   particularly when branches have different depths or retry internally?
+3. Why can an asyncio timeout stop a cooperative coroutine but not safely kill
+   blocking CPU work, and what would you use for a future blocking tool?
+
+## Boundaries
+
+No real claim data or paid API calls. No automatic approval/rejection. No durable
+human queue, persistence, auth, real parsing, policy retrieval, history connection,
+production observability or deployment hardening. No browser automation suite.
+Sprint 3 has not started.

@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
-type Result = { claim_id: string; routing: 'human_review_required'; decision: 'not_made'; mode: 'deterministic_stub'; agent_results: {agent: string; status: string; summary: string; flags: string[]}[] };
+type ExecutionStatus = 'completed' | 'not_configured' | 'failed' | 'timed_out' | 'blocked';
+type Trace = {agent: string; status: ExecutionStatus; started_at: string; ended_at: string; duration_ms: number; dependencies: string[]; attempts: {attempt: number; status: ExecutionStatus; error_code: string | null}[]};
+type Result = { claim_id: string; routing: 'human_review_required'; decision: 'not_made'; mode: 'deterministic_stub'; agent_results: {agent: string; status: ExecutionStatus; summary: string; flags: string[]}[]; execution_trace: Trace[] };
 const base = (import.meta as ImportMeta & {env: {VITE_API_BASE?: string}}).env.VITE_API_BASE ?? 'http://localhost:8000';
 
 function App() {
@@ -33,7 +35,7 @@ function App() {
       <button disabled={busy}>{busy ? 'Triaging…' : 'Request human triage'}</button>
     </form>
     {error && <p role="alert">{error}</p>}
-    {result && <section aria-live="polite"><h2>Human review required</h2><p>Claim: {result.claim_id} · Decision: {result.decision}</p>{result.agent_results.map(r => <article key={r.agent}><h3>{r.agent} agent</h3><p>{r.summary}</p><p>Status: {r.status}</p></article>)}</section>}
+    {result && <section aria-live="polite"><h2>Human review required</h2><p>Claim: {result.claim_id} · Decision: {result.decision}</p>{result.agent_results.map(r => <article key={r.agent}><h3>{r.agent} agent</h3><p>{r.summary}</p><p>Status: {r.status}</p><ul>{r.flags.map(flag => <li key={flag}>{flag}</li>)}</ul></article>)}<details><summary>Execution trace</summary>{result.execution_trace.map(t => <article key={t.agent}><h3>{t.agent}: {t.status}</h3><p>Dependencies: {t.dependencies.join(", ") || "none"}</p><p>{t.duration_ms.toFixed(2)} ms · {t.attempts.length} attempts</p><p>Started: {t.started_at}<br />Ended: {t.ended_at}</p></article>)}</details></section>}
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

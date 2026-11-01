@@ -55,7 +55,7 @@ def test_supervisor_execution():
     claim = Claim(**FIXTURE)
     first = triage(claim)
     assert [r.agent.value for r in first.agent_results] == ['document', 'policy', 'history', 'risk', 'triage']
-    assert first == triage(claim)
+    assert first.agent_results == triage(claim).agent_results
     assert first.agent_results[1].citations == []
     assert first.agent_results[1].status == 'not_configured'
     assert first.agent_results[2].status == 'not_configured'

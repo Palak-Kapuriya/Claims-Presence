@@ -1,3 +1,4 @@
+from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
@@ -37,9 +38,31 @@ class AgentName(StrEnum):
     TRIAGE = "triage"
 
 
+ExecutionStatus = Literal["completed", "not_configured", "failed", "timed_out", "blocked"]
+
+
+class ExecutionAttempt(Contract):
+    attempt: int = Field(ge=1)
+    status: ExecutionStatus
+    error_code: Literal["specialist_timeout", "specialist_failure"] | None = None
+    started_at: datetime
+    ended_at: datetime
+    duration_ms: float = Field(ge=0)
+
+
+class ExecutionTrace(Contract):
+    agent: AgentName
+    status: ExecutionStatus
+    dependencies: list[AgentName]
+    started_at: datetime
+    ended_at: datetime
+    duration_ms: float = Field(ge=0)
+    attempts: list[ExecutionAttempt]
+
+
 class AgentResult(Contract):
     agent: AgentName
-    status: Literal["completed", "not_configured"]
+    status: ExecutionStatus
     summary: str
     flags: list[str] = Field(default_factory=list)
     citations: list[PolicyCitation] = Field(default_factory=list)
@@ -51,3 +74,4 @@ class TriageResponse(Contract):
     decision: Literal["not_made"] = "not_made"
     mode: Literal["deterministic_stub"] = "deterministic_stub"
     agent_results: list[AgentResult]
+    execution_trace: list[ExecutionTrace] = Field(default_factory=list)

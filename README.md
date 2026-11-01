@@ -1,6 +1,6 @@
 # Australian Multi-Agent Claims Triage
 
-Sprint 1 foundation, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 2 dependency-aware foundation, rebuilt from scratch. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -59,6 +59,7 @@ refresh, install that file before the editable package with `--no-deps`.
 
 This is a production-style structure, not a production deployment. Authentication,
 persistence, real document parsing, policy retrieval, history integrations,
-observability, and deployment hardening are not implemented. Document entries
+durable tracing, and deployment hardening are not implemented. Document entries
 contain metadata only. Stub results cannot establish coverage or fraud.
-Sprint 2 has not started.
+Execution traces are returned per request; they are not persisted.
+Sprint 3 has not started.
