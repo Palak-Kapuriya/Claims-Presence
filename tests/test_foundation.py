@@ -40,7 +40,7 @@ def test_document_agent_accepts_invoice():
 
 @pytest.mark.parametrize('patch', [
     {'claimed_amount_aud': -1}, {'state': 'CA'}, {'claim_id': ' '},
-    {'incident_description': 'short'}, {'insurance_type': 'life'},
+    {'incident_description': 'short'}, {'insurance_type': 'motor'},
     {'unexpected': True}, {'documents': [{'document_id': 'x', 'kind': 'invalid', 'description': 'test'}]},
 ])
 def test_request_validation(patch):

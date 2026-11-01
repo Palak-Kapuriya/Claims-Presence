@@ -1,8 +1,10 @@
 """Deterministic specialists; no tools, models, or external requests."""
+from claims_triage.documents.extraction import Extractor
+from claims_triage.documents.pipeline import process_documents
 from claims_triage.schemas import AgentName, AgentResult, Claim
 
 
-def document_agent(claim: Claim) -> AgentResult:
+def document_agent(claim: Claim, extractor: Extractor | None = None) -> AgentResult:
     flags = []
     if not claim.documents:
         flags.append("documents_missing")
@@ -12,9 +14,11 @@ def document_agent(claim: Claim) -> AgentResult:
     elif invoice_count > 1:
         flags.append("multiple_invoices_supplied")
 
+    evidence, evidence_flags = process_documents(claim, extractor)
+    flags = list(dict.fromkeys([*flags, *evidence_flags]))
     return AgentResult(agent=AgentName.DOCUMENT, status="completed",
-                       summary=f"Received {len(claim.documents)} document metadata entries; contents not verified.",
-                       flags=flags)
+                       summary=f"Processed {len(evidence)} travel documents; {sum(e.extraction_status == 'completed' for e in evidence)} validated extractions; authenticity not verified.",
+                       flags=flags, document_evidence=evidence)
 
 
 def policy_agent(claim: Claim, document: AgentResult) -> AgentResult:
@@ -42,4 +46,5 @@ def triage_agent(claim: Claim, upstream: dict[str, AgentResult]) -> AgentResult:
                        flags=["human_review_required"] + (
                            ["specialist_error_escalation"] if any(
                                r.status in {"failed", "timed_out", "blocked"}
-                               for r in upstream.values()) else []))
+                               for r in upstream.values()) else []) + (
+                           ["document_evidence_escalation"] if "document_review_required" in upstream["document"].flags else []))

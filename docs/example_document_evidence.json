@@ -1,0 +1,261 @@
+{
+  "agent": "document",
+  "status": "completed",
+  "summary": "Processed 3 travel documents; 3 validated extractions; authenticity not verified.",
+  "flags": [],
+  "citations": [],
+  "document_evidence": [
+    {
+      "document_id": "SYN-CLAIM_FORM",
+      "declared_type": "claim_form",
+      "parse_status": "parsed",
+      "extraction_status": "completed",
+      "sha256": "3a48538f34ae75522bb271a99442a641a438983475e4ae02f8b145adcb148ff9",
+      "pages": [
+        {
+          "page": 1,
+          "text": "SYNTHETIC TRAINING DOCUMENT \u2014 no real person or booking\nDocument type: claim_form\nIncident date: 2026-10-10\nAmount AUD: 450.00\nItem: Essential clothing after delayed baggage | AUD 450.00\nTravel route: Sydney to Auckland\nIncident: Invented baggage delivery delay during a fictional trip.\n",
+          "source_spans": [
+            {
+              "document_id": "SYN-CLAIM_FORM",
+              "page": 1,
+              "start": 0,
+              "end": 287,
+              "quote": "SYNTHETIC TRAINING DOCUMENT \u2014 no real person or booking\nDocument type: claim_form\nIncident date: 2026-10-10\nAmount AUD: 450.00\nItem: Essential clothing after delayed baggage | AUD 450.00\nTravel route: Sydney to Auckland\nIncident: Invented baggage delivery delay during a fictional trip.\n"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "document_id": "SYN-CLAIM_FORM",
+        "document_type": "claim_form",
+        "type_evidence": [
+          {
+            "document_id": "SYN-CLAIM_FORM",
+            "page": 1,
+            "start": 56,
+            "end": 81,
+            "quote": "Document type: claim_form"
+          }
+        ],
+        "incident_dates": [
+          {
+            "value": "2026-10-10",
+            "evidence": [
+              {
+                "document_id": "SYN-CLAIM_FORM",
+                "page": 1,
+                "start": 82,
+                "end": 107,
+                "quote": "Incident date: 2026-10-10"
+              }
+            ]
+          }
+        ],
+        "amounts": [
+          {
+            "value": "450.00",
+            "currency": "AUD",
+            "evidence": [
+              {
+                "document_id": "SYN-CLAIM_FORM",
+                "page": 1,
+                "start": 108,
+                "end": 126,
+                "quote": "Amount AUD: 450.00"
+              }
+            ]
+          }
+        ],
+        "claimed_items": [
+          {
+            "description": "Essential clothing after delayed baggage",
+            "amount": {
+              "value": "450.00",
+              "currency": "AUD",
+              "evidence": [
+                {
+                  "document_id": "SYN-CLAIM_FORM",
+                  "page": 1,
+                  "start": 127,
+                  "end": 186,
+                  "quote": "Item: Essential clothing after delayed baggage | AUD 450.00"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "document_id": "SYN-CLAIM_FORM",
+                "page": 1,
+                "start": 127,
+                "end": 186,
+                "quote": "Item: Essential clothing after delayed baggage | AUD 450.00"
+              }
+            ]
+          }
+        ]
+      },
+      "flags": [],
+      "authenticity": "not_verified"
+    },
+    {
+      "document_id": "SYN-INVOICE",
+      "declared_type": "invoice",
+      "parse_status": "parsed",
+      "extraction_status": "completed",
+      "sha256": "742e93b07c639239a8fe0bb7d85316c5e00e1f34e7cda91bb61153c1d3bbbf6b",
+      "pages": [
+        {
+          "page": 1,
+          "text": "SYNTHETIC TRAINING DOCUMENT\nDocument type: invoice",
+          "source_spans": [
+            {
+              "document_id": "SYN-INVOICE",
+              "page": 1,
+              "start": 0,
+              "end": 50,
+              "quote": "SYNTHETIC TRAINING DOCUMENT\nDocument type: invoice"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "Incident date: 2026-10-10\nAmount AUD: 450.00\nItem: Essential clothing after delayed baggage | AUD 450.00",
+          "source_spans": [
+            {
+              "document_id": "SYN-INVOICE",
+              "page": 2,
+              "start": 0,
+              "end": 104,
+              "quote": "Incident date: 2026-10-10\nAmount AUD: 450.00\nItem: Essential clothing after delayed baggage | AUD 450.00"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "document_id": "SYN-INVOICE",
+        "document_type": "invoice",
+        "type_evidence": [
+          {
+            "document_id": "SYN-INVOICE",
+            "page": 1,
+            "start": 28,
+            "end": 50,
+            "quote": "Document type: invoice"
+          }
+        ],
+        "incident_dates": [
+          {
+            "value": "2026-10-10",
+            "evidence": [
+              {
+                "document_id": "SYN-INVOICE",
+                "page": 2,
+                "start": 0,
+                "end": 25,
+                "quote": "Incident date: 2026-10-10"
+              }
+            ]
+          }
+        ],
+        "amounts": [
+          {
+            "value": "450.00",
+            "currency": "AUD",
+            "evidence": [
+              {
+                "document_id": "SYN-INVOICE",
+                "page": 2,
+                "start": 26,
+                "end": 44,
+                "quote": "Amount AUD: 450.00"
+              }
+            ]
+          }
+        ],
+        "claimed_items": [
+          {
+            "description": "Essential clothing after delayed baggage",
+            "amount": {
+              "value": "450.00",
+              "currency": "AUD",
+              "evidence": [
+                {
+                  "document_id": "SYN-INVOICE",
+                  "page": 2,
+                  "start": 45,
+                  "end": 104,
+                  "quote": "Item: Essential clothing after delayed baggage | AUD 450.00"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "document_id": "SYN-INVOICE",
+                "page": 2,
+                "start": 45,
+                "end": 104,
+                "quote": "Item: Essential clothing after delayed baggage | AUD 450.00"
+              }
+            ]
+          }
+        ]
+      },
+      "flags": [],
+      "authenticity": "not_verified"
+    },
+    {
+      "document_id": "SYN-ITINERARY",
+      "declared_type": "itinerary",
+      "parse_status": "parsed",
+      "extraction_status": "completed",
+      "sha256": "e672736d4e3f450c5956e66e4cee8985077a0bbf2da9aa7dc2f696a62e82fe0e",
+      "pages": [
+        {
+          "page": 1,
+          "text": "SYNTHETIC TRAINING DOCUMENT \u2014 not a real ticket\nDocument type: itinerary\nIncident date: 2026-10-10\nTravel route: Sydney to Auckland\n",
+          "source_spans": [
+            {
+              "document_id": "SYN-ITINERARY",
+              "page": 1,
+              "start": 0,
+              "end": 132,
+              "quote": "SYNTHETIC TRAINING DOCUMENT \u2014 not a real ticket\nDocument type: itinerary\nIncident date: 2026-10-10\nTravel route: Sydney to Auckland\n"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "document_id": "SYN-ITINERARY",
+        "document_type": "itinerary",
+        "type_evidence": [
+          {
+            "document_id": "SYN-ITINERARY",
+            "page": 1,
+            "start": 48,
+            "end": 72,
+            "quote": "Document type: itinerary"
+          }
+        ],
+        "incident_dates": [
+          {
+            "value": "2026-10-10",
+            "evidence": [
+              {
+                "document_id": "SYN-ITINERARY",
+                "page": 1,
+                "start": 73,
+                "end": 98,
+                "quote": "Incident date: 2026-10-10"
+              }
+            ]
+          }
+        ],
+        "amounts": [],
+        "claimed_items": []
+      },
+      "flags": [],
+      "authenticity": "not_verified"
+    }
+  ]
+}

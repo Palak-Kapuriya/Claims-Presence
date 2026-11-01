@@ -51,7 +51,7 @@ class ExecutionPolicy:
 
 
 async def document(claim, upstream):
-    return document_agent(claim)
+    return await asyncio.to_thread(document_agent, claim)
 
 
 async def history(claim, upstream):
@@ -129,11 +129,12 @@ def specialist_node(name: AgentName, specialist: Specialist, policy: ExecutionPo
 
 
 def build_graph(specialists: dict[AgentName, Specialist] | None = None,
-                policy: ExecutionPolicy = ExecutionPolicy()):
+                policy: ExecutionPolicy = ExecutionPolicy(),
+                node_policies: dict[AgentName, ExecutionPolicy] | None = None):
     runners = {**DEFAULT_SPECIALISTS, **(specialists or {})}
     builder = StateGraph(SupervisorState)
     for name in ORDER:
-        builder.add_node(name, specialist_node(name, runners[name], policy))
+        builder.add_node(name, specialist_node(name, runners[name], (node_policies or {}).get(name, policy)))
     builder.add_edge(START, AgentName.DOCUMENT)
     builder.add_edge(START, AgentName.HISTORY)
     builder.add_edge(AgentName.DOCUMENT, AgentName.POLICY)
@@ -143,7 +144,8 @@ def build_graph(specialists: dict[AgentName, Specialist] | None = None,
     return builder.compile()
 
 
-graph = build_graph()
+# Ten PDF parses have individual 3-second hard deadlines; do not retry this read-only batch.
+graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1)})
 
 
 async def atriage(claim: Claim, workflow=None) -> TriageResponse:

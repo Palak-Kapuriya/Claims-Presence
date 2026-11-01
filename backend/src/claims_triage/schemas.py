@@ -1,7 +1,8 @@
 from datetime import datetime
 from enum import StrEnum
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from claims_triage.documents.models import DocumentEvidence
 
 
 class Contract(BaseModel):
@@ -10,17 +11,29 @@ class Contract(BaseModel):
 
 class Document(Contract):
     document_id: str = Field(min_length=1, max_length=100)
-    kind: Literal["claim_form", "photo", "invoice", "other"]
+    kind: Literal["claim_form", "photo", "invoice", "itinerary", "police_report", "other"]
     description: str = Field(min_length=1, max_length=2000)
+    media_type: str = Field(default="text/plain", max_length=100)
+    content_base64: str | None = Field(default=None, max_length=699052)
 
 
 class Claim(Contract):
     claim_id: str = Field(min_length=1, max_length=100)
-    insurance_type: Literal["motor", "home", "contents"]
+    insurance_type: Literal["travel"]
     state: Literal["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]
     incident_description: str = Field(min_length=10, max_length=5000)
     claimed_amount_aud: float = Field(gt=0, le=100000000, allow_inf_nan=False)
-    documents: list[Document] = Field(default_factory=list, max_length=50)
+    documents: list[Document] = Field(default_factory=list, max_length=10)
+
+
+    @model_validator(mode="after")
+    def unique_documents(self):
+        ids = [d.document_id for d in self.documents]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Document IDs must be unique within a claim")
+        if sum(len(d.content_base64 or "") for d in self.documents) > 2796224:
+            raise ValueError("Total encoded document content exceeds claim limit")
+        return self
 
 
 class PolicyCitation(Contract):
@@ -66,12 +79,13 @@ class AgentResult(Contract):
     summary: str
     flags: list[str] = Field(default_factory=list)
     citations: list[PolicyCitation] = Field(default_factory=list)
+    document_evidence: list[DocumentEvidence] = Field(default_factory=list)
 
 
 class TriageResponse(Contract):
     claim_id: str
     routing: Literal["human_review_required"] = "human_review_required"
     decision: Literal["not_made"] = "not_made"
-    mode: Literal["deterministic_stub"] = "deterministic_stub"
+    mode: Literal["deterministic_stub", "live_extraction"] = "deterministic_stub"
     agent_results: list[AgentResult]
     execution_trace: list[ExecutionTrace] = Field(default_factory=list)

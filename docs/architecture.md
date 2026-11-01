@@ -1,13 +1,14 @@
-# Sprint 2 architecture and learning guide
+# Architecture and learning guide: Sprint 3
 
 ## Repository structure
 
 `backend/src/claims_triage/` contains the FastAPI app, Pydantic contracts and
 LangGraph supervisor. `agents/specialists.py` contains the five deterministic
-specialists. `frontend/` is the React/TypeScript/Vite intake UI, including status,
+specialists. `frontend/` is the React/TypeScript/Vite travel intake and document-upload UI, including status,
 flags and expandable execution traces. `data/` holds invented fixtures.
 `tests/` holds API and orchestration tests. `mcp/`, `rag/`, and `evaluations/`
-remain future integration areas. No model client or external tool is connected.
+remain future integration areas. No model or external tool is invoked by default; an optional gated OpenAI adapter
+is described in documents.md.
 
 ## State, reducers and parallel execution
 
@@ -47,8 +48,9 @@ does not mean successful. Failed or blocked evidence never masquerades as valid.
 
 1. React posts synthetic claim JSON. Pydantic validates it; invalid input is 422.
 2. The async API awaits `atriage`, initializing isolated state and invoking the graph.
-3. Document and History run independently. The document invoice flag remains
-   derived solely from supplied document types, never a model's opinion.
+3. Document and History run independently. Document parses supplied text/PDF bytes
+   and validates structured evidence; declared invoice flags remain deterministic.
+   See [the document pipeline guide](documents.md) for limits and trust boundaries.
 4. Policy consumes document flags; Risk consumes document and history flags.
    Policy/history remain explicitly not configured; no coverage or fraud inference
    is made. Input copies prevent specialists mutating shared/sibling state.
@@ -96,7 +98,9 @@ specialist success or hidden by a blanket exception handler.
 `agent` is the stable enum identifier, shared across result, trace and dependencies.
 The result/trace terminal status is one of completed, not_configured, failed,
 timed_out or blocked. Each trace includes a list of structured attempts.
-Default execution policy: 2 seconds per attempt, at most 2 attempts. Internal
+Base execution policy: 2 seconds per attempt, at most 2 attempts. The deployed
+Document node uses 40 seconds and one attempt for bounded PDF parsing; the opt-in
+live graph uses 60 seconds and one attempt with SDK retries disabled. Internal
 configuration supports 1–3 attempts and positive timeouts up to 60 seconds.
 Failures/timeouts retry immediately; completed/not_configured results do not retry.
 Invalid result identity/status is a specialist failure. Exception messages are
@@ -110,8 +114,8 @@ remain human_review_required with decision=not_made.
 
 Timeouts use asyncio.wait_for and cooperative cancellation, including cleanup
 before retry. The async specialist interface must yield and respect cancellation.
-Current synchronous metadata rules are tiny bounded operations inside async
-adapters. An infinite CPU loop, blocking I/O, or cancellation-swallowing coroutine
+Document processing runs in a thread with PDF parsing in resource-bounded child
+processes. Other synchronous stub rules remain tiny bounded operations. An infinite CPU loop, blocking I/O, or cancellation-swallowing coroutine
 cannot be forcibly stopped by this design. Future blocking tools need process
 isolation or native timeouts. Retries are safe for these side-effect-free stubs;
 future tools need idempotency controls. There is no durable retry queue or global
@@ -146,10 +150,16 @@ receives the flag and all responses still require human review with no decision.
 
 ## Boundaries
 
-No real claim data or paid API calls. No automatic approval/rejection. No durable
-human queue, persistence, auth, real parsing, policy retrieval, history connection,
-production observability or deployment hardening. No browser automation suite.
-Sprint 3 has not started.
+Synthetic Australian travel claims only. No paid API calls were made. No automatic
+approval/rejection. Text/PDF parsing is implemented; OCR, authenticating documents,
+a durable human queue, persistence, auth, policy retrieval, history integration and
+production hardening remain outside this sprint. Sprint 4 has not started.
+
+## Sprint 3 document pipeline
+
+See [documents.md](documents.md) for the upload-to-evidence walkthrough, parsing
+function and extraction-schema explanations, optional live gates, costs, new
+exercise and interview questions. Example output: `example_document_evidence.json`.
 
 ## Completed multiple-invoice exercise
 

@@ -1,0 +1,5 @@
+SYNTHETIC TRAINING DOCUMENT — not a real merchant invoice
+Document type: invoice
+Incident date: 2026-10-10
+Amount AUD: 450.00
+Item: Essential clothing after delayed baggage | AUD 450.00

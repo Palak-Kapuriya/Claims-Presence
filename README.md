@@ -1,6 +1,6 @@
-# Australian Multi-Agent Claims Triage
+# Australian Multi-Agent Travel Claims Triage
 
-Sprint 2 dependency-aware foundation, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 3 travel document-processing foundation, rebuilt from scratch. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -58,8 +58,35 @@ refresh, install that file before the editable package with `--no-deps`.
 ## Boundaries
 
 This is a production-style structure, not a production deployment. Authentication,
-persistence, real document parsing, policy retrieval, history integrations,
-durable tracing, and deployment hardening are not implemented. Document entries
-contain metadata only. Stub results cannot establish coverage or fraud.
+persistence, OCR, policy retrieval, history integrations,
+durable tracing, and deployment hardening are not implemented. Documents support bounded UTF-8 text and text-based PDF parsing with validated
+source references. Parsed evidence cannot establish authenticity, coverage or fraud.
 Execution traces are returned per request; they are not persisted.
-Sprint 3 has not started.
+Sprint 4 has not started.
+
+
+## Synthetic travel documents (Sprint 3)
+
+Only `insurance_type=travel` is accepted. Upload synthetic `.txt` or text-based
+`.pdf` files through the intake form, choosing their declared type. The API accepts
+raw file bytes at `POST /api/v1/documents?document_id=SYN-1&kind=invoice`, with
+Content-Type `text/plain` or `application/pdf`; it returns a base64 Document to
+include in the triage request. No upload storage or path/URL fetching is supported.
+
+Run the complete text/PDF fixture without a key:
+
+```sh
+.venv/bin/python scripts/run_synthetic_claim.py
+```
+
+With the backend running, submit the complete fixture:
+
+```sh
+curl --fail -H 'Content-Type: application/json' --data-binary @data/travel/complete_claim.json http://127.0.0.1:8000/api/v1/claims/triage
+```
+
+Default extraction is deterministic and template-based. No model calls occur
+unless both live gates are explicitly enabled; automated tests forbid paid calls.
+See [documents.md](docs/documents.md) for limits, provenance, an example walkthrough,
+optional live configuration, spending controls, learning notes and limitations.
+Actual API spending during development: **US$0**. Optional live inference was not run.

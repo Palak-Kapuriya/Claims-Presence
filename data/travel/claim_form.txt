@@ -1,0 +1,7 @@
+SYNTHETIC TRAINING DOCUMENT — no real person or booking
+Document type: claim_form
+Incident date: 2026-10-10
+Amount AUD: 450.00
+Item: Essential clothing after delayed baggage | AUD 450.00
+Travel route: Sydney to Auckland
+Incident: Invented baggage delivery delay during a fictional trip.

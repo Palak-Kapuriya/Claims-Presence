@@ -1,0 +1,4 @@
+SYNTHETIC TRAINING DOCUMENT — not a real ticket
+Document type: itinerary
+Incident date: 2026-10-10
+Travel route: Sydney to Auckland

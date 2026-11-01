@@ -1,0 +1,30 @@
+{
+  "claim_id": "SYN-TRAVEL-001",
+  "insurance_type": "travel",
+  "state": "NSW",
+  "incident_description": "Synthetic baggage delay during an invented trip from Sydney to Auckland.",
+  "claimed_amount_aud": 450,
+  "documents": [
+    {
+      "document_id": "SYN-CLAIM_FORM",
+      "kind": "claim_form",
+      "description": "Synthetic travel claim_form",
+      "media_type": "text/plain",
+      "content_base64": "U1lOVEhFVElDIFRSQUlOSU5HIERPQ1VNRU5UIOKAlCBubyByZWFsIHBlcnNvbiBvciBib29raW5nCkRvY3VtZW50IHR5cGU6IGNsYWltX2Zvcm0KSW5jaWRlbnQgZGF0ZTogMjAyNi0xMC0xMApBbW91bnQgQVVEOiA0NTAuMDAKSXRlbTogRXNzZW50aWFsIGNsb3RoaW5nIGFmdGVyIGRlbGF5ZWQgYmFnZ2FnZSB8IEFVRCA0NTAuMDAKVHJhdmVsIHJvdXRlOiBTeWRuZXkgdG8gQXVja2xhbmQKSW5jaWRlbnQ6IEludmVudGVkIGJhZ2dhZ2UgZGVsaXZlcnkgZGVsYXkgZHVyaW5nIGEgZmljdGlvbmFsIHRyaXAuCg=="
+    },
+    {
+      "document_id": "SYN-INVOICE",
+      "kind": "invoice",
+      "description": "Synthetic travel invoice",
+      "media_type": "application/pdf",
+      "content_base64": "JVBERi0xLjMKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgKHB5cGRmKQo+PgplbmRvYmoKMiAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDIKL0tpZHMgWyA0IDAgUiA2IDAgUiBdCj4+CmVuZG9iagozIDAgb2JqCjw8Ci9UeXBlIC9DYXRhbG9nCi9QYWdlcyAyIDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovVHlwZSAvUGFnZQovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSA8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTEKL0Jhc2VGb250IC9IZWx2ZXRpY2EKPj4KPj4KPj4KL01lZGlhQm94IFsgMC4wIDAuMCA2MTIgNzkyIF0KL1BhcmVudCAyIDAgUgovQ29udGVudHMgNSAwIFIKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0xlbmd0aCA5NQo+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDUwIDcwMCBUZCAoU1lOVEhFVElDIFRSQUlOSU5HIERPQ1VNRU5UKSBUaiAwIC0xNiBUZCAoRG9jdW1lbnQgdHlwZTogaW52b2ljZSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8Ci9UeXBlIC9QYWdlCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDw8Ci9UeXBlIC9Gb250Ci9TdWJ0eXBlIC9UeXBlMQovQmFzZUZvbnQgL0hlbHZldGljYQo+Pgo+Pgo+PgovTWVkaWFCb3ggWyAwLjAgMC4wIDYxMiA3OTIgXQovUGFyZW50IDIgMCBSCi9Db250ZW50cyA3IDAgUgo+PgplbmRvYmoKNyAwIG9iago8PAovTGVuZ3RoIDE2Mwo+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDUwIDcwMCBUZCAoSW5jaWRlbnQgZGF0ZTogMjAyNi0xMC0xMCkgVGogMCAtMTYgVGQgKEFtb3VudCBBVUQ6IDQ1MC4wMCkgVGogMCAtMTYgVGQgKEl0ZW06IEVzc2VudGlhbCBjbG90aGluZyBhZnRlciBkZWxheWVkIGJhZ2dhZ2UgfCBBVUQgNDUwLjAwKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDU0IDAwMDAwIG4gCjAwMDAwMDAxMTkgMDAwMDAgbiAKMDAwMDAwMDE2OCAwMDAwMCBuIAowMDAwMDAwMzQ5IDAwMDAwIG4gCjAwMDAwMDA0OTQgMDAwMDAgbiAKMDAwMDAwMDY3NSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDgKL1Jvb3QgMyAwIFIKL0luZm8gMSAwIFIKPj4Kc3RhcnR4cmVmCjg4OQolJUVPRgo="
+    },
+    {
+      "document_id": "SYN-ITINERARY",
+      "kind": "itinerary",
+      "description": "Synthetic travel itinerary",
+      "media_type": "text/plain",
+      "content_base64": "U1lOVEhFVElDIFRSQUlOSU5HIERPQ1VNRU5UIOKAlCBub3QgYSByZWFsIHRpY2tldApEb2N1bWVudCB0eXBlOiBpdGluZXJhcnkKSW5jaWRlbnQgZGF0ZTogMjAyNi0xMC0xMApUcmF2ZWwgcm91dGU6IFN5ZG5leSB0byBBdWNrbGFuZAo="
+    }
+  ]
+}

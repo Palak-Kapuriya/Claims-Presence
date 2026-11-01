@@ -97,3 +97,75 @@ human-review/no-decision response.
 
 Full suite: **50 passed**, no failures or skips. Frontend TypeScript check and
 production build also passed. Existing invoice_missing tests remain passing.
+
+# Sprint 3: travel document pipeline
+
+Validated on 1 November 2026 (Australia/Sydney), Python 3.12.14, Node 24.19.0,
+pypdf 6.21.4 and optional OpenAI SDK 2.54.0. SDK presence does not imply inference:
+all SDK construction is blocked by the autouse offline fixture; live-adapter unit
+tests use an injected fake client only.
+
+| Final check | Actual outcome |
+| --- | --- |
+| `.venv/bin/python -m pytest tests -q` | **97 passed in 2.47s**, 0 failed, 0 skipped, no warnings |
+| `.venv/bin/python -m pip check` | No broken requirements |
+| `npm run build` in frontend | TypeScript and Vite production build passed, 28 modules |
+| `scripts/run_synthetic_claim.py` | Claim form, two-page PDF invoice and itinerary all parsed and extracted |
+| Live local HTTP health | Passed |
+| Live local HTTP PDF upload | Passed, two pages returned |
+| Live local HTTP complete triage | Three extracted documents, page-2 amount reference, five traces, human review and no decision |
+| `git diff --check` | Passed |
+| Paid model calls / API spending | **0 / US$0** |
+
+The initial offline walkthrough stalled under command-sandbox thread restrictions;
+it and the tests completed outside those restrictions. Temporary HTTP server was
+terminated after validation. Browser automation, load tests and live OpenAI
+inference were not run.
+
+## Added coverage (47 new cases, 50 earlier cases retained)
+
+`tests/test_documents.py` covers:
+
+- UTF-8 extraction, SHA-256, page numbering, complete parser-span coverage and exact
+  narrower fact source slices.
+- Real generated text PDFs with evidence on page 2, plus raw PDF upload → triage.
+- Missing content, invalid base64, empty data, bad UTF-8, type mismatch, unsupported
+  images, invalid PDF headers and malformed PDFs.
+- Scanned/blank or mixed text/blank PDFs requiring OCR, encrypted PDFs, PDF page
+  limits and parser wall-time termination.
+- File byte, request-body, aggregate encoded-claim, aggregate text, page and
+  per-document character limits.
+- Invalid amount/date/type/identity/reference/extra-field structured outputs,
+  fabricated amounts despite real quotes, refusals and redacted extractor failures.
+- Conflicting dates, inconsistent claim totals, contradictory amounts, differing
+  invoice totals, declared/extracted type mismatch and foreign-currency review.
+- Missing evidence fields and unsupported free-form templates.
+- Declared invoices without bytes cannot satisfy parsed invoice support.
+- Document flags propagate to Policy; document issues trigger visible Triage
+  escalation with human_review_required and decision=not_made.
+- Untrusted instructions cannot change decisions; fake-client tests confirm fixed
+  system instructions and document text only in a user-role JSON payload.
+- Two live gates, per-request gate checks, bounded call count, model refusal and
+  input token-exposure controls, all with fake clients and zero spending.
+- Upload → structured travel evidence, complete three-document fixture including
+  its PDF, duplicate document IDs and explicit rejection of legacy insurance domains.
+
+All prior invoice_missing/multiple_invoices_supplied and dependency, parallelism,
+retry, timeout, state-isolation, trace-privacy and no-decision regressions pass.
+Only the obsolete motor input validation example changed to match the travel-only
+contract; graph and rule assertions were preserved. Determinism comparisons remain
+business-result comparisons, excluding naturally variable trace timestamps.
+
+`docs/example_document_evidence.json` is actual output from the complete synthetic
+fixture, regenerated after the final source-span review. It includes all three
+reports with parse/extraction statuses, exact citations and authenticity=not_verified.
+It is not a model-generated sample or evidence of live provider accuracy.
+
+## Known validation boundaries
+
+No real claim data, paid inference, OCR, document-authenticity checks, production
+PDF fuzzing, browser automation, load/concurrency admission tests or deployment
+verification. Fake clients prove adapter wiring and validation behavior, not live
+provider compatibility or accuracy. The US$10 project target has US$0 actual spend;
+optional live controls are per-process, not a durable dollar-budget ledger.
+See documents.md for limits, the walkthrough, schema explanation and remaining work.
