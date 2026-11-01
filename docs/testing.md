@@ -169,3 +169,16 @@ verification. Fake clients prove adapter wiring and validation behavior, not liv
 provider compatibility or accuracy. The US$10 project target has US$0 actual spend;
 optional live controls are per-process, not a durable dollar-budget ledger.
 See documents.md for limits, the walkthrough, schema explanation and remaining work.
+
+## Completed itinerary-content exercise
+
+Six cases of `test_itinerary_content_missing_and_policy_propagation` pass:
+`absent`, `declared_only`, `unreadable`, `invalid_extraction`,
+`declared_itinerary_actual_invoice`, and `parsed_itinerary`.
+Assertions verify the content-derived flag in Document and Policy, visible
+escalation on missing itinerary evidence, and human-review/no-decision routing
+in every case. Successfully parsed itinerary content still has authenticity
+not_verified.
+
+Full suite: **103 passed**, no failures or skips. TypeScript check and frontend
+production build passed. API spending remains **US$0**.

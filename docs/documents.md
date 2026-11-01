@@ -240,3 +240,13 @@ return ParsedDocument(
 4. Preserve the caller's stable document ID.
 5. Hash original bytes, not normalized text, so changes to the original file alter provenance.
 6. Number pages from one and retain their exact extracted text for later source slicing.
+
+## Completed itinerary-content exercise
+
+`itinerary_content_missing` is now derived from processed evidence, not declared
+metadata. The pipeline looks for at least one report with parse_status=parsed,
+extraction_status=completed, non-null facts and extracted document_type=itinerary.
+If none qualifies, it adds the flag before aggregating document-review escalation.
+An itinerary label with missing/unreadable bytes, invalid extraction or actual
+invoice content cannot satisfy this check. The flag reaches Policy through the
+existing Document dependency. Supported content is still not authenticated.

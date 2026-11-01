@@ -356,3 +356,37 @@ def test_complete_travel_fixture_including_pdf():
     assert body['decision'] == 'not_made'
     assert body['routing'] == 'human_review_required'
     assert all(e['authenticity'] == 'not_verified' for e in evidence)
+
+
+@pytest.mark.parametrize('scenario', [
+    'absent', 'declared_only', 'unreadable', 'invalid_extraction',
+    'declared_itinerary_actual_invoice', 'parsed_itinerary',
+], ids=str)
+def test_itinerary_content_missing_and_policy_propagation(scenario):
+    documents = []
+    if scenario == 'declared_only':
+        documents = [doc(kind='itinerary', content_base64=None)]
+    elif scenario == 'unreadable':
+        documents = [doc(b'\xff', kind='itinerary')]
+    elif scenario == 'invalid_extraction':
+        documents = [doc(b'Unsupported synthetic itinerary prose', kind='itinerary')]
+    elif scenario == 'declared_itinerary_actual_invoice':
+        documents = [doc(kind='itinerary')]
+    elif scenario == 'parsed_itinerary':
+        documents = [doc(b'Document type: itinerary\nIncident date: 2026-10-10\n', kind='itinerary')]
+
+    response = triage(Claim(**{**BASE, 'documents': documents}))
+    missing = scenario != 'parsed_itinerary'
+    for result in response.agent_results[:2]:  # Document and Policy
+        assert ('itinerary_content_missing' in result.flags) == missing
+    if missing:
+        assert 'document_review_required' in response.agent_results[0].flags
+        assert 'document_evidence_escalation' in response.agent_results[-1].flags
+    else:
+        report = response.agent_results[0].document_evidence[0]
+        assert report.parse_status == 'parsed'
+        assert report.extraction_status == 'completed'
+        assert report.facts.document_type == 'itinerary'
+        assert report.authenticity == 'not_verified'
+    assert response.routing == 'human_review_required'
+    assert response.decision == 'not_made'

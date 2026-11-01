@@ -73,6 +73,15 @@ def process_documents(claim, extractor: Extractor | None = None) -> tuple[list[D
         flags.append('invoice_content_not_supported')
     if any(r.declared_type == 'invoice' and r not in invoice_content for r in reports):
         flags.append('declared_invoice_not_supported')
+    itinerary_content_present = any(
+        report.parse_status == 'parsed'
+        and report.extraction_status == 'completed'
+        and report.facts is not None
+        and report.facts.document_type == 'itinerary'
+        for report in reports
+    )
+    if not itinerary_content_present:
+        flags.append('itinerary_content_missing')
     if flags or not reports:
         flags.append('document_review_required')
     return reports, list(dict.fromkeys(flags))
