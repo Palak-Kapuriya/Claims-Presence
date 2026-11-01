@@ -385,5 +385,14 @@ were not evaluated. The original Sprint 4 retrieval evaluations remain unchanged
 The real graph walkthrough is `.venv/bin/python -m scripts.policy_walkthrough`.
 It verifies every returned citation and preserves human routing. A brief committed
 record is `evaluations/policy_agent/walkthrough_brief.json`; full output lives only
-in ignored `.cache/policy/walkthrough.json`. See policy_agent.md for the intentionally
-unfinished offset-boundary regression exercise.
+in ignored `.cache/policy/walkthrough.json`. See policy_agent.md for the completed offset-boundary regression exercise.
+
+## Completed Sprint 5 citation-offset exercise
+
+`test_citation_end_offset_increment_is_rejected` passes. It validates an original
+citation, changes only `end` to `end + 1`, confirms all other fields are unchanged,
+and expects independent verification to reject it. No production logic changed.
+
+Actual checks: Policy Agent suite **48 passed in 1.04s**; full backend suite
+**270 passed in 5.18s**, zero failures/skips; frontend TypeScript and Vite build
+passed (28 modules). No paid API calls; spending remains US$0.

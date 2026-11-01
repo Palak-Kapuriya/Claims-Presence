@@ -151,16 +151,20 @@ Schema validation proves shape; citation validation proves source correspondence
 neither proves a clause's legal applicability. This distinction is central to
 safe structured AI output.
 
-## Your unfinished exercise
+## Completed citation-offset exercise
 
-Add **one additional regression test** to `tests/test_policy_agent.py`: copy a valid
-citation, increment only its `end` offset by one, and assert `verify_evidence`
-rejects it. Keep the quote, start, identity and evidence ID unchanged. Use the
-existing `context` fixture and `pytest.raises(ValueError)`. Run
-`.venv/bin/python -m pytest tests/test_policy_agent.py -q`.
-The mandatory cross-insurer/edition protection already exists and is tested; this
-extra boundary test is intentionally not implemented. Learn why correct-looking
-text plus a nearly correct span is insufficient provenance.
+`test_citation_end_offset_increment_is_rejected` in
+`tests/test_policy_agent.py` now proves that changing only a valid citation's
+exclusive `end` offset by one causes `verify_evidence` to raise `ValueError`.
+The test first validates the original citation, copies it with `end + 1`, and
+asserts every other field is unchanged before checking rejection.
+
+Offsets describe the half-open slice `page_text[start:end]`: start is included,
+end is excluded. Increasing end includes another character or exceeds the parent
+chunk. The unchanged quote can no longer describe that exact span. A correct-looking
+quote with incorrect coordinates must not be accepted as verified provenance.
+The security check already existed; this exercise adds regression protection.
+Run `.venv/bin/python -m pytest tests/test_policy_agent.py -q`.
 
 Interview questions:
 

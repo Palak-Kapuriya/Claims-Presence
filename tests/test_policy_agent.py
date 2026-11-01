@@ -108,6 +108,17 @@ def test_independent_citation_validation_rejects_mismatch(context,field,value):
     with pytest.raises(ValueError):verify_evidence(citation.model_copy(update={field:value}),context[1])
 
 
+def test_citation_end_offset_increment_is_rejected(context):
+    c = claim()
+    citation = context[2].run(c, document_agent(c)).evidence[0]
+    # Establish that the original passes before changing exactly one field.
+    verify_evidence(citation, context[1])
+    tampered = citation.model_copy(update={'end': citation.end + 1})
+    assert tampered.model_dump(exclude={'end'}) == citation.model_dump(exclude={'end'})
+    with pytest.raises(ValueError):
+        verify_evidence(tampered, context[1])
+
+
 @pytest.mark.parametrize('selection',[None,{}, {'insurer_id':'chubb-au'},
     {'insurer_id':'unknown','product_id':IDS[1],'plan_id':IDS[2],'edition':IDS[3]},
     {'insurer_id':IDS[0],'product_id':IDS[1],'plan_id':'unknown','edition':IDS[3]},
