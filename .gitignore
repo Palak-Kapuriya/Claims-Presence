@@ -6,3 +6,6 @@ __pycache__/
 node_modules/
 dist/
 *.egg-info/
+
+# Licensed PDS documents, canonical text, models and local indexes
+.cache/

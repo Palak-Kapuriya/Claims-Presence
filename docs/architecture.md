@@ -1,4 +1,4 @@
-# Architecture and learning guide: Sprint 3
+# Architecture and learning guide: Sprint 4
 
 ## Repository structure
 
@@ -6,8 +6,8 @@
 LangGraph supervisor. `agents/specialists.py` contains the five deterministic
 specialists. `frontend/` is the React/TypeScript/Vite travel intake and document-upload UI, including status,
 flags and expandable execution traces. `data/` holds invented fixtures.
-`tests/` holds API and orchestration tests. `mcp/`, `rag/`, and `evaluations/`
-remain future integration areas. No model or external tool is invoked by default; an optional gated OpenAI adapter
+`tests/` holds API and orchestration tests. `mcp/` remains a future integration area. `rag/` now provides isolated, versioned
+PDS retrieval; `evaluations/` holds source-grounded retrieval queries and results. No model or external tool is invoked by default; an optional gated OpenAI adapter
 is described in documents.md.
 
 ## State, reducers and parallel execution
@@ -152,8 +152,8 @@ receives the flag and all responses still require human review with no decision.
 
 Synthetic Australian travel claims only. No paid API calls were made. No automatic
 approval/rejection. Text/PDF parsing is implemented; OCR, authenticating documents,
-a durable human queue, persistence, auth, policy retrieval, history integration and
-production hardening remain outside this sprint. Sprint 4 has not started.
+a durable human queue, persistence, auth, policy interpretation, history integration and
+production hardening remain outside this sprint. Sprint 5 has not started.
 
 ## Sprint 3 document pipeline
 
@@ -179,3 +179,18 @@ missing flag; one produces neither invoice flag; two or more produces the multip
 flag. Policy receives it through the existing document-result dependency, without
 recounting or using a model. This counts supplied entries, not unique verified
 invoices, and does not imply fraud, authenticity, coverage or a claim decision.
+
+
+## Sprint 4: evidence retrieval boundary
+
+The independently callable `rag` library ingests one official Allianz PDS into
+version-isolated canonical pages and section-aware chunks, ranks with BM25 and a
+real pinned local MiniLM ONNX encoder, combines ranks through RRF and verifies
+citations. It does not interpret coverage or change Policy Agent behaviour yet.
+The claim graph and human-review/no-decision response contracts are preserved.
+
+See [rag.md](rag.md) for the architecture diagram, API, line-by-line chunk/RRF
+explanations and unfinished exercise; [pds_source.md](pds_source.md) for source and
+edition verification; [retrieval_evaluation.md](retrieval_evaluation.md) for actual
+12-query neural/BM25/hybrid measurements. Originals, canonical text and weights
+stay in ignored .cache, distinct from synthetic customer documents.

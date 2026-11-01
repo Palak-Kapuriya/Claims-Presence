@@ -1,6 +1,6 @@
 # Australian Multi-Agent Travel Claims Triage
 
-Sprint 3 travel document-processing foundation, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 4 travel document-processing and PDS retrieval foundation, rebuilt from scratch. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -58,11 +58,11 @@ refresh, install that file before the editable package with `--no-deps`.
 ## Boundaries
 
 This is a production-style structure, not a production deployment. Authentication,
-persistence, OCR, policy retrieval, history integrations,
+persistence, OCR, policy interpretation, history integrations,
 durable tracing, and deployment hardening are not implemented. Documents support bounded UTF-8 text and text-based PDF parsing with validated
 source references. Parsed evidence cannot establish authenticity, coverage or fraud.
 Execution traces are returned per request; they are not persisted.
-Sprint 4 has not started.
+Sprint 4 adds retrieval only; Sprint 5 has not started.
 
 
 ## Synthetic travel documents (Sprint 3)
@@ -90,3 +90,34 @@ unless both live gates are explicitly enabled; automated tests forbid paid calls
 See [documents.md](docs/documents.md) for limits, provenance, an example walkthrough,
 optional live configuration, spending controls, learning notes and limitations.
 Actual API spending during development: **US$0**. Optional live inference was not run.
+
+## Sprint 4: real PDS + hybrid retrieval
+
+The retrieval library lives in `rag/`, separately from synthetic customer
+`documents/`. It indexes one verified Allianz Travel Insurance PDS prepared
+19 December 2025 (47 pages); the effective date was not separately verified.
+Official source, hashes and plan variants: [docs/pds_source.md](docs/pds_source.md).
+No original PDF/full policy text is committed; reproducible downloads and local
+canonical indexes are used instead.
+
+```sh
+.venv/bin/python -m pip install -r backend/requirements.lock
+.venv/bin/python -m pip install -e './backend[dev,rag]'
+.venv/bin/python -m rag ingest
+.venv/bin/python -m rag model-download
+.venv/bin/python -m rag embed
+.venv/bin/python -m rag search --query 'My baggage was stolen during my trip'
+.venv/bin/python -m rag evaluate
+```
+
+Search uses BM25, a pinned real CPU-local MiniLM neural encoder, and RRF. Quotes
+are checked against versioned canonical pages. Missing semantic artifacts fail
+clearly; `--mode bm25` is available explicitly. Policy interpretation is not wired
+into the claim graph in Sprint 4. All claim routes still require human review and
+make no decision. No paid API calls: actual application API spend remains US$0.
+
+See [docs/rag.md](docs/rag.md) for architecture, limits, the real retrieval
+walkthrough, code explanations and your unfinished exercise. Final 12-query
+Recall@5: BM25 0.8333, semantic 0.7083, hybrid 0.8333. Detailed actual results and
+limitations: [docs/retrieval_evaluation.md](docs/retrieval_evaluation.md).
+Sprint 5 has not started.

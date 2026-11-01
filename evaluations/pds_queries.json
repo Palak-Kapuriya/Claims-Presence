@@ -1,0 +1,143 @@
+{
+  "pds_id": "allianz-au-travel",
+  "edition": "prepared-2025-12-19-pol849-imp3748",
+  "labelling_rule": "Source spans selected before retrieval evaluation; all chunks covering at least half of the labelled span are relevant. Labels are a curated subset, not exhaustive relevance judgements.",
+  "queries": [
+    {
+      "id": "baggage-theft",
+      "query": "My baggage was stolen during my trip",
+      "page": 26,
+      "start": 3542,
+      "end": 3842,
+      "relevant_chunk_ids": [
+        "7d541864f2fe513bdb99bb60338264846f4c8a6ea2d284debc576582a3d79e6d"
+      ],
+      "reason": "The baggage benefit describes theft, damage and permanent loss subject to conditions."
+    },
+    {
+      "id": "baggage-exclusions",
+      "query": "What exclusions apply to luggage left behind on public transport?",
+      "page": 27,
+      "start": 3000,
+      "end": 3390,
+      "relevant_chunk_ids": [
+        "576a1f578800668943be7d10215f195fe0faf9489cf27e264f9413ddc73ad681"
+      ],
+      "reason": "The baggage exclusion explicitly addresses items left on transport or in accommodation."
+    },
+    {
+      "id": "travel-delay",
+      "query": "What meals and accommodation expenses are available after a six hour travel delay?",
+      "page": 26,
+      "start": 73,
+      "end": 323,
+      "relevant_chunk_ids": [
+        "8c40be50cb26d09880b427c814f3feeff00629ecc198152fe65c52b13ef4695b"
+      ],
+      "reason": "The travel-delay clause states a time threshold and expense types."
+    },
+    {
+      "id": "cancellation",
+      "query": "Can I claim non-refundable travel and accommodation after unexpected cancellation?",
+      "page": 23,
+      "start": 1984,
+      "end": 2544,
+      "relevant_chunk_ids": [
+        "c330f4fb381ede78b2cbaa76fc0f051774dd2e6e8dad0faddc375fd585fd10dd"
+      ],
+      "reason": "The cancellation benefit describes unexpected circumstances and unrecoverable prepaid arrangements."
+    },
+    {
+      "id": "medical",
+      "query": "What overseas medical and hospital expenses does the policy describe?",
+      "page": 21,
+      "start": 3546,
+      "end": 4076,
+      "relevant_chunk_ids": [
+        "20c2ff10409d865014867fcb0d7f7e8db399ad0228aa0e4ba1bee75c8871e358"
+      ],
+      "reason": "The medical benefit describes eligible treatment, with policy conditions."
+    },
+    {
+      "id": "pre-existing",
+      "query": "How is cover for a pre-existing medical condition assessed?",
+      "page": 14,
+      "start": 1917,
+      "end": 2387,
+      "relevant_chunk_ids": [
+        "775715e4d212a31e64794db2b689b1deaa2cb8e623b8d1528e1919d7227d4f90"
+      ],
+      "reason": "This passage describes assessment outcomes and possible written acceptance, premiums and exclusions."
+    },
+    {
+      "id": "excess",
+      "query": "Where can I find the base excess that may be deducted from a claim?",
+      "page": 6,
+      "start": 5355,
+      "end": 5615,
+      "relevant_chunk_ids": [
+        "e8523d3d3dc5f8cb216fe0141eec07fc7470447fc00041f719b0a707d35649ca"
+      ],
+      "reason": "The excess section describes deductions and where the base excess is shown."
+    },
+    {
+      "id": "definition-excess",
+      "query": "What does excess mean in the policy definitions?",
+      "page": 44,
+      "start": 2885,
+      "end": 3020,
+      "relevant_chunk_ids": [
+        "d6f72ce21c199cb6f66ba66f41c0acf2415e4b6f8a352b42dc5b3976c7bce42b"
+      ],
+      "reason": "The definitions section defines excess for a claimable incident or event."
+    },
+    {
+      "id": "claims-evidence",
+      "query": "What supporting evidence should I provide, such as police reports and receipts?",
+      "page": 40,
+      "start": 4434,
+      "end": 4734,
+      "relevant_chunk_ids": [
+        "9f095016ec6bd1bf0f6a97ac351faee9b0d03fcc997d9b25734bf38c996b77cc"
+      ],
+      "reason": "Claims requirements list evidence examples and possible translations."
+    },
+    {
+      "id": "item-limit",
+      "query": "What single item limit applies to a mobile phone?",
+      "page": 27,
+      "start": 44,
+      "end": 279,
+      "relevant_chunk_ids": [
+        "bf71d222f93b228172e924274768cfd9d4b20a737de95fdd615a254834d70bf1"
+      ],
+      "reason": "This benefit passage states phone and other-item limits with plan-limit context."
+    },
+    {
+      "id": "definition-luggage",
+      "query": "What is the definition of luggage and personal effects?",
+      "page": 45,
+      "start": 697,
+      "end": 1067,
+      "relevant_chunk_ids": [
+        "3661c9654ab55f8e62144ea657f278838e9e0765dcb14ae74405e5820e101318",
+        "97342dec12496d094d60dc09dc42e9c1ad2a115c597db39513bd96a160d119a8"
+      ],
+      "reason": "The definition describes containers and carried items, then lists exclusions."
+    },
+    {
+      "id": "proof-ownership",
+      "query": "What documents can show proof of ownership and purchase value?",
+      "page": 45,
+      "start": 3978,
+      "end": 4268,
+      "relevant_chunk_ids": [
+        "3d570d0031b312b42dd66ce18703a51ea45f577d9ad5aeac948fdc55b335580a"
+      ],
+      "reason": "This definition describes documentary proof and alternatives."
+    }
+  ],
+  "chunker": "verified-headings-v1",
+  "chunk_size": 900,
+  "overlap": 150
+}

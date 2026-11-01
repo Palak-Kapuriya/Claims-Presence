@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "pds_id": "allianz-au-travel",
+      "edition": "prepared-2025-12-19-pol849-imp3748",
+      "title": "Allianz Travel Insurance Product Disclosure Statement",
+      "insurer": "Allianz Australia Insurance Limited",
+      "issuer": "AWP Australia Pty Ltd trading as Allianz Global Assistance",
+      "source_url": "https://cft-onex-api.agaassistance.com.au/api/document/pds/allianz-travel/",
+      "discovery_url": "https://travel.allianz.com.au/pds",
+      "link_evidence_url": "https://travel.allianz.com.au/assets/i18n/AU/en.json",
+      "prepared_date": "2025-12-19",
+      "effective_date": null,
+      "document_code": "POL849 / IMP3748",
+      "retrieved_date_australia_sydney": "2026-11-02",
+      "sha256": "cd38cfc46066384fcdfc5b7724933ac197d158f12ef4d4d8844e779eaf05cbf1",
+      "page_count": 47,
+      "plans": [
+        "Comprehensive",
+        "Basic",
+        "Domestic",
+        "Multi-Trip",
+        "Non-Medical"
+      ],
+      "redistribution_permission": "not_established; original PDF, canonical pages and full indexes are local-only",
+      "canonical_text_sha256": "8bc282095e83774f0c6ac0e3bc51ea02b386ab04b76326e88209a269996ac20a"
+    }
+  ]
+}

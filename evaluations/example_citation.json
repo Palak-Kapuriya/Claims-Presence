@@ -1,0 +1,23 @@
+{
+  "chunk_id": "7d541864f2fe513bdb99bb60338264846f4c8a6ea2d284debc576582a3d79e6d",
+  "page": 26,
+  "section": "4.1.1 What we cover",
+  "start": 3542,
+  "end": 4441,
+  "pds_id": "allianz-au-travel",
+  "edition": "prepared-2025-12-19-pol849-imp3748",
+  "document_title": "Allianz Travel Insurance Product Disclosure Statement",
+  "source_url": "https://cft-onex-api.agaassistance.com.au/api/document/pds/allianz-travel/",
+  "document_sha256": "cd38cfc46066384fcdfc5b7724933ac197d158f12ef4d4d8844e779eaf05cbf1",
+  "rank": 1,
+  "score": 0.028577260665441927,
+  "bm25_rank": 11,
+  "semantic_rank": 9,
+  "fused_rank": 1,
+  "fused_score": 0.028577260665441927,
+  "retriever": "hybrid",
+  "quote": "they are stolen, accidentally damaged or are permanently \nlost, unless they are:",
+  "quote_start": 3686,
+  "quote_end": 3766,
+  "query": "My baggage was stolen during my trip"
+}

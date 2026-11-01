@@ -182,3 +182,41 @@ not_verified.
 
 Full suite: **103 passed**, no failures or skips. TypeScript check and frontend
 production build passed. API spending remains **US$0**.
+
+# Sprint 4: PDS ingestion and hybrid retrieval
+
+Final offline suite: **145 passed in 3.98s**, 0 failed, 0 skipped. All 103 previous
+claim/document/orchestration tests remain passing. Frontend TypeScript check and
+production build passed (28 modules); pip check reports no broken requirements.
+
+`tests/test_rag.py` adds 42 cases covering synthetic-PDF ingestion, original hashes,
+byte/header limits, scanned/encrypted/malformed PDFs and deadlines, rejection of
+partial pages, deterministic IDs, page/offset provenance, recognised section
+boundaries, rejection of numbered body references as headings, corrupted citations,
+chunk parameters, BM25 ranking, semantic retrieval with deterministic doubles,
+invalid vectors, RRF scoring/duplicates, version isolation, malformed queries and
+top-k, duplicate registry entries, missing/corrupt/mismatched indexes, canonical
+hash tampering, embedding-cache reuse/corruption, metric definitions, disallowed
+URLs and redirects. Automated tests explicitly block socket connections and urllib
+openers globally, in addition to existing prohibitions on real model clients.
+The network-blocking test verifies that even the official downloader cannot make
+an outbound request inside the test suite.
+
+Separate real-world checks (outside unit tests):
+
+- Official PDF downloaded through the configured proxy and original SHA-256
+  verified; all 47 pages extracted successfully, strict pypdf 6.21.4 plain mode.
+- Versioned canonical-text hash verified; final index has 333 chunks.
+- Real pinned all-MiniLM-L6-v2 ONNX artifacts downloaded/verified; 384-dimensional
+  embeddings computed with CPUExecutionProvider and cached. No paid API used.
+- Real query retrieves the luggage clause at PDF page 26, section 4.1.1, hybrid
+  rank 1; every full returned chunk is verified against canonical source offsets.
+- 12-query evaluation: BM25 Recall@5 0.8333333333 / MRR@5 0.5694444444;
+  semantic 0.7083333333 / 0.3402777778; hybrid 0.8333333333 / 0.6138888889.
+  See retrieval_evaluation.md for label construction and limits.
+
+Neural unit-test doubles are not presented as model-quality evidence; actual
+semantic metrics come from real local ONNX inference. Full licensed source text
+and model weights are not committed. Automated tests need neither the insurer
+site nor downloaded model weights. No browser automation/load/security fuzz suite
+was added. No paid API calls or Sprint 5 changes. Actual API spending: **US$0**.

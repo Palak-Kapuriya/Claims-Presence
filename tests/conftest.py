@@ -14,3 +14,13 @@ def offline_extractors(monkeypatch):
     def denied(*args, **kwargs):
         raise AssertionError('Live model calls are prohibited in automated tests')
     monkeypatch.setattr(openai, 'OpenAI', denied)
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    import socket
+    import urllib.request
+    def denied(*args, **kwargs):
+        raise AssertionError('Network calls are prohibited in automated tests')
+    monkeypatch.setattr(socket.socket, 'connect', denied)
+    monkeypatch.setattr(urllib.request.OpenerDirector, 'open', denied)
