@@ -67,3 +67,42 @@ Only cached local files and CPU inference are used. A missing model is a failure
 not a keyword substitution. An edition or chunker mismatch rejects stale labels.
 The command atomically writes the result report without full policy text. Unit
 tests use deterministic embedding doubles; this command uses real neural vectors.
+
+# Sprint 4B: separate insurer/product/edition measurements
+
+The original Allianz 12-query dataset and result file are byte-for-byte unchanged.
+Recomputing the real neural evaluation in memory exactly matched the original
+report. A new selected-context report is separate at evaluations/allianz-au-travel.
+
+All additional measurements use the same real pinned local MiniLM encoder,
+BM25 parameters, RRF constant 60, candidate depth 30, top-k 5, size 900/overlap 150.
+Each new document has 10 source-span-labelled queries chosen before its ranking
+run. Query sets are curated and not identical between insurers; do not treat the
+scores as an insurer-quality comparison. No paid API calls.
+
+| Insurer / product / edition | BM25 Recall@5 | BM25 MRR@5 | Semantic Recall@5 | Semantic MRR@5 | Hybrid Recall@5 | Hybrid MRR@5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Allianz travel, 2025-12-19 (12 queries, preserved) | 0.8333 | 0.5694 | 0.7083 | 0.3403 | 0.8333 | 0.6139 |
+| Chubb single-trip, 2025-10-30 (10 queries) | 0.7000 | 0.5700 | 0.9000 | 0.7500 | 0.7000 | 0.6000 |
+| nib international, 2026-07-20 / IMP3833 (10 queries) | 0.7000 | 0.5833 | 1.0000 | 0.7250 | 0.9000 | 0.7083 |
+| nib international, 2024-08-05 / NP_INT_07 (10 queries) | 0.6000 | 0.4833 | 0.9000 | 0.5833 | 0.9000 | 0.5950 |
+| nib domestic, 2024-02-07 / NP_DOM_06 (10 queries) | 0.5000 | 0.3533 | 0.7000 | 0.4833 | 0.8000 | 0.3867 |
+
+Chubb and nib IMP3833 favour semantic retrieval on this set; hybrid is weaker.
+On nib domestic, hybrid recalls more labelled chunks but ranks the first relevant
+hit worse than semantic alone. No aggregate headline or claim that hybrid wins.
+Cover-More has no measurements because its PDF was not retrievable/verified.
+
+Labels/results live in evaluations/chubb-au-single-trip and
+ evaluations/nib-au-{international,domestic}/EDITION. Labels describe baggage,
+cancellation, delay, medical/evacuation wording, exclusions, excess and claims
+supporting evidence where present. Domestic medical evacuation is not substituted
+for overseas medical-treatment cover. Extra queries cover definitions, conditions
+or schedule limits; every label references that exact document's canonical page.
+
+These are document-level metrics, not plan-specific evaluation: selected plan
+context does not filter PDF table columns. The query corpus is small, labels
+non-exhaustive, and headers/footers/linearised tables can influence rankings.
+No production accuracy, insurer quality, coverage outcome or customer applicability
+is implied. Lifecycle of the older nib PDFs remains unknown; they are explicitly
+selected historical preparations, never automatic fallbacks.

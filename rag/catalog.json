@@ -1,0 +1,195 @@
+{
+  "schema_version": 2,
+  "insurers": [
+    {
+      "insurer_id": "allianz-au",
+      "name": "Allianz Australia Insurance Limited",
+      "legal_name": "Allianz Australia Insurance Limited",
+      "availability": "verified",
+      "unavailable_reason": null,
+      "products": [
+        {
+          "product_id": "travel",
+          "name": "Allianz Travel Insurance",
+          "plans": [
+            {
+              "plan_id": "comprehensive",
+              "name": "Comprehensive"
+            },
+            {
+              "plan_id": "basic",
+              "name": "Basic"
+            },
+            {
+              "plan_id": "domestic",
+              "name": "Domestic"
+            },
+            {
+              "plan_id": "multi-trip",
+              "name": "Multi-Trip"
+            },
+            {
+              "plan_id": "non-medical",
+              "name": "Non-Medical"
+            }
+          ],
+          "editions": [
+            {
+              "edition": "prepared-2025-12-19-pol849-imp3748",
+              "pds_id": "allianz-au-travel",
+              "document_id": "sha256:cd38cfc46066384fcdfc5b7724933ac197d158f12ef4d4d8844e779eaf05cbf1",
+              "plan_ids": [
+                "comprehensive",
+                "basic",
+                "domestic",
+                "multi-trip",
+                "non-medical"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Publicly accessible on retrieval date; current/superseded status and applicability to a customer are not established.",
+              "plan_filtering": "not_established"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "insurer_id": "chubb-au",
+      "name": "Chubb Insurance Australia Limited",
+      "legal_name": "Chubb Insurance Australia Limited",
+      "availability": "verified",
+      "unavailable_reason": null,
+      "products": [
+        {
+          "product_id": "leisure-travel-single-trip",
+          "name": "Chubb Travel Insurance Single Trip",
+          "plans": [
+            {
+              "plan_id": "overseas-essential",
+              "name": "Overseas Trip Essential"
+            },
+            {
+              "plan_id": "overseas-comprehensive",
+              "name": "Overseas Trip Comprehensive"
+            },
+            {
+              "plan_id": "overseas-prestige",
+              "name": "Overseas Trip Prestige"
+            },
+            {
+              "plan_id": "domestic",
+              "name": "Domestic Trip"
+            }
+          ],
+          "editions": [
+            {
+              "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+              "pds_id": "chubb-au-single-trip",
+              "document_id": "sha256:aee67585d9144f329624f8b658b05f8f5876c9b2fb3a3eec4e512371feb5ae76",
+              "plan_ids": [
+                "overseas-essential",
+                "overseas-comprehensive",
+                "overseas-prestige",
+                "domestic"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Publicly accessible on retrieval date; current/superseded status and applicability to a customer are not established.",
+              "plan_filtering": "not_established"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "insurer_id": "covermore-au",
+      "name": "Cover-More",
+      "legal_name": null,
+      "availability": "unavailable",
+      "unavailable_reason": "Official pages and user-supplied leisure PDF URL returned HTTP 403; no document bytes, edition or hash verified.",
+      "products": []
+    },
+    {
+      "insurer_id": "nib-travel-au",
+      "name": "nib Travel Insurance",
+      "legal_name": "Pacific International Insurance Pty Ltd",
+      "availability": "verified",
+      "unavailable_reason": null,
+      "products": [
+        {
+          "product_id": "international-travel",
+          "name": "nib International Travel Insurance",
+          "plans": [
+            {
+              "plan_id": "comprehensive",
+              "name": "Comprehensive"
+            },
+            {
+              "plan_id": "essentials",
+              "name": "Essentials"
+            },
+            {
+              "plan_id": "annual-multi-trip",
+              "name": "Annual Multi Trip"
+            }
+          ],
+          "editions": [
+            {
+              "edition": "prepared-2026-07-20-imp3833",
+              "pds_id": "nib-au-international",
+              "document_id": "sha256:3f503c38db409f8964533559943fd64ba5fb38f05e2fac9d8f88105803250c74",
+              "plan_ids": [
+                "comprehensive",
+                "essentials",
+                "annual-multi-trip"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Official API document publicly accessible on retrieval date; current/withdrawn status and customer applicability not established.",
+              "plan_filtering": "not_established"
+            },
+            {
+              "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+              "pds_id": "nib-au-international",
+              "document_id": "sha256:120d07d38ae9fc8c7d89665028d19197c08d9f62994d6605d720b6686b449728",
+              "plan_ids": [
+                "comprehensive",
+                "essentials",
+                "annual-multi-trip"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Official API document publicly accessible on retrieval date; current/withdrawn status and customer applicability not established.",
+              "plan_filtering": "not_established"
+            }
+          ]
+        },
+        {
+          "product_id": "domestic-travel",
+          "name": "nib Domestic Travel Insurance",
+          "plans": [
+            {
+              "plan_id": "australian-travel",
+              "name": "Australian Travel"
+            },
+            {
+              "plan_id": "cancellation-and-additional-expenses",
+              "name": "Cancellation and Additional Expenses"
+            }
+          ],
+          "editions": [
+            {
+              "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+              "pds_id": "nib-au-domestic",
+              "document_id": "sha256:45fe4304fbd4ac958ec8a0ad09f520a137deca8abda5139577b423a9c2d7805b",
+              "plan_ids": [
+                "australian-travel",
+                "cancellation-and-additional-expenses"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Official API document publicly accessible on retrieval date; current/withdrawn status and customer applicability not established.",
+              "plan_filtering": "not_established"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

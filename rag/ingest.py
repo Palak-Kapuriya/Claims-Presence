@@ -7,6 +7,11 @@ from pathlib import Path
 from rag.core import EXTRACTOR, RagError, make_index, registry_policy, save_index
 
 OFFICIAL_URL = 'https://cft-onex-api.agaassistance.com.au/api/document/pds/allianz-travel/'
+OFFICIAL_URLS = {OFFICIAL_URL,
+    'https://edocs.chubbtravelinsurance.com/app/documents/alias/AUCTI_II_PW_EN_ST/download',
+    'https://api.nibtravelinsurance.com/products/v1/nibau/regulatoryWordingDocuments/INT-COM/2?partnerGroupId=1',
+    'https://api.nibtravelinsurance.com/products/v1/nibau/regulatoryWordingDocuments/4180',
+    'https://api.nibtravelinsurance.com/products/v1/nibau/regulatoryWordingDocuments/4336'}
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PAGES = 100
 
@@ -17,7 +22,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def download(policy) -> bytes:
-    if policy.source_url != OFFICIAL_URL:
+    if policy.source_url not in OFFICIAL_URLS:
         raise RagError('Source is not the explicitly configured official URL')
     opener = urllib.request.build_opener(NoRedirect())
     with opener.open(policy.source_url, timeout=30) as response:

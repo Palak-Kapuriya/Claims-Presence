@@ -1,0 +1,120 @@
+{
+  "pds_id": "nib-au-domestic",
+  "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+  "chunker": "verified-headings-v1",
+  "chunk_size": 900,
+  "overlap": 150,
+  "labelling_rule": "Source spans selected before retrieval evaluation; all chunks covering at least half the span are relevant. Curated, non-exhaustive labels.",
+  "queries": [
+    {
+      "id": "baggage",
+      "query": "What does the wording say about lost or stolen luggage and personal effects?",
+      "page": 35,
+      "start": 1912,
+      "end": 2282,
+      "relevant_chunk_ids": [
+        "789cc36ef7042a4ae56f1ca2896029a567861fbcb3c91e28e47c2786da44838f"
+      ],
+      "reason": "The luggage benefit explains insured events and conditions."
+    },
+    {
+      "id": "cancellation",
+      "query": "What events can lead to cancellation or additional expenses?",
+      "page": 27,
+      "start": 1948,
+      "end": 2398,
+      "relevant_chunk_ids": [
+        "f5f19b2cdbddac9dde4011155acb0c3585952fb8d225268ed88d7b5ae5626214"
+      ],
+      "reason": "This section describes cancellation events, conditions and plan context."
+    },
+    {
+      "id": "delay",
+      "query": "What does travel delay cover for unexpected delays?",
+      "page": 32,
+      "start": 684,
+      "end": 1134,
+      "relevant_chunk_ids": [
+        "1373ecdded6f35ef24cd0898d23c4afd4224b5f205625ceb23089b819f95e288"
+      ],
+      "reason": "The delay benefit describes expenses and qualifying delays."
+    },
+    {
+      "id": "medical-evacuation",
+      "query": "What medical evacuation and repatriation expenses are described?",
+      "page": 31,
+      "start": 209,
+      "end": 659,
+      "relevant_chunk_ids": [
+        "a5b17c71eae113f3bf93a51b517a7e00311147ab781c8f2c8f71bd1c20df6bf0"
+      ],
+      "reason": "This benefit describes medical evacuation/repatriation with conditions; domestic medical treatment is not inferred."
+    },
+    {
+      "id": "exclusions",
+      "query": "What general exclusions must I read with each benefit?",
+      "page": 44,
+      "start": 0,
+      "end": 450,
+      "relevant_chunk_ids": [
+        "f5e21a6d5c400882d89324af0ab96d5096ce54ff6bf082340e74db37bf7896f9"
+      ],
+      "reason": "General exclusions apply across the wording."
+    },
+    {
+      "id": "excess",
+      "query": "How is the excess deducted when I make a claim?",
+      "page": 13,
+      "start": 514,
+      "end": 864,
+      "relevant_chunk_ids": [
+        "2cc132bf71b5457643771f3262d7570412dd46e413efbe82920cc8ea785509f8"
+      ],
+      "reason": "The excess paragraph describes deductions and multiple claims."
+    },
+    {
+      "id": "claims-evidence",
+      "query": "What receipts, medical certificates and other evidence should I give for a claim?",
+      "page": 47,
+      "start": 1477,
+      "end": 1777,
+      "relevant_chunk_ids": [
+        "d65cf76e6bd11c4c7c8d3a4716e45d0cfe866d74728501646088a5104b27c081"
+      ],
+      "reason": "The claims section lists required evidence and supporting information."
+    },
+    {
+      "id": "existing-medical",
+      "query": "What does the wording say about existing medical conditions?",
+      "page": 21,
+      "start": 1479,
+      "end": 1909,
+      "relevant_chunk_ids": [
+        "8ed9dacda3d7354c58ce1946e40845ca603811c01d8878d4494b2d572c26f8c8"
+      ],
+      "reason": "The medical-condition section describes declarations/conditions, not automatic acceptance."
+    },
+    {
+      "id": "luggage-limit",
+      "query": "Where does the schedule show luggage limits and sub-limits?",
+      "page": 16,
+      "start": 163,
+      "end": 443,
+      "relevant_chunk_ids": [
+        "a0f91eac8e804f308e3f1a5f735b6259f1c5a104ab61be5d519e5aa562fa357e"
+      ],
+      "reason": "A plan schedule lists luggage limits; this does not establish that plan applies to a customer."
+    },
+    {
+      "id": "claims-process",
+      "query": "What should I do when making an insurance claim?",
+      "page": 47,
+      "start": 513,
+      "end": 933,
+      "relevant_chunk_ids": [
+        "437fb350de4569d8f996bb8986aeb91febf787dba02891ebd449e11016726e36"
+      ],
+      "reason": "The claims section introduces duties and conditions when claiming."
+    }
+  ]
+}

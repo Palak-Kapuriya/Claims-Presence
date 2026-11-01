@@ -1,6 +1,6 @@
 # Australian Multi-Agent Travel Claims Triage
 
-Sprint 4 travel document-processing and PDS retrieval foundation, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 4B travel document-processing and multi-insurer PDS retrieval foundation, rebuilt from scratch. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -121,3 +121,30 @@ walkthrough, code explanations and your unfinished exercise. Final 12-query
 Recall@5: BM25 0.8333, semantic 0.7083, hybrid 0.8333. Detailed actual results and
 limitations: [docs/retrieval_evaluation.md](docs/retrieval_evaluation.md).
 Sprint 5 has not started.
+
+## Sprint 4B: explicit multi-insurer selection
+
+Allianz, Chubb single-trip and three nib-branded PDF editions are independently
+verified and indexed. nib's legal insurer is Pacific International Insurance Pty
+Ltd; it is not assumed to be nib itself. Cover-More remains unavailable: official
+pages and the supplied PDF return HTTP 403. No fictional edition was substituted.
+
+```sh
+.venv/bin/python -m rag policy-search \
+  --insurer-id chubb-au --product-id leisure-travel-single-trip \
+  --plan-id overseas-comprehensive \
+  --edition prepared-2025-10-30-cah-auctis-pds-1025 \
+  --query 'baggage theft' --top-k 5 --candidate-k 30
+```
+
+Use policy-ingest, policy-embed and policy-evaluate with the same explicit fields.
+See [multi-insurer RAG](docs/multi_insurer_rag.md) for every product/edition, the
+selection-first API, evidence-only comparison and your unfinished exercise.
+[Source register](docs/multi_insurer_sources.md) documents verified dates, hashes,
+plans and limitations. Plan context is validated, but passage applicability is
+not established; no plan-column interpretation or customer policy inference occurs.
+
+The original Allianz 12-query files/index remain unchanged. Per-edition retrieval
+metrics are in [retrieval evaluation](docs/retrieval_evaluation.md). Full text,
+PDFs and model artifacts remain local-only. Actual paid API spend: US$0.
+Sprint 4B only; Sprint 5 has not started.

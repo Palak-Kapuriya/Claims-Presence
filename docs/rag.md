@@ -1,4 +1,8 @@
-# Sprint 4: versioned PDS retrieval
+# Versioned PDS retrieval: Sprint 4 baseline and Sprint 4B
+
+Sprint 4B adds selection-first multi-insurer retrieval; see [multi_insurer_rag.md](multi_insurer_rag.md)
+and [multi_insurer_sources.md](multi_insurer_sources.md). The original Allianz
+examples and measurements below remain the preserved Sprint 4 baseline.
 
 Retrieval supplies evidence, not policy interpretation, eligibility or a coverage
 decision. Policy Agent remains a not-configured interpretation stub; it has not
@@ -246,3 +250,20 @@ passage scores are not calibrated probabilities. An official URL can change;
 hash mismatch requires new verification. No redistribution permission established;
 do not commit original/full canonical content. Tests use deterministic vector
 doubles; separate real-model evaluation supplies the reported semantic metrics.
+
+
+## Sprint 4B extension
+
+The fixed download allowlist now contains only five independently verified PDF
+URLs (Allianz, Chubb and three nib editions). It is not an arbitrary hostname/API
+fetcher. Each source has an immutable byte hash and its own canonical metadata.
+Source-specific Chubb/nib heading recognisers extend chunking without altering
+Allianz's algorithm/results. The v2 catalogue normalises insurer → product → plan
+and shared edition/source bindings above the compatible v1 source registry.
+
+Use policy-search/ingest/embed/evaluate for explicit insurer/product/plan/edition
+resolution. Unknown or incomplete selections fail before retrieval. Legacy
+commands remain document-only compatibility helpers, not policy inference.
+Source-verified plan selection is context only; plan_applicability is explicitly
+not_established in every selected result. See multi_insurer_rag.md for the current
+unfinished exercise and three interview questions. No Sprint 5 interpretation.

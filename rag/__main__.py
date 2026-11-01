@@ -14,9 +14,12 @@ CACHE = Path('.cache/rag')
 
 def main():
     parser = argparse.ArgumentParser(description='Version-isolated PDS evidence retrieval; no coverage decisions')
-    parser.add_argument('command', choices=['ingest', 'model-download', 'embed', 'search', 'evaluate'])
-    parser.add_argument('--pds-id', default=PDS_ID)
-    parser.add_argument('--edition', default=EDITION)
+    parser.add_argument('command', choices=['ingest', 'model-download', 'embed', 'search', 'evaluate', 'policy-search', 'policy-ingest', 'policy-embed', 'policy-evaluate'])
+    parser.add_argument('--pds-id')
+    parser.add_argument('--edition')
+    parser.add_argument('--insurer-id')
+    parser.add_argument('--product-id')
+    parser.add_argument('--plan-id')
     parser.add_argument('--query')
     parser.add_argument('--mode', choices=['bm25', 'semantic', 'hybrid'], default='hybrid')
     parser.add_argument('--top-k', type=int, default=5)
@@ -25,14 +28,51 @@ def main():
     parser.add_argument('--chunk-size', type=int, default=900)
     parser.add_argument('--overlap', type=int, default=150)
     args = parser.parse_args()
-    if args.command == 'search':
+    if args.command in {'search', 'policy-search'}:
         if not 1 <= args.candidate_k <= 100 or args.candidate_k < args.top_k:
             parser.error('--candidate-k must be 1–100 and at least --top-k')
         try:
             validate_query(args.query, args.top_k)
         except RagError as exc:
             parser.error(str(exc))
-    policy = registry_policy(args.pds_id, args.edition)
+    if args.command.startswith('policy-'):
+        if args.pds_id is not None:
+            parser.error('Use insurer/product/plan identifiers, not --pds-id, for policy selection')
+        from rag.selection import resolve_policy
+        from rag.service import index_directory, open_selected
+        try:
+            selection = resolve_policy(args.insurer_id, args.product_id, args.plan_id, args.edition)
+        except RagError as exc:
+            parser.error(str(exc))
+        directory = index_directory(selection.policy, CACHE, args.chunk_size, args.overlap)
+        if args.command == 'policy-ingest':
+            index = ingest(selection.policy, directory / 'index.json', size=args.chunk_size, overlap=args.overlap)
+            print(json.dumps({'selection': selection.model_dump(exclude={'policy'}),
+                              'pages': len(index.pages), 'chunks': len(index.chunks)}))
+            return
+        selected = open_selected(selection, args.mode if args.command == 'policy-search' else 'hybrid',
+                                 CACHE, args.chunk_size, args.overlap)
+        if args.command == 'policy-search':
+            print(json.dumps(selected.search(args.query, args.top_k, args.mode, args.candidate_k), indent=2))
+        elif args.command == 'policy-embed':
+            print(json.dumps({'vectors': len(selected.retriever.semantic.vectors),
+                              'selection': selection.model_dump(exclude={'policy'})}))
+        else:
+            from rag.evaluation import evaluate
+            from rag.core import atomic_json
+            evaluation_dir = Path('evaluations') / selection.policy.pds_id / selection.edition
+            if not (evaluation_dir / 'queries.json').exists():
+                evaluation_dir = Path('evaluations') / selection.policy.pds_id
+            labels = Path('evaluations/pds_queries.json') if selection.policy.pds_id == PDS_ID else evaluation_dir / 'queries.json'
+            report = evaluate(selected.retriever, labels)
+            report['selection'] = selection.model_dump(exclude={'policy'})
+            atomic_json(evaluation_dir / 'results.json', report)
+            print(json.dumps(report['metrics'], indent=2))
+        return
+    # Retained Sprint 4 document-only CLI; it does not select a customer's insurer or plan.
+    if any([args.insurer_id, args.product_id, args.plan_id]):
+        parser.error('Use policy-search/ingest/embed/evaluate for explicit insurer/product/plan selection')
+    policy = registry_policy(args.pds_id or PDS_ID, args.edition or EDITION)
     directory = CACHE / policy.pds_id / policy.edition / f'{CHUNKER}-{args.chunk_size}-{args.overlap}'
     if args.command == 'model-download':
         spec = json.loads(Path('rag/model.json').read_text())

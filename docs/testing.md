@@ -233,3 +233,44 @@ loading. No model weights or network are needed.
 Full suite: **153 passed**, no failures or skips. Frontend TypeScript check and
 production build passed. Existing evaluation remains at candidate depth 30.
 Actual paid API spending remains **US$0**.
+
+# Sprint 4B: multi-insurer/product/edition retrieval
+
+Final backend suite: **200 passed in 4.25s**, no failures/skips.
+All 153 prior cases pass. Frontend TypeScript check and Vite build passed (28 modules).
+pip check reports no broken requirements. No outbound calls or real model clients
+are permitted in unit tests; local neural evaluation is a separate runtime check.
+
+47 new cases in tests/test_selection.py cover typed hierarchy and shared-plan
+source identity; unknown/missing/mismatched insurer/product/plan/edition; unavailable
+sources; duplicate/conflicting catalogue dimensions and document bindings; multiple
+products; separate nib legal insurer/brand identity and explicit effective dates;
+Allianz/Chubb/nib query isolation across BM25/semantic doubles/hybrid; cross-edition
+index rejection and distinct chunk namespaces; independent comparison result groups;
+missing catalogue/index failure before model loading; mixed CLI identifiers;
+selection-first required flags and candidate-k forwarding.
+
+Allianz baseline dataset/result/citation files are pinned by test SHA-256, and its
+original PDF hash remains unchanged. Its actual local index SHA-256 stayed
+`d7913c5977f654b2db6caaaa182237f04b8c693e90b883e8201981f444845df3`.
+Recomputed real neural evaluation exactly matched the unchanged baseline report.
+
+Actual source/runtime checks outside unit tests:
+
+- Chubb: independently downloaded official linked PDF; 72 pages / 329 chunks.
+- nib international IMP3833: official supplied API PDF; 66 pages / 291 chunks.
+- nib international NP_INT_07: official supplied API PDF; 65 pages / 291 chunks.
+- nib domestic NP_DOM_06: official supplied API PDF; 53 pages / 229 chunks.
+- Every original-byte hash, canonical-text hash and complete page count verified.
+- All four new indexes reproduced byte-identically from the verified original
+  bytes; existing indexes were validated, never silently overwritten.
+- Neural vectors generated/cached locally and all four new editions evaluated
+  independently. Actual metrics: retrieval_evaluation.md, not synthetic doubles.
+- Short Chubb/nib citation examples independently verified against canonical page
+  slices and their retrieved parent chunks. No full licensed text committed.
+- Cover-More pages and exact supplied leisure PDF returned HTTP 403. No fake data,
+  index or evaluation. The nib hub is also blocked, but supplied API PDFs succeeded.
+
+No browser automation, production load test, parser fuzzing, customer-policy
+integration, plan-applicability interpretation or paid API calls were added.
+Actual API spending remains US$0; Sprint 5 has not started.

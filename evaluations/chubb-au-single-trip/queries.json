@@ -1,0 +1,121 @@
+{
+  "pds_id": "chubb-au-single-trip",
+  "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+  "chunker": "verified-headings-v1",
+  "chunk_size": 900,
+  "overlap": 150,
+  "labelling_rule": "Source spans selected before retrieval evaluation; all chunks covering at least half the span are relevant. Not exhaustive relevance judgements.",
+  "queries": [
+    {
+      "id": "baggage",
+      "query": "What does the policy say about baggage lost or stolen during a trip?",
+      "page": 49,
+      "start": 532,
+      "end": 982,
+      "relevant_chunk_ids": [
+        "3490ec5af8f4d03e79675b683d85b9c5604dfe1c1dadf96f465be6a4f604e449"
+      ],
+      "reason": "The baggage cover clause describes loss/theft events and conditions."
+    },
+    {
+      "id": "cancellation",
+      "query": "What unforeseen events can cause trip cancellation or amendment?",
+      "page": 34,
+      "start": 506,
+      "end": 956,
+      "relevant_chunk_ids": [
+        "e1fa412fd114749224725aecd9d9e7d6da33e682a9879f4374dfda7e8cc05b1a"
+      ],
+      "reason": "Cancellation cover describes specified unforeseen events."
+    },
+    {
+      "id": "delay",
+      "query": "What happens if my scheduled flight is delayed for six hours?",
+      "page": 47,
+      "start": 486,
+      "end": 936,
+      "relevant_chunk_ids": [
+        "467036be277ce2168f96b47eec33aeb1ac25f69ab8c2c29cf0e21c771199a421"
+      ],
+      "reason": "The trip-delay section describes flight delays and other disruption."
+    },
+    {
+      "id": "medical",
+      "query": "What overseas emergency medical treatment and hospital expenses are described?",
+      "page": 38,
+      "start": 511,
+      "end": 1011,
+      "relevant_chunk_ids": [
+        "54325473b4db131f9b9d95c307c5b48a4b4a9301a889ae7381ded4c52a029503"
+      ],
+      "reason": "The medical section describes emergencies and expenses, with conditions."
+    },
+    {
+      "id": "baggage-exclusions",
+      "query": "What baggage exclusions apply to items left unattended or loaned to me?",
+      "page": 51,
+      "start": 277,
+      "end": 827,
+      "relevant_chunk_ids": [
+        "33fe49d7fcb66b67aed26fe298d2e19ac3115e1340730250e5a3bb282ea0e1c1"
+      ],
+      "reason": "Baggage exclusions address reporting and excluded circumstances."
+    },
+    {
+      "id": "excess",
+      "query": "How is the excess applied before claim limits?",
+      "page": 19,
+      "start": 996,
+      "end": 1396,
+      "relevant_chunk_ids": [
+        "13912b250b87c14ed9aabb44bdd26ed661943684d97d5fdecf2003f7de6596c1"
+      ],
+      "reason": "The excess definition explains deductions before limits."
+    },
+    {
+      "id": "claims-evidence",
+      "query": "What supporting documents should I provide for a claim?",
+      "page": 64,
+      "start": 943,
+      "end": 1443,
+      "relevant_chunk_ids": [
+        "5d808ae3744100aceaabb2aeda0dc76ad23d7e2a5b9b94ecab4b97e706f79cfa"
+      ],
+      "reason": "Claims requirements list medical reports, receipts and reporting evidence."
+    },
+    {
+      "id": "general-exclusions",
+      "query": "Is changing my mind about travel excluded?",
+      "page": 61,
+      "start": 253,
+      "end": 723,
+      "relevant_chunk_ids": [
+        "5ca30a75cbb3304b8e9acfa14ff9e694261d7d8805489603fe6de69b244525dd"
+      ],
+      "reason": "General exclusions describe change of mind and other exclusions."
+    },
+    {
+      "id": "definition-baggage",
+      "query": "What is the definition of personal baggage?",
+      "page": 21,
+      "start": 767,
+      "end": 1037,
+      "relevant_chunk_ids": [
+        "1799d0802719080988334d7f242548ab83f59a030f3825cd7256959d93f9346d"
+      ],
+      "reason": "The definition specifies personal-use items and distinguishes valuables."
+    },
+    {
+      "id": "definition-unattended",
+      "query": "What does unattended mean for my belongings?",
+      "page": 23,
+      "start": 2246,
+      "end": 2431,
+      "relevant_chunk_ids": [
+        "838395b7baab45124ee175c4c66f9c963affc9515d22232805a178e972fa8029",
+        "e8ab3c2717853c37a41296ad19c2f436635a0c96ec18e3a1bf0643992de0111a"
+      ],
+      "reason": "The definition describes carrying or observation distance."
+    }
+  ]
+}

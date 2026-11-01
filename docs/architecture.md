@@ -1,4 +1,4 @@
-# Architecture and learning guide: Sprint 4
+# Architecture and learning guide: Sprint 4B
 
 ## Repository structure
 
@@ -194,3 +194,23 @@ explanations and unfinished exercise; [pds_source.md](pds_source.md) for source 
 edition verification; [retrieval_evaluation.md](retrieval_evaluation.md) for actual
 12-query neural/BM25/hybrid measurements. Originals, canonical text and weights
 stay in ignored .cache, distinct from synthetic customer documents.
+
+
+## Sprint 4B: selection before retrieval
+
+The typed v2 catalogue in rag/catalog.json links insurer namespaces, products,
+plans and editions to the existing v1 document registry. resolve_policy rejects
+missing/unknown/ambiguous/unavailable choices before any ranking. open_selected
+validates exact index identity; SelectedRetriever adds legal/marketed insurer,
+product, plan context, edition and source-document identity to verified passages.
+Plan applicability and lifecycle remain explicitly unestablished/unknown.
+
+Allianz's original entry, index and evaluation files are preserved. Chubb and
+three nib-branded PDF editions have isolated indexes/caches and source-specific
+heading profiles. The small comparison interface runs independent selected
+searches and returns separate evidence groups; it never merges policy context.
+Cover-More is unavailable rather than fictionalised. Claims still require human
+review with decision=not_made. There is no interpretation integration or Sprint 5.
+
+See multi_insurer_rag.md for the selection diagram and API, and
+multi_insurer_sources.md for official provenance and failed source attempts.

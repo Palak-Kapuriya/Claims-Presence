@@ -115,6 +115,40 @@ def heading(line: str) -> str | None:
     return None
 
 
+
+def chubb_heading(line: str) -> str | None:
+    text = line.strip()
+    known = {
+        'General Terms and Conditions', 'Eligibility Criteria', 'Choice of Plans and Coverage Options',
+        'Excess', 'Pre-Existing Medical Conditions', 'Definitions', 'Coverage Summary',
+        'Schedule of Benefits', 'General Exclusions Applicable to All Sections',
+        'How do I make a claim?', 'What will I need to submit a claim online?',
+        'What should I do before I submit a claim?', 'What We Cover',
+    }
+    if text in known:
+        return text
+    if '..' not in text and (re.fullmatch(r'Section [A-M] - [A-Z][^\n]{5,120}', text) or
+       text.startswith(('Terms and Conditions applicable to ', 'Exclusions applicable to ',
+                        'Excess applicable to ', 'Depreciation applicable to '))):
+        return text
+    return None
+
+
+def nib_heading(line: str) -> str | None:
+    text = line.strip()
+    headings = {
+        'About this document', 'Important information', 'Plans', 'Comprehensive Plan',
+        'Essentials Plan', 'Annual Multi Trip Plan', 'Australian Travel Plan',
+        'Cancellation and Additional Expenses Plan', 'Definitions', 'Existing medical conditions',
+        'Cancellation and additional expenses', 'Medical expenses', 'Overseas medical expenses',
+        'Medical evacuation and repatriation', 'Extra travel cover', 'Travel delay',
+        'Rental vehicle expenses', 'Luggage', 'Luggage and personal effects',
+        'Personal accident', 'Personal liability', 'Coronavirus travel costs',
+        'General exclusions', 'Claims', 'Financial Services Guide', 'About the Insurer',
+        'What is covered?', 'What is not covered?', 'What is the most we will pay?',
+    }
+    return text if text in headings else None
+
 def chunk_pages(policy: Policy, pages: list[str], size: int = 900, overlap: int = 150) -> list[Chunk]:
     if not 100 <= size <= 3000 or not 0 <= overlap < size:
         raise RagError('Require chunk size 100..3000 and overlap 0..size-1')
@@ -125,7 +159,12 @@ def chunk_pages(policy: Policy, pages: list[str], size: int = 900, overlap: int 
         boundaries = [(0, section)]
         offset = 0
         for line in text.splitlines(keepends=True):
-            found = heading(line)
+            if policy.pds_id.startswith('nib-au-'):
+                found = nib_heading(line) if page_number >= 4 else None
+            elif policy.pds_id == 'chubb-au-single-trip':
+                found = chubb_heading(line) if page_number >= 5 else None
+            else:
+                found = heading(line)
             if found == 'Policy Benefits':
                 benefits_active = True
             if found and found[0].isdigit() and not benefits_active:
