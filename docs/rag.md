@@ -82,7 +82,7 @@ Use `--mode bm25` without neural artifacts; `semantic` and `hybrid` fail explici
 if unavailable. Missing files/dependencies are errors, not fake semantic results.
 
 All commands accept `--pds-id` and `--edition`; both must match the registry.
-Search accepts `--top-k` 1–100. Library search accepts candidate_k, default 30,
+Search accepts `--top-k` 1–100 and `--candidate-k` 1–100. Candidate depth defaults to 30,
 which must be at least top_k. CLI chunk-size and overlap must match those used
 at ingestion; each configuration has its own local directory. An existing,
 different index is not overwritten. Re-running identical ingestion is idempotent.
@@ -207,11 +207,23 @@ return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 8. Add its reciprocal-rank contribution.
 9. Sort by descending fused score and stable ID to resolve ties.
 
-## Your small exercise (not implemented)
+## Completed candidate-depth exercise
 
-Add a `--candidate-k` CLI option and pass it to library search. Test that a value
-smaller than top-k fails and that valid values reach the retriever. Keep default
-30, edition isolation and no-decision behaviour. Do not tune on evaluation labels.
+`--candidate-k` now reaches library search, with default 30. It controls the number
+of candidate passages from each retriever before RRF; `--top-k` controls final
+returned results. Values must be integers in 1–100 and candidate-k must be at least
+top-k. Invalid search arguments fail before loading indexes or neural weights.
+
+```sh
+.venv/bin/python -m rag search --query 'My baggage was stolen during my trip' --top-k 5 --candidate-k 30
+```
+
+For this query the relevant clause ranks 11 and 9 before fusion. Candidate depth
+5 excludes it; depth 30 lets RRF consider it. Larger candidate sets are not a
+guarantee of better quality. Eight CLI cases test defaults, custom/equal/maximum
+depths and invalid inputs. Edition isolation and evidence-only behaviour remain.
+The evaluation command retains its fixed depth of 30; this search option does not
+silently change the recorded evaluation protocol.
 
 ## Three interview questions
 

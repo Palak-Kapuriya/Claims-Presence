@@ -220,3 +220,16 @@ semantic metrics come from real local ONNX inference. Full licensed source text
 and model weights are not committed. Automated tests need neither the insurer
 site nor downloaded model weights. No browser automation/load/security fuzz suite
 was added. No paid API calls or Sprint 5 changes. Actual API spending: **US$0**.
+
+## Completed candidate-depth CLI exercise
+
+Eight cases added: `test_cli_candidate_k_reaches_retriever` checks `default`,
+`custom`, `equal_to_top_k`, and `maximum`; `test_cli_rejects_invalid_candidate_k_before_loading`
+checks `below_top_k`, `zero`, `above_maximum`, and `non_integer`. All pass.
+The tests execute the CLI with synthetic indexes, verify actual argument forwarding
+and edition/evidence-only output, and ensure invalid arguments fail before index
+loading. No model weights or network are needed.
+
+Full suite: **153 passed**, no failures or skips. Frontend TypeScript check and
+production build passed. Existing evaluation remains at candidate depth 30.
+Actual paid API spending remains **US$0**.

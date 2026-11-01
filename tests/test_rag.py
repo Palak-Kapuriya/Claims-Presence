@@ -235,3 +235,40 @@ def test_invalid_top_k(index,top_k):
 def test_no_network_even_when_downloader_is_called():
     with pytest.raises(AssertionError,match='Network'):
         download(registry_policy(PDS,EDITION))
+
+
+@pytest.mark.parametrize('arguments,expected', [
+    ([],30), (['--candidate-k','12'],12),
+    (['--candidate-k','5'],5), (['--candidate-k','100'],100),
+], ids=['default','custom','equal_to_top_k','maximum'])
+def test_cli_candidate_k_reaches_retriever(index,monkeypatch,capsys,arguments,expected):
+    import rag.__main__ as cli
+    captured=[]
+    class RecordingRetriever(Retriever):
+        def search(self,*args,**kwargs):
+            captured.append(kwargs['candidate_k'])
+            return super().search(*args,**kwargs)
+    monkeypatch.setattr(cli,'registry_policy',lambda *args:index.policy)
+    monkeypatch.setattr(cli,'load_index',lambda *args:index)
+    monkeypatch.setattr(cli,'Retriever',RecordingRetriever)
+    monkeypatch.setattr('sys.argv',['rag','search','--query','luggage theft','--mode','bm25',*arguments])
+    cli.main()
+    results=json.loads(capsys.readouterr().out)
+    assert captured==[expected]
+    assert results
+    assert all(r['edition']=='test' and r['pds_id']=='synthetic' for r in results)
+    assert all('decision' not in r for r in results)
+
+
+@pytest.mark.parametrize('value',['4','0','101','not-an-integer'],
+                         ids=['below_top_k','zero','above_maximum','non_integer'])
+def test_cli_rejects_invalid_candidate_k_before_loading(value,monkeypatch,capsys):
+    import rag.__main__ as cli
+    def unexpected_load(*args):
+        pytest.fail('Invalid arguments must fail before loading an index or model')
+    monkeypatch.setattr(cli,'load_index',unexpected_load)
+    monkeypatch.setattr('sys.argv',['rag','search','--query','luggage','--candidate-k',value])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code==2
+    assert '--candidate-k' in capsys.readouterr().err

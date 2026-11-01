@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 from rag.core import CHUNKER, RagError, registry_policy, load_index
 from rag.ingest import ingest
-from rag.retrieval import Retriever
+from rag.retrieval import Retriever, validate_query
 
 PDS_ID = 'allianz-au-travel'
 EDITION = 'prepared-2025-12-19-pol849-imp3748'
@@ -20,9 +20,18 @@ def main():
     parser.add_argument('--query')
     parser.add_argument('--mode', choices=['bm25', 'semantic', 'hybrid'], default='hybrid')
     parser.add_argument('--top-k', type=int, default=5)
+    parser.add_argument('--candidate-k', type=int, default=30,
+                        help='Candidates from each retriever before fusion (1–100, at least top-k)')
     parser.add_argument('--chunk-size', type=int, default=900)
     parser.add_argument('--overlap', type=int, default=150)
     args = parser.parse_args()
+    if args.command == 'search':
+        if not 1 <= args.candidate_k <= 100 or args.candidate_k < args.top_k:
+            parser.error('--candidate-k must be 1–100 and at least --top-k')
+        try:
+            validate_query(args.query, args.top_k)
+        except RagError as exc:
+            parser.error(str(exc))
     policy = registry_policy(args.pds_id, args.edition)
     directory = CACHE / policy.pds_id / policy.edition / f'{CHUNKER}-{args.chunk_size}-{args.overlap}'
     if args.command == 'model-download':
@@ -59,7 +68,8 @@ def main():
     if args.command == 'embed':
         print(json.dumps({'vectors':len(vectors), 'dimension':len(vectors[0]), 'model_identity':model.identity}))
     elif args.command == 'search':
-        print(json.dumps(retriever.search(args.query, policy.pds_id, policy.edition, args.top_k, args.mode), indent=2))
+        print(json.dumps(retriever.search(args.query, policy.pds_id, policy.edition,
+                                         args.top_k, args.mode, candidate_k=args.candidate_k), indent=2))
     else:
         from rag.evaluation import evaluate
         report = evaluate(retriever, Path('evaluations/pds_queries.json'))
