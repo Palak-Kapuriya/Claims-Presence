@@ -51,10 +51,14 @@ def test_missing_unknown_mismatched_selection_rejected(args):
     with pytest.raises(RagError):resolve_policy(*args)
 
 
-@pytest.mark.parametrize('insurer',['covermore-au'])
-def test_unavailable_sources_not_selectable(insurer):
+def test_unavailable_sources_not_selectable(tmp_path):
+    from rag.selection import CATALOG
+    catalog=json.loads(CATALOG.read_text())
+    insurer=next(i for i in catalog['insurers'] if i['insurer_id']=='covermore-au')
+    insurer.update(availability='unavailable',unavailable_reason='Synthetic access failure',products=[])
+    path=tmp_path/'catalog.json';path.write_text(json.dumps(catalog))
     with pytest.raises(RagError,match='unavailable'):
-        resolve_policy(insurer,'travel','comprehensive','unknown')
+        resolve_policy('covermore-au','travel','international-comprehensive','unknown',catalog_path=path)
 
 
 @pytest.mark.parametrize('mode',['bm25','semantic','hybrid'])
@@ -237,3 +241,68 @@ def test_three_insurer_namespaces_are_disjoint():
     selected=[synthetic_selected(a) for a in [A,C,N]]
     ids=[{r['chunk_id'] for r in s.search('baggage theft',mode='hybrid')} for s in selected]
     assert all(ids[i].isdisjoint(ids[j]) for i in range(3) for j in range(i+1,3))
+
+
+
+M=('covermore-au','travel','international-comprehensive','prepared-2025-09-18-issue7-cpc-cbi')
+
+
+def test_covermore_uploaded_source_and_shared_seven_plans():
+    selection=resolve_policy(*M)
+    assert selection.insurer_legal_name=='Zurich Australian Insurance Limited'
+    assert selection.policy.prepared_date=='2025-09-18'
+    assert selection.policy.effective_date=='2025-10-15'
+    assert selection.policy.page_count==56
+    assert selection.policy.document_code=='PDS Issue 7 (CPC | CBI)'
+    assert selection.source_acquisition=='user_upload'
+    assert selection.remote_bytes_verified is False
+    product=next(i for i in load_catalog().insurers if i.insurer_id==M[0]).products[0]
+    assert len(product.plans)==7
+    assert len(product.editions)==1
+    assert resolve_policy(M[0],M[1],'domestic-basic',M[3]).document_id==selection.document_id
+
+
+@pytest.mark.parametrize('mode',['bm25','semantic','hybrid'])
+def test_covermore_has_separate_namespace_and_visible_upload_provenance(mode):
+    selected=synthetic_selected(M)
+    results=selected.search('baggage theft',mode=mode)
+    assert results
+    other_ids=set()
+    for args in [A,C,N]:
+        other_ids.update(r['chunk_id'] for r in synthetic_selected(args).search('baggage theft',mode=mode))
+    assert not {r['chunk_id'] for r in results} & other_ids
+    assert all(r['insurer_id']=='covermore-au' and r['source_acquisition']=='user_upload' for r in results)
+    assert all(r['remote_bytes_verified'] is False and r['source_context_warning'] for r in results)
+    assert all(r['plan_applicability']=='not_established' and 'decision' not in r for r in results)
+
+
+def test_commercial_covermore_products_are_not_in_leisure_catalog():
+    for product in ['business','corporate']:
+        with pytest.raises(RagError,match='product'):
+            resolve_policy(M[0],product,M[2],M[3])
+
+
+def test_covermore_requires_explicit_local_file_instead_of_claiming_download():
+    from rag.ingest import download
+    with pytest.raises(RagError,match='user upload'):
+        download(resolve_policy(*M).policy)
+
+
+def test_claimed_download_without_remote_verification_is_rejected(tmp_path):
+    from rag.selection import CATALOG
+    catalog=json.loads(CATALOG.read_text())
+    edition=next(i for i in catalog['insurers'] if i['insurer_id']==M[0])['products'][0]['editions'][0]
+    edition['source_acquisition']='official_download'
+    path=tmp_path/'catalog.json';path.write_text(json.dumps(catalog))
+    with pytest.raises(RagError,match='provenance'):
+        load_catalog(path)
+
+
+def test_uploaded_source_cannot_drop_provenance_through_legacy_cli(monkeypatch,capsys):
+    import rag.__main__ as cli
+    monkeypatch.setattr('sys.argv',['rag','search','--query','baggage',
+        '--pds-id','covermore-au-travel','--edition',M[3]])
+    monkeypatch.setattr(cli,'load_index',lambda *args:pytest.fail('Legacy index loaded for uploaded source'))
+    with pytest.raises(SystemExit) as error:cli.main()
+    assert error.value.code==2
+    assert 'policy-search' in capsys.readouterr().err

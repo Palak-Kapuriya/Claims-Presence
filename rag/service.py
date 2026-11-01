@@ -25,7 +25,9 @@ class SelectedRetriever:
                                         top_k, mode, candidate_k)
         context = selection.model_dump(exclude={'policy'})
         return [{**r, **context, 'plan_context_warning':
-                 'Selected plan is context only. Passage applicability is not established; read schedules, conditions and certificate.'}
+                 'Selected plan is context only. Passage applicability is not established; read schedules, conditions and certificate.',
+                 'source_context_warning': None if selection.remote_bytes_verified else
+                 'User-uploaded source; matching bytes at the associated official URL are not independently verified.'}
                 for r in results]
 
 

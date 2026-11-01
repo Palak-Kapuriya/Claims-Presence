@@ -272,3 +272,40 @@ def test_cli_rejects_invalid_candidate_k_before_loading(value,monkeypatch,capsys
         cli.main()
     assert exc.value.code==2
     assert '--candidate-k' in capsys.readouterr().err
+
+
+def test_explicit_local_file_cli_ingestion_is_hash_verified_and_repeatable(tmp_path,monkeypatch,capsys):
+    import rag.__main__ as cli
+    content=pdf('Synthetic local policy only')
+    pages=extract_pages(content)
+    p=policy(pages,sha256=hashlib.sha256(content).hexdigest())
+    source=tmp_path/'synthetic policy.pdf';source.write_bytes(content)
+    monkeypatch.setattr(cli,'registry_policy',lambda *args:p)
+    monkeypatch.setattr(cli,'CACHE',tmp_path/'cache')
+    monkeypatch.setattr('sys.argv',['rag','ingest','--source-file',str(source)])
+    cli.main()
+    assert json.loads(capsys.readouterr().out)['pages']==1
+    path=tmp_path/'cache'/p.pds_id/p.edition/'verified-headings-v1-900-150'/'index.json'
+    previous=path.read_bytes()
+    cli.main();capsys.readouterr()
+    assert path.read_bytes()==previous
+    source.write_bytes(pdf('Different synthetic policy'))
+    with pytest.raises(RagError,match='SHA-256'):
+        cli.main()
+    assert path.read_bytes()==previous
+
+
+def test_source_file_rejected_for_search(monkeypatch,capsys):
+    import rag.__main__ as cli
+    monkeypatch.setattr('sys.argv',['rag','search','--query','luggage','--source-file','anything.pdf'])
+    with pytest.raises(SystemExit) as error:cli.main()
+    assert error.value.code==2
+    assert 'only valid for ingestion' in capsys.readouterr().err
+
+
+def test_covermore_profile_rejects_numbered_body_references():
+    from rag.core import covermore_heading
+    assert covermore_heading('SECTION 4: Amendment or Cancellation Costs;') is None
+    assert covermore_heading('SECTION 21: Cruise Cover on pages 44-45 for details of') is None
+    assert covermore_heading('SECTION 2: Additional Expenses or the plan You have.') is None
+    assert covermore_heading('SECTION 5: Luggage and Travel')=='SECTION 5: Luggage and Travel'

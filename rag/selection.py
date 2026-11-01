@@ -21,6 +21,8 @@ class Edition(Contract):
     lifecycle_status: Literal['unknown', 'current', 'superseded', 'withdrawn']
     lifecycle_note: str
     plan_filtering: Literal['not_established']
+    source_acquisition: Literal['official_download', 'user_upload'] = 'official_download'
+    remote_bytes_verified: bool = True
 
 
 class Product(Contract):
@@ -56,6 +58,8 @@ class PolicySelection(Contract):
     document_id: str
     lifecycle_status: str
     plan_applicability: Literal['not_established'] = 'not_established'
+    source_acquisition: Literal['official_download', 'user_upload'] = 'official_download'
+    remote_bytes_verified: bool = True
     policy: Policy
 
 
@@ -80,6 +84,8 @@ def load_catalog(path: Path = CATALOG, registry_path: Path = REGISTRY) -> Catalo
                 unique([e.edition for e in product.editions], 'product editions')
                 plans = {p.plan_id: p.name for p in product.plans}
                 for edition in product.editions:
+                    if edition.source_acquisition == 'official_download' and not edition.remote_bytes_verified:
+                        raise RagError('Downloaded provenance requires verified remote bytes')
                     unique(edition.plan_ids, 'edition plans')
                     if not set(edition.plan_ids) <= plans.keys():
                         raise RagError('Edition references unsupported plan')
@@ -127,4 +133,5 @@ def resolve_policy(insurer_id: str | None, product_id: str | None,
                            product_id=product.product_id, product_name=product.name,
                            plan_id=plans[0].plan_id, plan_name=plans[0].name,
                            edition=binding.edition, document_id=binding.document_id,
-                           lifecycle_status=binding.lifecycle_status, policy=policy)
+                           lifecycle_status=binding.lifecycle_status, policy=policy,
+                           source_acquisition=binding.source_acquisition, remote_bytes_verified=binding.remote_bytes_verified)

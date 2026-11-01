@@ -274,3 +274,43 @@ Actual source/runtime checks outside unit tests:
 No browser automation, production load test, parser fuzzing, customer-policy
 integration, plan-applicability interpretation or paid API calls were added.
 Actual API spending remains US$0; Sprint 5 has not started.
+
+# Sprint 4B completion: uploaded Cover-More leisure PDS
+
+Final full backend suite: **211 passed**, no failures/skips. All earlier
+200 cases remain passing; the previous unavailable-source test now uses an explicit
+synthetic unavailable catalogue fixture because real Cover-More leisure content is
+available from uploads. Frontend TypeScript and Vite build passed (28 modules).
+pip check: no broken requirements. Paid API calls/spending: **0 / US$0**.
+
+Eleven added cases cover Cover-More's seven plans/shared document, preparation versus
+effective dates, Zurich legal insurer, visible user-upload provenance and missing
+remote verification, BM25/semantic-double/hybrid isolation from the other three
+brands, exclusion of separate Business/Corporate products, explicit local-file
+requirement, rejection of a false downloaded-provenance state, hash-verified and
+repeatable local-file CLI ingestion (including changed-file rejection), rejecting
+--source-file on search, section-profile rejection of body references, and preventing legacy CLI search
+from omitting upload-provenance context.
+Unit tests use synthetic sources and network remains blocked.
+
+Runtime checks on the actual uploaded original, outside unit tests:
+
+- Four leisure uploads deduplicated by identical original SHA-256; Business and
+  Corporate inspected separately and not indexed as leisure documents.
+- Original/canonical hashes, all 56 pages, 368 final chunks and local MiniLM vectors
+  verified. The PDF's non-zero-indexed xref warning is recorded in covermore_upload.md;
+  no source bytes or verification settings were changed.
+- Final index reproduced byte-identically from the matching upload, preserving
+  the existing index. All earlier insurer datasets/reports remain unchanged.
+- Ten labelled Cover-More queries: BM25 Recall@5 0.70 / MRR@5 0.42; semantic
+  0.50 / 0.4333333333; hybrid 0.70 / 0.495. Labels/source spans were selected before
+  evaluation and retained when narrowing heading detection to verified titles.
+- Brief exact quote on PDF p33, offsets [428,463), checked against its parent
+  chunk and canonical text. The relevant clause is hybrid rank 4 for the example
+  query; exclusions can rank above it. No claim of coverage or optimal ranking.
+
+The official URL remains HTTP 403 and matching remote bytes are NOT independently
+verified. Source provenance is returned explicitly on selected results. Originals,
+full text, indexes and vectors stay ignored/local-only; reproduction requires a
+matching original provided by the user. No redistribution permission established,
+no live LLM inference, no commercial-product expansion and no Sprint 5 work.

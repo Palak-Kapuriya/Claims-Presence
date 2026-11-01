@@ -1,0 +1,122 @@
+{
+  "pds_id": "covermore-au-travel",
+  "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+  "chunker": "verified-headings-v1",
+  "chunk_size": 900,
+  "overlap": 150,
+  "source_acquisition": "user_upload",
+  "remote_bytes_verified": false,
+  "labelling_rule": "Source spans selected before retrieval evaluation; chunks covering at least half the span are labelled relevant. Curated, non-exhaustive labels.",
+  "queries": [
+    {
+      "id": "baggage",
+      "query": "What does the PDS say about lost, stolen or damaged luggage?",
+      "page": 33,
+      "start": 302,
+      "end": 802,
+      "relevant_chunk_ids": [
+        "5538b1823c0b0c28369996ab75515c386cb790391391711f112a7fc17b5006e0"
+      ],
+      "reason": "The luggage benefit describes loss, theft and damage with settlement conditions."
+    },
+    {
+      "id": "baggage-exclusions",
+      "query": "What reporting requirements and exclusions apply to stolen baggage?",
+      "page": 34,
+      "start": 1236,
+      "end": 1736,
+      "relevant_chunk_ids": [
+        "b50f307d3b48f03b1e164d85960e0e01b027e80fec8fa829b84d93592b368d65"
+      ],
+      "reason": "Baggage exclusions include reporting and documentation requirements."
+    },
+    {
+      "id": "delay",
+      "query": "What expenses are described after a six hour travel delay?",
+      "page": 37,
+      "start": 3361,
+      "end": 3861,
+      "relevant_chunk_ids": [
+        "93fad8e4513d8325f4a78d0092823cc25a802492add315dea7fc2a03b215e52d"
+      ],
+      "reason": "Travel-delay wording describes delay thresholds and expenses."
+    },
+    {
+      "id": "cancellation",
+      "query": "What amendment or cancellation costs are described for unforeseen circumstances?",
+      "page": 31,
+      "start": 2493,
+      "end": 2993,
+      "relevant_chunk_ids": [
+        "83f49eb499742ce174dcc5922530b92ac593105134b6ae327d2388bd6ef3c1e0"
+      ],
+      "reason": "Cancellation wording describes unforeseen circumstances and associated conditions."
+    },
+    {
+      "id": "medical",
+      "query": "What overseas medical treatment and evacuation expenses are described?",
+      "page": 29,
+      "start": 143,
+      "end": 643,
+      "relevant_chunk_ids": [
+        "47a980cd645f5a5834d3b97a7ffd4e9c7de56f35a8b8b7a6be2ea49b590adfca"
+      ],
+      "reason": "The medical benefit describes treatment and evacuation with conditions."
+    },
+    {
+      "id": "excess",
+      "query": "How is the policy excess applied per event?",
+      "page": 26,
+      "start": 2263,
+      "end": 2713,
+      "relevant_chunk_ids": [
+        "f38e496439019fe7357b423bb667088cb9c6d69dc0e2596634752dc206969ebf"
+      ],
+      "reason": "The policy-condition paragraph explains excess application and a claim example."
+    },
+    {
+      "id": "claims-evidence",
+      "query": "What original supporting documents should I retain for a claim?",
+      "page": 21,
+      "start": 2312,
+      "end": 2722,
+      "relevant_chunk_ids": [
+        "970d46f708e8d4cb399120c640dafd097d552a32f788495c82e8972dd765c08f"
+      ],
+      "reason": "Claims instructions require retention of original supporting documents."
+    },
+    {
+      "id": "medical-condition",
+      "query": "What is an existing medical condition under this wording?",
+      "page": 17,
+      "start": 1619,
+      "end": 2069,
+      "relevant_chunk_ids": [
+        "1d3ea0e1e86aa40ec2ea11e0eeb863bd6095a2966e951fc5d60f583f81a90cd3"
+      ],
+      "reason": "This definition describes existing medical conditions; acceptance is not inferred."
+    },
+    {
+      "id": "general-exclusions",
+      "query": "What general exclusions should I read with the policy benefits?",
+      "page": 49,
+      "start": 34,
+      "end": 534,
+      "relevant_chunk_ids": [
+        "b9a4ae6dfe44d9c5d904ce88a370f0fd91621305341c2ab32a7f3102e98b509e"
+      ],
+      "reason": "This section introduces general exclusions applying across benefits."
+    },
+    {
+      "id": "definition-additional",
+      "query": "What does Additional mean for accommodation and transport costs?",
+      "page": 24,
+      "start": 3177,
+      "end": 3362,
+      "relevant_chunk_ids": [
+        "6b902b92d5a3335ab1412cbdb9092135d897fa47a47d5d330ebea3c5e6bd417a"
+      ],
+      "reason": "The definitions section explains additional costs relative to planned expenses."
+    }
+  ]
+}

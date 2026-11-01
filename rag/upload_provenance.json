@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "pds_id": "covermore-au-travel",
+      "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+      "sha256": "6a76ab3cd692d154389f9f5f6938cec3e7aa62ecd9add172747afc22c658da83",
+      "acquisition": "user_upload",
+      "inspected_date_australia_sydney": "2026-11-02",
+      "associated_official_url": "https://www.covermore.com.au/sites/cmau/files/2026-05/Cover_More_Australia_Product_Disclosure_Statement_15_October_2025.pdf",
+      "official_url_observation": "HTTP 403; matching remote bytes not independently verified",
+      "original_filename": "Cover_More_Australia_Product_Disclosure_Statement_15_October_2025.pdf",
+      "duplicate_uploads": 4,
+      "business_and_corporate": "Inspected separately; not part of the leisure retrieval corpus."
+    }
+  ]
+}

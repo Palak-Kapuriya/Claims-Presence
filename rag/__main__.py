@@ -4,7 +4,7 @@ import json
 import urllib.request
 from pathlib import Path
 from rag.core import CHUNKER, RagError, registry_policy, load_index
-from rag.ingest import ingest
+from rag.ingest import ingest, MAX_BYTES
 from rag.retrieval import Retriever, validate_query
 
 PDS_ID = 'allianz-au-travel'
@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--insurer-id')
     parser.add_argument('--product-id')
     parser.add_argument('--plan-id')
+    parser.add_argument('--source-file', type=Path, help='Explicit local PDF for hash-verified ingestion only')
     parser.add_argument('--query')
     parser.add_argument('--mode', choices=['bm25', 'semantic', 'hybrid'], default='hybrid')
     parser.add_argument('--top-k', type=int, default=5)
@@ -28,6 +29,8 @@ def main():
     parser.add_argument('--chunk-size', type=int, default=900)
     parser.add_argument('--overlap', type=int, default=150)
     args = parser.parse_args()
+    if args.source_file is not None and args.command not in {'ingest', 'policy-ingest'}:
+        parser.error('--source-file is only valid for ingestion')
     if args.command in {'search', 'policy-search'}:
         if not 1 <= args.candidate_k <= 100 or args.candidate_k < args.top_k:
             parser.error('--candidate-k must be 1–100 and at least --top-k')
@@ -46,7 +49,11 @@ def main():
             parser.error(str(exc))
         directory = index_directory(selection.policy, CACHE, args.chunk_size, args.overlap)
         if args.command == 'policy-ingest':
-            index = ingest(selection.policy, directory / 'index.json', size=args.chunk_size, overlap=args.overlap)
+            content = None
+            if args.source_file is not None:
+                with args.source_file.open('rb') as source:
+                    content = source.read(MAX_BYTES + 1)
+            index = ingest(selection.policy, directory / 'index.json', content=content, size=args.chunk_size, overlap=args.overlap)
             print(json.dumps({'selection': selection.model_dump(exclude={'policy'}),
                               'pages': len(index.pages), 'chunks': len(index.chunks)}))
             return
@@ -73,6 +80,16 @@ def main():
     if any([args.insurer_id, args.product_id, args.plan_id]):
         parser.error('Use policy-search/ingest/embed/evaluate for explicit insurer/product/plan selection')
     policy = registry_policy(args.pds_id or PDS_ID, args.edition or EDITION)
+    if args.command == 'search':
+        from rag.selection import load_catalog
+        uploaded = any(
+            binding.pds_id == policy.pds_id and binding.edition == policy.edition
+            and binding.source_acquisition == 'user_upload'
+            for insurer in load_catalog().insurers for product in insurer.products
+            for binding in product.editions
+        )
+        if uploaded:
+            parser.error('Uploaded-source search requires policy-search to retain explicit source provenance')
     directory = CACHE / policy.pds_id / policy.edition / f'{CHUNKER}-{args.chunk_size}-{args.overlap}'
     if args.command == 'model-download':
         spec = json.loads(Path('rag/model.json').read_text())
@@ -95,7 +112,11 @@ def main():
         print('Pinned MiniLM artifacts verified')
         return
     if args.command == 'ingest':
-        index = ingest(policy, directory / 'index.json', size=args.chunk_size, overlap=args.overlap)
+        content = None
+        if args.source_file is not None:
+            with args.source_file.open('rb') as source:
+                content = source.read(MAX_BYTES + 1)
+        index = ingest(policy, directory / 'index.json', content=content, size=args.chunk_size, overlap=args.overlap)
         print(json.dumps({'pages':len(index.pages), 'chunks':len(index.chunks), 'document_sha256': policy.sha256}))
         return
     index = load_index(directory / 'index.json', policy)

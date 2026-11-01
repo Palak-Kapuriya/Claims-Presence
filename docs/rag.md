@@ -267,3 +267,5 @@ commands remain document-only compatibility helpers, not policy inference.
 Source-verified plan selection is context only; plan_applicability is explicitly
 not_established in every selected result. See multi_insurer_rag.md for the current
 unfinished exercise and three interview questions. No Sprint 5 interpretation.
+
+Cover-More leisure has subsequently been completed from a user-uploaded original: see [covermore_upload.md](covermore_upload.md). Explicit --source-file ingestion verifies bytes and canonical text; it does not assert independent remote verification. All previous URL allowlist restrictions remain.

@@ -165,7 +165,8 @@ is at PDS-document level, not proof of selected-plan retrieval quality.
 All metrics use the real pinned local MiniLM; offline tests use deterministic
 doubles. No aggregate headline conceals insurer differences. See the updated
 retrieval_evaluation.md for every edition. A reachable API/HTML document or TMD is
-not silently substituted for a registered PDF. Cover-More remains unavailable.
+not silently substituted for a registered PDF. Cover-More leisure is now indexed
+from an explicitly flagged user-uploaded original; see covermore_upload.md.
 
 Short exact examples are committed without full copyrighted passage text:
 Allianz evaluations/example_citation.json (preserved), Chubb
@@ -177,8 +178,8 @@ inside the retrieved parent chunk. Full citations are evidence only.
 
 Add a read-only `policy-list-plans` command requiring insurer ID and product ID.
 It should list verified plan IDs/names without loading a PDF, model or index.
-Unknown/unavailable products should fail clearly. Add tests for Chubb's four plans
-and rejection of Cover-More while unavailable. Start with load_catalog/resolve_policy
+Unknown products should fail clearly. Add tests for Chubb's four plans
+and Cover-More's seven plans, plus unknown-product rejection. Start with load_catalog/resolve_policy
 in rag/selection.py and argparse handling in rag/__main__.py. Do not infer an edition
 or customer policy, and do not change retrieval. This command is NOT implemented.
 
@@ -195,11 +196,22 @@ or customer policy, and do not change retrieval. This command is NOT implemented
 
 No intelligent policy interpretation, automatic approval/rejection, tenancy/auth,
 verified customer policy integration, plan-column filtering or Sprint 5 work.
-Older/newer preparation dates do not prove lifecycle status. Cover-More remains
-unverified due HTTP 403, including the user-supplied PDF. The nib hub is blocked,
+Older/newer preparation dates do not prove lifecycle status. Cover-More document
+contents were inspected from uploads; remote bytes remain unverified due HTTP 403. The nib hub is blocked,
 but the explicitly supplied official API PDFs were independently verified.
 All originals/full policy text stay local-only; redistribution permission is not
 established. Evaluations are small curated non-exhaustive sets, not production
 benchmarks. Query scores are not comparable coverage probabilities.
 
 Paid API calls: 0. Actual application API spending: US$0. All inference is local CPU.
+
+
+## Cover-More completion from user upload
+
+Cover-More now has one leisure source (Issue 7 CPC/CBI), seven qualified plans,
+56 pages and 368 chunks. --source-file enables explicit hash-verified local ingestion.
+No other source/edition metadata or Allianz baseline changed. Selection and result
+context include source_acquisition and remote_bytes_verified; uploaded originals
+carry a visible source_context_warning. The associated official URL is not proof
+of matching remote bytes. See covermore_upload.md for commands, evaluation and
+licensing limits. Business/Corporate uploads remain separate, outside the corpus.

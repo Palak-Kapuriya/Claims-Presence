@@ -98,7 +98,7 @@ The DOMESTIC/HTML endpoint supplied by the user returned HTML, not a PDF, and wa
 not indexed. Supplied TMD URLs were not used as PDS wording. Their dates/wording
 are not substituted into the three verified PDF editions.
 
-## Cover-More — unavailable, not fictionalised
+## Cover-More — initial access failure, now supplemented by uploaded leisure PDF
 
 Attempts on official root, document pages, /pds and the exact user-supplied PDF
 returned HTTP 403. Specifically:
@@ -106,12 +106,13 @@ returned HTTP 403. Specifically:
 - Source page https://www.covermore.com.au/pds
 - Candidate PDF https://www.covermore.com.au/sites/cmau/files/2026-05/Cover_More_Australia_Product_Disclosure_Statement_15_October_2025.pdf
 
-No PDF bytes were obtained. Legal issuer, dates, document code, plans, pages and
-hash remain **unverified**, regardless of the filename. It is not selectable and
-has no fake index/evaluation. The supplied Business and Corporate PDFs represent
-separate candidate products and were not included in this leisure-travel scope.
-A reachable official PDF or uploaded original with source provenance is needed
-before verification and additive registration.
+No bytes were obtained through those URLs. Subsequently, the user supplied the
+original leisure PDF: its contents, dates and hashes were inspected and it is now
+selectable with source_acquisition=user_upload and remote_bytes_verified=false.
+See [covermore_upload.md](covermore_upload.md) for the exact verified metadata,
+seven plan variants, 56 pages/368 chunks and local-file reproduction instructions.
+The remote byte identity remains unverified. Business/Corporate are separate
+commercial products, inspected but not indexed in this leisure scope.
 
 ## Applicability, lifecycle and licensing
 

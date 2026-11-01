@@ -209,8 +209,11 @@ Allianz's original entry, index and evaluation files are preserved. Chubb and
 three nib-branded PDF editions have isolated indexes/caches and source-specific
 heading profiles. The small comparison interface runs independent selected
 searches and returns separate evidence groups; it never merges policy context.
-Cover-More is unavailable rather than fictionalised. Claims still require human
+Cover-More leisure is indexed from a provenance-labelled user upload; matching
+remote bytes are not independently verified. Claims still require human
 review with decision=not_made. There is no interpretation integration or Sprint 5.
 
 See multi_insurer_rag.md for the selection diagram and API, and
 multi_insurer_sources.md for official provenance and failed source attempts.
+
+Cover-More upload completion uses hash-verified --source-file ingestion, explicit source provenance in selection/results and a source-specific heading profile. See covermore_upload.md; no interpretation integration or Sprint 5 changes.

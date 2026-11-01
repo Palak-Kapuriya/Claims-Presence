@@ -106,3 +106,23 @@ non-exhaustive, and headers/footers/linearised tables can influence rankings.
 No production accuracy, insurer quality, coverage outcome or customer applicability
 is implied. Lifecycle of the older nib PDFs remains unknown; they are explicitly
 selected historical preparations, never automatic fallbacks.
+
+## Cover-More completion from uploaded leisure PDS
+
+Issue 7 (CPC | CBI), prepared 18 September 2025, effective 15 October 2025;
+56 pages / 368 chunks. Source: user upload; remote byte identity unverified.
+Ten source-labelled queries cover baggage, exclusions, delay, cancellation,
+medical expenses, excess, claims evidence, medical-condition definition, general
+exclusions and the definition of Additional costs. Same pinned local MiniLM,
+BM25/RRF parameters and source-span labelling protocol as the earlier reports.
+
+| Retriever | Recall@5 | MRR@5 |
+| --- | ---: | ---: |
+| BM25 | 0.7000 | 0.4200 |
+| Semantic | 0.5000 | 0.4333 |
+| Hybrid | 0.7000 | 0.4950 |
+
+Actual report/labels: evaluations/covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi.
+No claim of better policy coverage, plan-specific accuracy or authenticated remote
+origin. Exclusions can outrank the desired luggage passage. Business/Corporate
+uploads are not part of this leisure evaluation. All earlier reports remain unchanged.

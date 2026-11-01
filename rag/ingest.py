@@ -22,6 +22,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def download(policy) -> bytes:
+    if policy.pds_id == 'covermore-au-travel':
+        raise RagError('This edition was registered from user upload; use --source-file with its hash-matching PDF. Remote bytes are not verified.')
     if policy.source_url not in OFFICIAL_URLS:
         raise RagError('Source is not the explicitly configured official URL')
     opener = urllib.request.build_opener(NoRedirect())

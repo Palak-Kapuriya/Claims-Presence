@@ -126,8 +126,9 @@ Sprint 5 has not started.
 
 Allianz, Chubb single-trip and three nib-branded PDF editions are independently
 verified and indexed. nib's legal insurer is Pacific International Insurance Pty
-Ltd; it is not assumed to be nib itself. Cover-More remains unavailable: official
-pages and the supplied PDF return HTTP 403. No fictional edition was substituted.
+Ltd; it is not assumed to be nib itself. Cover-More leisure wording is now indexed from a user-uploaded PDF, with an
+explicit provenance warning: matching bytes at the official URL are not independently
+verified because the URL returns HTTP 403. No fictional edition was substituted.
 
 ```sh
 .venv/bin/python -m rag policy-search \
@@ -148,3 +149,5 @@ The original Allianz 12-query files/index remain unchanged. Per-edition retrieva
 metrics are in [retrieval evaluation](docs/retrieval_evaluation.md). Full text,
 PDFs and model artifacts remain local-only. Actual paid API spend: US$0.
 Sprint 4B only; Sprint 5 has not started.
+
+Cover-More upload completion: [source/provenance, reproduction and evaluation](docs/covermore_upload.md). The six registered document editions now cover all four target brands; Business/Corporate remain outside the leisure corpus.

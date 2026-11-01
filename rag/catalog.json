@@ -103,10 +103,66 @@
     {
       "insurer_id": "covermore-au",
       "name": "Cover-More",
-      "legal_name": null,
-      "availability": "unavailable",
-      "unavailable_reason": "Official pages and user-supplied leisure PDF URL returned HTTP 403; no document bytes, edition or hash verified.",
-      "products": []
+      "legal_name": "Zurich Australian Insurance Limited",
+      "availability": "verified",
+      "unavailable_reason": null,
+      "products": [
+        {
+          "product_id": "travel",
+          "name": "Cover-More Travel Insurance",
+          "plans": [
+            {
+              "plan_id": "international-basic",
+              "name": "International Basic"
+            },
+            {
+              "plan_id": "international-comprehensive",
+              "name": "International Comprehensive"
+            },
+            {
+              "plan_id": "international-comprehensive-plus",
+              "name": "International Comprehensive+"
+            },
+            {
+              "plan_id": "domestic-basic",
+              "name": "Domestic Basic"
+            },
+            {
+              "plan_id": "domestic-comprehensive",
+              "name": "Domestic Comprehensive"
+            },
+            {
+              "plan_id": "domestic-comprehensive-plus",
+              "name": "Domestic Comprehensive+"
+            },
+            {
+              "plan_id": "inbound",
+              "name": "Inbound"
+            }
+          ],
+          "editions": [
+            {
+              "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+              "pds_id": "covermore-au-travel",
+              "document_id": "sha256:6a76ab3cd692d154389f9f5f6938cec3e7aa62ecd9add172747afc22c658da83",
+              "plan_ids": [
+                "international-basic",
+                "international-comprehensive",
+                "international-comprehensive-plus",
+                "domestic-basic",
+                "domestic-comprehensive",
+                "domestic-comprehensive-plus",
+                "inbound"
+              ],
+              "lifecycle_status": "unknown",
+              "lifecycle_note": "Document inspected from user upload. Official URL returned HTTP 403; remote byte identity, lifecycle and customer applicability are not established.",
+              "plan_filtering": "not_established",
+              "source_acquisition": "user_upload",
+              "remote_bytes_verified": false
+            }
+          ]
+        }
+      ]
     },
     {
       "insurer_id": "nib-travel-au",

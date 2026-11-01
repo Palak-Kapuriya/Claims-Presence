@@ -11,6 +11,6 @@ indexes and model weights stay in ignored `.cache/`; they are not committed.
 
 Sprint 4B adds a typed insurer/product/plan/edition catalogue and selection-first
 policy-* commands. Allianz's baseline is unchanged; Chubb and three nib-branded
-editions are verified. Cover-More is unavailable (HTTP 403). See
+editions are verified. Cover-More leisure is now available from a labelled user-uploaded original; matching remote bytes remain unverified (HTTP 403). See
 [multi-insurer guide](../docs/multi_insurer_rag.md) and
 [source register](../docs/multi_insurer_sources.md). Plan applicability is not inferred.

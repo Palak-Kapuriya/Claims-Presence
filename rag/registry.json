@@ -117,6 +117,33 @@
         "Cancellation and Additional Expenses"
       ],
       "redistribution_permission": "not_established; original PDF, canonical pages and full indexes are local-only"
+    },
+    {
+      "pds_id": "covermore-au-travel",
+      "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+      "title": "Cover-More Travel Insurance Combined Financial Services Guide and Product Disclosure Statement",
+      "insurer": "Zurich Australian Insurance Limited",
+      "issuer": "Zurich Australian Insurance Limited",
+      "source_url": "https://www.covermore.com.au/sites/cmau/files/2026-05/Cover_More_Australia_Product_Disclosure_Statement_15_October_2025.pdf",
+      "discovery_url": "https://www.covermore.com.au/pds",
+      "link_evidence_url": "https://www.covermore.com.au/sites/cmau/files/2026-05/Cover_More_Australia_Product_Disclosure_Statement_15_October_2025.pdf",
+      "prepared_date": "2025-09-18",
+      "effective_date": "2025-10-15",
+      "document_code": "PDS Issue 7 (CPC | CBI)",
+      "retrieved_date_australia_sydney": "2026-11-02",
+      "sha256": "6a76ab3cd692d154389f9f5f6938cec3e7aa62ecd9add172747afc22c658da83",
+      "canonical_text_sha256": "a8160c81ae8b5fa0d8b2564aed118143080709320b7ea297c6ae970a7332e435",
+      "page_count": 56,
+      "plans": [
+        "International Basic",
+        "International Comprehensive",
+        "International Comprehensive+",
+        "Domestic Basic",
+        "Domestic Comprehensive",
+        "Domestic Comprehensive+",
+        "Inbound"
+      ],
+      "redistribution_permission": "not_established; user-uploaded original, canonical pages and full indexes are local-only; matching remote bytes not independently verified"
     }
   ]
 }

@@ -149,6 +149,35 @@ def nib_heading(line: str) -> str | None:
     }
     return text if text in headings else None
 
+
+def covermore_heading(line: str) -> str | None:
+    text = line.strip()
+    exact = {
+        'International Plans', 'Domestic Plans', 'Inbound Plan',
+        'Claims', 'How to make a claim', 'Words with special meaning',
+        'Policy conditions', 'The benefits', 'General exclusions',
+        'Existing Medical Conditions', 'Choose Your excess', 'Overseas Medical Expenses',
+        'General Information', 'Financial Services Guide',
+        'We will not pay for:', 'We will not pay for claims caused by:',
+    }
+    sections = {
+        'SECTION 1: Overseas Medical and', 'SECTION 1: Overseas Medical and Dental Expenses',
+        'SECTION 2: Additional Expenses', 'SECTION 3: Travel Services Provider',
+        'SECTION 4: Amendment or', 'SECTION 4: Amendment or Cancellation Costs',
+        'SECTION 5: Luggage and Travel', 'SECTION 6: Delayed Luggage',
+        'SECTION 7: Money', 'SECTION 8: Driving Holidays', 'SECTION 9: Travel Delay',
+        'SECTION 10: Resumption of Journey', 'SECTION 11: Missed Connections',
+        'SECTION 12: Special Events', 'SECTION 13: Hospital Incidentals',
+        'SECTION 14: Hijacking', 'SECTION 15: Loss of Income', 'SECTION 16: Disability',
+        'SECTION 17: Accidental Death', 'SECTION 18: Personal Liability',
+        'SECTION 19: Medical and Dental', 'SECTION 19: Medical and Dental Expenses in Australia',
+        'SECTION 20: Business Pack', 'SECTION 21: Cruise Cover',
+        'SECTION 22: Adventure Activities', 'SECTION 23: COVID-19 Benefits',
+    }
+    if text in exact or text in sections:
+        return text
+    return None
+
 def chunk_pages(policy: Policy, pages: list[str], size: int = 900, overlap: int = 150) -> list[Chunk]:
     if not 100 <= size <= 3000 or not 0 <= overlap < size:
         raise RagError('Require chunk size 100..3000 and overlap 0..size-1')
@@ -159,7 +188,9 @@ def chunk_pages(policy: Policy, pages: list[str], size: int = 900, overlap: int 
         boundaries = [(0, section)]
         offset = 0
         for line in text.splitlines(keepends=True):
-            if policy.pds_id.startswith('nib-au-'):
+            if policy.pds_id == 'covermore-au-travel':
+                found = covermore_heading(line)
+            elif policy.pds_id.startswith('nib-au-'):
                 found = nib_heading(line) if page_number >= 4 else None
             elif policy.pds_id == 'chubb-au-single-trip':
                 found = chubb_heading(line) if page_number >= 5 else None
