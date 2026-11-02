@@ -708,3 +708,46 @@ Unified verification completed under **both** strategies: **69/69** each (4 full
 Baseline verifies693/693 citation instances; experimental648/648. Reports are
 strategy_fix/unified_baseline and unified_experimental; historical baseline files
 were not rewritten. Validation metadata is in strategy_fix/validation.json.
+
+## Sprint 13 deployment verification
+
+The local controlled-demo release adds `tests/test_deployment.py`: strict required
+configuration/secret/strategy/provider-off gates, corrupt/read-only SQLite state,
+missing/unreadable optional artifacts, cached/stale/shutdown readiness, public
+health versus protected diagnostics, request admission/deadline, validation error
+privacy, a true subprocess exit retaining dispatched liabilities, and consistent
+SQLite backup without source mutation. The exact combined mocked-router
+reserve/close/reopen/overspend/reconcile exercise remains unimplemented for the
+learner, as specified in `docs/deployment_readiness.md`.
+
+Verification on 2026-11-02 used the existing local PDS/MiniLM cache, synthetic
+claims only and US$0 paid API spend. Commands/results:
+
+| Check | Evidence |
+| --- | --- |
+| Full offline backend suite with local corpus | 629 passed in 89.12 seconds; zero skips |
+| Isolated source checkout without corpus/model cache | 604 passed, 25 prerequisite-dependent tests skipped; no substitutes |
+| Frontend `npm run test:session` | 3 passed |
+| Standalone `npx tsc --noEmit` | Passed |
+| Frontend `npm run build` | Passed |
+| `pip check` | No broken requirements |
+| `scripts/check_dependency_locks.py` | 76 development / 67 runtime exact pins; runtime excludes pytest and OpenAI SDK; npm integrity present |
+| Actual Docker backend/frontend builds | Passed using managed daemon, approved CA BuildKit secret and pinned base manifests |
+| Full Compose smoke | Real HTTP JWT/RBAC, real graph and MCP, 13 independently verified PDS citations, ready, not_made/human review, budget preserved on backend recreation, graceful shutdown |
+| Missing-corpus Compose smoke | Unavailable readiness, policy abstention, zero citations, real MCP history, budget preserved on recreation and clean shutdown |
+| CI workflow | `.github/workflows/validation.yml` added; equivalent local commands exercised; hosted Actions execution not claimed |
+
+The smoke is executable as `scripts/deployment_smoke.py --container`; use the
+explicit `--without-corpus` mode only for degraded CI checks. It does not download
+licensed documents/models or call providers. Both static and backend servers bind
+127.0.0.1; all containers are removed afterward and the named accounting volume
+is retained. The earlier source-process smoke also exercised 13 actual citations;
+container evidence is reported separately.
+
+Dependency validation is an offline lock/installed-consistency review, not a
+current vulnerability advisory scan. The npm build's automatic registry audit
+reported zero findings at build time; that does not establish backend or image
+vulnerability freedom. No dependency major upgrades were made. Python project
+ranges remain development metadata; production-style artifacts consume the exact
+runtime closure and digest-pinned bases. Supply-chain signing/SBOM/current advisory
+scanning remain external-staging work.

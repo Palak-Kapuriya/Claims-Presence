@@ -347,3 +347,23 @@ first-cue excerpts; experimental uses bounded variants/reranking/subject excerpt
 Both retain irrelevant-evidence rejection, uncertainty abstention, independent
 citation checks and exact policy identity isolation. Historical anchor performance
 was reverified12/21 baseline versus11/21 experimental. See retrieval_quality.md.
+
+
+## Sprint 13 controlled local runtime
+
+`deployment.py` validates the explicit controlled-local profile before serving,
+checks persistent budget/temp access, verifies pinned local artifact integrity
+without initializing ONNX, and caches bounded MCP/accounting readiness checks.
+`admission.py` bounds concurrent API requests and deadlines before request body
+buffering. Public liveness and readiness disclose only safe status; administrator
+diagnostics retain existing local JWT/RBAC. The graph, separate fixed stdio MCP
+server, independent citation verifier and mandatory human review remain unchanged.
+
+Compose runs one backend and a static built frontend as non-root with read-only
+filesystems. Linux host networking with listeners bound to 127.0.0.1 preserves
+actual-loopback authentication; it provides no egress isolation. Read-only locally
+staged corpus/model artifacts stay outside images. Only SQLite budget state is
+durable via a named volume; review, audit, assignment/activation changes and
+telemetry remain process memory. See [deployment readiness](deployment_readiness.md)
+and [operations runbook](operations_runbook.md) for limits, startup/shutdown,
+recovery and external-staging gaps.

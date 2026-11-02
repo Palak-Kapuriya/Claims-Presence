@@ -19,8 +19,20 @@ from claims_triage.documents.http import RequestSizeLimit
 from claims_triage.documents.models import ParsedDocument
 from claims_triage.documents.parsing import MAX_FILE_BYTES, ParseIssue, parse_bytes
 
-app = FastAPI(title="Australian Claims Triage", version="0.1.0")
+from claims_triage.deployment import lifespan
+from claims_triage.admission import AdmissionLimit
+
+app = FastAPI(title="Australian Claims Triage", version="0.1.0", lifespan=lifespan)
+# Validation responses must not echo narratives, document bytes, tokens or values.
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(request: Request, exc: RequestValidationError):
+    return JSONResponse({'detail': 'request_validation_failed'}, status_code=422)
+
 app.add_middleware(RequestSizeLimit)
+app.add_middleware(AdmissionLimit)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["POST", "GET", "PATCH"], allow_headers=["Content-Type", "Authorization"])
 
@@ -189,3 +201,24 @@ def observability(identity: Identity = Depends(capability('audit:read'))):
         raise HTTPException(503,'budget_observability_unavailable') from None
     return {'metrics':telemetry.snapshot(), 'budget':budget, 'timeline':telemetry.read(),
             'limitations':'Bounded local demo; traces are not durable production observability. Configured costs are not provider invoices.'}
+
+
+@app.get('/health/live')
+def liveness():
+    return {'status': 'alive'}
+
+
+@app.get('/health/ready')
+def readiness(request: Request):
+    state = getattr(request.app.state, 'readiness', None)
+    result = state.public() if state else {'status': 'unavailable'}
+    from fastapi.responses import JSONResponse
+    return JSONResponse(result, status_code=200 if result['status'] == 'ready' else 503)
+
+
+@app.get('/api/v1/demo/diagnostics')
+def diagnostics(request: Request, identity: Identity = Depends(capability('audit:read'))):
+    state = getattr(request.app.state, 'readiness', None)
+    return {'status': state.public()['status'] if state else 'unavailable',
+            'checks': state.checks if state else {},
+            'limitations': 'Local demo only; artifact presence is not retrieval certification.'}

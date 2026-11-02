@@ -1,0 +1,70 @@
+# Linux local demo only: host networking preserves actual-loopback auth checks.
+# No public listeners. Do not substitute a bridge peer allowlist or trust proxies.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+      secrets: [proxy_ca]
+    network_mode: host
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 2g
+    cpus: 2
+    stop_grace_period: 130s
+    environment:
+      CLAIMS_DEPLOYMENT_PROFILE: controlled-local
+      CLAIMS_ENV: local
+      CLAIMS_DEMO_AUTH: 'true'
+      CLAIMS_DEMO_JWT_SECRET: ${CLAIMS_DEMO_JWT_SECRET:?Set a random operator secret}
+      CLAIMS_DEMO_TOKEN_CLI: 'false'
+      CLAIMS_LOCAL_REVIEW_DEMO: 'true'
+      CLAIMS_EXTRACTOR: deterministic
+      CLAIMS_ENABLE_LIVE_EXTRACTION: 'false'
+      POLICY_ANALYSIS_MODE: deterministic
+      POLICY_ENABLE_LIVE_ANALYSIS: 'false'
+      CLAIMS_MODEL_CATALOG: '{}'
+      CLAIMS_RETRIEVAL_STRATEGY: baseline
+      CLAIMS_BUDGET_DB: /state/budget.sqlite3
+      CLAIMS_MAX_CONCURRENCY: '2'
+      CLAIMS_REQUEST_TIMEOUT: '90'
+    volumes:
+      - type: bind
+        source: ${CLAIMS_CORPUS_DIR:-./.cache/rag}
+        target: /app/.cache/rag
+        read_only: true
+        bind:
+          create_host_path: false
+      - budget:/state
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '2'
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+      secrets: [proxy_ca]
+    network_mode: host
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 24
+    mem_limit: 128m
+    cpus: .5
+    tmpfs: ['/tmp:size=8m,mode=1777,noexec,nosuid']
+    logging:
+      driver: json-file
+      options: {max-size: 2m, max-file: '2'}
+volumes:
+  budget:
+secrets:
+  proxy_ca:
+    file: ${CODEX_PROXY_CERT:-/etc/ssl/certs/ca-certificates.crt}

@@ -1,6 +1,6 @@
 # Australian Multi-Agent Travel Claims Triage
 
-Sprint 6 local MCP tools, evidence-grounded Policy specialist and multi-insurer PDS retrieval, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 13 controlled local deployment, MCP tools, evidence-grounded Policy review and multi-insurer PDS retrieval. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -46,7 +46,7 @@ API smoke check (backend running; repository root):
 
 ```sh
 curl --fail http://127.0.0.1:8000/health
-curl --fail -H 'Content-Type: application/json' --data-binary @data/synthetic_claim.json http://127.0.0.1:8000/api/v1/claims/triage
+# Protected intake requires a local signed synthetic session; see the runbook below.
 ```
 
 See [architecture and learning walkthrough](docs/architecture.md) and
@@ -57,9 +57,7 @@ refresh, install that file before the editable package with `--no-deps`.
 
 ## Boundaries
 
-This is a production-style structure, not a production deployment. Authentication,
-persistence, OCR, semantic policy interpretation, live insurer history integrations,
-durable tracing, and deployment hardening are not implemented. Documents support bounded UTF-8 text and text-based PDF parsing with validated
+This is a production-style structure, not a production deployment. Production identity, durable review/audit storage, OCR, live insurer history integration and production certification are not implemented. Local synthetic JWT and durable SQLite budget accounting are implemented; local deployment hardening is described below. Documents support bounded UTF-8 text and text-based PDF parsing with validated
 source references. Parsed evidence cannot establish authenticity, coverage or fraud.
 Execution traces are returned per request; they are not persisted.
 Sprint 4 adds retrieval only; Historical Sprint 4 status; Sprint 5 integration is described below.
@@ -263,3 +261,19 @@ See [retrieval quality](docs/retrieval_quality.md) and the
 [paired results](evaluations/retrieval_quality/results.md) for diagnostics,
 denominators, latency and remaining limitations. All processing is offline,
 with no paid API spending and mandatory human review/no decision.
+
+
+## Sprint 13: local controlled deployment
+
+Linux Compose builds pinned, non-root backend/static frontend artifacts, preserves
+actual-loopback JWT/RBAC, mounts existing corpus/models read-only and keeps budget
+accounting in a named volume. Paid providers are disabled and no restricted
+corpus is baked into images. `/health/live` reports process health; cached
+`/health/ready` requires accounting, pinned artifacts and fixed MCP discovery.
+
+Follow [the executable operator runbook](docs/operations_runbook.md) for artifact
+staging, secret setup, build/start, authentication, smoke, stop/restart and backup.
+[Readiness and limitations](docs/deployment_readiness.md) records the audit, limits,
+Linux host-network trust boundary and deliberately unimplemented SQLite learner
+exercise. This is a synthetic local demo, not external staging or production
+certification. Do not remove the budget volume or reset its ledger.

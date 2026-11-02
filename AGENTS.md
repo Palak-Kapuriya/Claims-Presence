@@ -113,3 +113,21 @@ uncertainty, citation or no-decision safeguards. Do not backfill rejected baseli
 top-k results or tune against held-out labels. Newpaired results12/21 vs11/21
 live under evaluations/retrieval_quality/strategy_fix; oldreports/labels/split and
 completed learning exercises remain unchanged. Do not start Sprint 13.
+
+
+Sprint 13 is explicitly authorized and implemented. Controlled deployment remains
+Linux host-network, actual-loopback-only, synthetic, deterministic and provider-
+disabled. Keep fixed origins, JWT/RBAC/object scope and no-decision/human-review
+literals. Deployment settings live in deployment.py; public readiness is cached
+and safe, diagnostics use existing audit:read. Preserve non-root/read-only images,
+read-only locally staged corpus/model mounts, bounded temp/resources and named
+SQLite budget volume. Never delete/reset accounting to restore balance. Demo
+review/audit/registry changes remain nondurable. Run all backend/frontend/lock
+checks and real full container smoke where corpus/Docker are available; missing
+corpus CI mode must explicitly report degraded abstention, not citation coverage.
+The exact mocked-router reserve/close/reopen/same-file/overspend-denial/reconcile
+SQLite exercise remains intentionally UNIMPLEMENTED for the learner; do not
+complete it without a separate explicit request. General crash and backup tests
+are mandatory safeguards, not that combined exercise. See
+docs/deployment_readiness.md and docs/operations_runbook.md. Do not start Sprint 14
+or modify main/archive. Paid spend remains US$0; hard ceiling US$15.
