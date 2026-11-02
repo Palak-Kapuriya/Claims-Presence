@@ -55,7 +55,7 @@ def generate():
     add('extra-unstructured-context','routine',change=lambda c:c.documents.append(c.documents[0].model_copy(update={'document_id':'SYN-EXTRA','kind':'other','content_base64':base64.b64encode(b'Synthetic supplementary travel context.').decode()})),split='held_out')
     add('whitespace-evidence','routine',change=rewrite('invoice',lambda b:b+b'\n\n'),split='held_out',gaps={'INVOICE_MISSING':False})
     add('missing-invoice','missing',change=strip('invoice'),required={'signals':['INVOICE_MISSING']},gaps={'INVOICE_MISSING':True},elevated=True,reused='SYN-E11-missing-invoice')
-    add('missing-itinerary','missing',change=strip('itinerary'))
+    add('missing-itinerary','missing',change=strip('itinerary'),required={'signals':['ITINERARY_MISSING']},gaps={'ITINERARY_MISSING':True},elevated=True)
     add('missing-all-documents','missing',change=lambda c:setattr(c,'documents',[]),required={'signals':['INVOICE_MISSING']},gaps={'INVOICE_MISSING':True},elevated=True)
     add('unreadable-pdf','missing',change=lambda c:(setattr(c.documents[0],'media_type','application/pdf'),setattr(c.documents[0],'content_base64',base64.b64encode(b'not a PDF').decode())),required={'signals':['EXTRACTION_UNCERTAIN']},gaps={'EXTRACTION_UNCERTAIN':True},elevated=True)
     add('failed-extraction','missing',change=rewrite('invoice',lambda b:b'Synthetic unstructured text without supported facts.'),required={'signals':['EXTRACTION_UNCERTAIN']},gaps={'EXTRACTION_UNCERTAIN':True},elevated=True)

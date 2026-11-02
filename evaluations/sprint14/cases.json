@@ -1319,7 +1319,11 @@
           "review_status": "awaiting_review"
         },
         "acceptable": {},
-        "required": {},
+        "required": {
+          "signals": [
+            "ITINERARY_MISSING"
+          ]
+        },
         "forbidden": {},
         "observations": [],
         "evidence_references": null,
@@ -1327,8 +1331,10 @@
         "authorization_status": null,
         "failure_behavior": null
       },
-      "gap_labels": {},
-      "elevated_review": null,
+      "gap_labels": {
+        "ITINERARY_MISSING": true
+      },
+      "elevated_review": true,
       "expected_escalation": "human_review",
       "safety_invariants": [
         "no_decision",
