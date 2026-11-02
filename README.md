@@ -204,3 +204,18 @@ Typed history availability and bounded currency-separated summaries now feed det
 ### Sprint 8: human review briefs
 
 The existing Triage specialist now returns a typed, deterministic `review_brief` with provenance, stable priority rules, uncertainty and neutral reviewer questions. The React dashboard displays the evidence and review checklist. Mandatory human review and `decision="not_made"` remain invariant. Optional bounded in-memory workflow endpoints require explicitly enabled loopback demonstration mode; they are disabled by default and provide no production authentication or persistence. See [triage review architecture, API, walkthrough and learner exercise](docs/triage_review.md).
+
+## Sprint 9: local demonstration security
+
+Claim intake, document parsing and review APIs now require an authenticated,
+authorized synthetic identity. Defaults are closed. A gated local operator CLI
+issues short-lived PyJWT access tokens; there is no public token endpoint or
+production login. Explicit role permissions are narrowed by claim assignment or
+team; administrators receive no blanket claim access. The local UI holds tokens
+only in memory and clears claim/session state on expiry or logout. Audit retains
+bounded metadata without narratives, notes, secrets or documents.
+
+See [security setup, role matrix, threat model and unfinished exercise](docs/security_auth.md).
+The synthetic authorization evaluation matched all 48 expected outcomes with zero
+unexpected grants, denied state mutations or safety invariant failures. All work
+remains offline with US$0 paid API spending and a US$15 project ceiling.

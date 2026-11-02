@@ -129,8 +129,8 @@ def test_demo_api_read_write_and_backward_compatibility(monkeypatch):
     client=TestClient(app,client=('127.0.0.1',1234))
     path='/api/v1/claims/'+brief.claim_id
     assert client.get(path+'/review-brief').json()['decision']=='not_made'
-    assert client.get(path+'/review').json()['reviewer_identity']=='not_authenticated'
-    assert client.patch(path+'/review',json={'status':'in_review','notes':'Synthetic note'}).status_code==200
+    assert client.get(path+'/review').json()['reviewer_identity']=='not_authenticated' # no actor until first update
+    assert client.patch(path+'/review',json={'status':'in_review','notes':'Synthetic note'}).json()['reviewer_identity']=='demo-reviewer-a'
     assert client.patch(path+'/review',json={'status':'awaiting_review'}).status_code==409
     assert client.patch(path+'/review',json={'status':'approve'}).status_code==422
     assert client.get('/api/v1/claims').status_code==404

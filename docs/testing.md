@@ -506,3 +506,42 @@ and no-decision invariants remain. No production logic changed.
 Actual checks: Triage suite **52 passed in 1.88s**; full backend suite **389 passed
 in 20.52s**, zero failures/skips; TypeScript and frontend production build passed
 (29 modules). Whitespace checks passed. Paid API spending remains **US$0**.
+
+## Sprint 9 security verification
+
+Run from the repository root (all deterministic and offline):
+
+```sh
+.venv/bin/python -m pytest tests -q
+.venv/bin/python -m evaluations.security_auth.runner
+cd frontend
+npm run test:session
+npx tsc --noEmit
+npm run build
+```
+
+`tests/test_security_auth.py` exercises real FastAPI endpoints and the central
+permission service. Existing API regressions now use explicit signed local demo
+sessions via a narrowly scoped legacy fixture; authorization dependencies are not
+bypassed. Upload tests supply the new required claim ID. Numeric-date cases include
+non-finite and malformed signed claims. Token failures, scope, admin restrictions,
+local/proxy restrictions, default-closed setup, actor identity, evidence isolation,
+bounded/private audit and denied-state immutability are covered. Existing MCP,
+citation, History/Risk and triage regressions remain in the full run.
+
+The TypeScript session tests run the actual in-memory DemoSession with deterministic
+clock/timer injection: expiry clears token/identity, logout cancels timers, stale
+login responses cannot restore a session and rejected tokens never establish one.
+No external APIs are called. Node 24 is used for TypeScript transformation.
+
+Authorization evaluation: **48/48** expected outcomes; **0** unexpected grants,
+**0** unexpected denials, **0** state changes after denied requests, **0** invariant
+failures. Machine-readable results: `evaluations/security_auth/results.json`.
+This is a synthetic authorization evaluation, not a penetration test/certification.
+The requested exact valid-JWT cross-reviewer review-brief regression remains the
+one unfinished exercise; instructions and interview questions are in security_auth.md.
+
+Final Sprint 9 actual results: **471 backend tests passed in 21.55s** (including
+all 389 previous regressions), **3 frontend session tests passed**, standalone
+`tsc --noEmit` passed, and frontend production build passed (Vite 7.3.7, 31 modules).
+Tests ran offline with deterministic extraction and no paid model calls.

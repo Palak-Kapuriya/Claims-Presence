@@ -1,4 +1,4 @@
-"""Bounded process-local demo state. No authentication or persistence claims."""
+"""Bounded process-local demo state. Authentication is enforced by the API; no persistence claims."""
 from collections import OrderedDict
 from threading import RLock
 from typing import Literal
@@ -16,7 +16,7 @@ class ReviewUpdate(BaseModel):
 class ReviewProgress(ReviewUpdate):
     claim_id: str
     storage: Literal['bounded_in_memory_demo_lost_on_restart'] = 'bounded_in_memory_demo_lost_on_restart'
-    reviewer_identity: Literal['not_authenticated'] = 'not_authenticated'
+    reviewer_identity: str = Field(default='not_authenticated', max_length=100)
     decision: Literal['not_made'] = 'not_made'
     human_review_required: Literal[True] = True
 
@@ -33,7 +33,7 @@ class DemoStore:
         with self.lock:
             brief,progress=self.items[claim_id]
             return brief.model_copy(deep=True),progress.model_copy(deep=True)
-    def update(self,claim_id,update):
+    def update(self,claim_id,update,actor="not_authenticated"):
         with self.lock:
             brief,old=self.items[claim_id]
             allowed={'awaiting_review':{'in_review'},'in_review':{'in_review','needs_more_information','review_recorded'},'needs_more_information':{'needs_more_information','in_review'},'review_recorded':set()}
@@ -41,7 +41,7 @@ class DemoStore:
             if not set(update.answered_question_ids)<={q.id for q in brief.reviewer_questions}: raise ValueError('unknown_question_reference')
             if not set(update.acknowledged_evidence_refs)<={r.ref for r in brief.provenance}: raise ValueError('unknown_evidence_reference')
             if len(set(update.answered_question_ids))!=len(update.answered_question_ids) or len(set(update.acknowledged_evidence_refs))!=len(update.acknowledged_evidence_refs): raise ValueError('duplicate_reference')
-            progress=ReviewProgress(claim_id=claim_id,**update.model_dump()); self.items[claim_id]=(brief,progress)
+            progress=ReviewProgress(claim_id=claim_id,reviewer_identity=actor,**update.model_dump()); self.items[claim_id]=(brief,progress)
             return progress.model_copy(deep=True)
 
 store=DemoStore()

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "australian-claims-triage"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.115,<1", "pydantic>=2.9,<3", "uvicorn>=0.34,<1", "langgraph>=1,<2", "pypdf>=6,<7", "mcp==1.30.0"]
+dependencies = ["fastapi>=0.115,<1", "pydantic>=2.9,<3", "uvicorn>=0.34,<1", "langgraph>=1,<2", "pypdf>=6,<7", "mcp==1.30.0", "PyJWT>=2.12,<3"]
 
 [project.optional-dependencies]
 live = ["openai>=2,<3"]

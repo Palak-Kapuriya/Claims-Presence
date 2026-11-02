@@ -1,0 +1,443 @@
+{
+  "kind": "deterministic_synthetic_authorization_evaluation_not_penetration_test",
+  "scenarios": 48,
+  "expected_outcomes_matched": 48,
+  "unexpected_grants": 0,
+  "unexpected_denials": 0,
+  "denied_state_mutations": 0,
+  "invariant_failures": 0,
+  "results": [
+    {
+      "id": "reviewer-valid",
+      "expected": 200,
+      "actual": 200,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "senior-own-team",
+      "expected": 200,
+      "actual": 200,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "admin-valid-audit",
+      "expected": 200,
+      "actual": 200,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "missing-token",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "bad-signature",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "expired",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "wrong-issuer",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "wrong-audience",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "unsupported-algorithm",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "none-algorithm",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "unknown-identity",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "inactive-identity",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "forged-role",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "malformed",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "wrong-token-type",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "wrong-header-type",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "future-nbf",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "missing-subject",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "missing-expiration",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "missing-role",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "future-iat",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "invalid-subject",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "unassigned-update",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "senior-other-team",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "unknown-claim",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "admin-no-claim-access",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "reviewer-no-audit",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "reviewer-no-admin",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "invalid-transition",
+      "expected": 409,
+      "actual": 409,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "no-approval",
+      "expected": 422,
+      "actual": 422,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "no-decision-override",
+      "expected": 422,
+      "actual": 422,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "no-actor-injection",
+      "expected": 422,
+      "actual": 422,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "demo-disabled",
+      "expected": 503,
+      "actual": 503,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "nonlocal-environment",
+      "expected": 503,
+      "actual": 503,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "secret-missing",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "secret-weak",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "review-disabled",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "nonloopback",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "forwarded-spoof",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "cross-origin",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "cross-site",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "valid-review-update",
+      "expected": 200,
+      "actual": 200,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "forged-assignment-ignored",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "unknown-permission-admin-role-change",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "cross-team-assignment-denied",
+      "expected": 403,
+      "actual": 403,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "intake-unassigned",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "document-unassigned",
+      "expected": 404,
+      "actual": 404,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    },
+    {
+      "id": "document-missing-token",
+      "expected": 401,
+      "actual": 401,
+      "unexpected_grant": false,
+      "unexpected_denial": false,
+      "denied_state_mutation": false,
+      "invariants_preserved": true
+    }
+  ]
+}

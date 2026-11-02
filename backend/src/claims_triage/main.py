@@ -3,6 +3,10 @@ import base64
 import os
 from functools import lru_cache
 from typing import Literal
+from uuid import uuid4
+from claims_triage.security import authenticate, authorize, claim_permission, capability, audit, Identity, IDENTITIES, CLAIM_TEAMS, registry_lock
+from dataclasses import replace
+from pydantic import BaseModel, ConfigDict, Field
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from claims_triage.schemas import Claim, TriageResponse
@@ -17,7 +21,21 @@ from claims_triage.documents.parsing import MAX_FILE_BYTES, ParseIssue, parse_by
 app = FastAPI(title="Australian Claims Triage", version="0.1.0")
 app.add_middleware(RequestSizeLimit)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                   allow_methods=["POST", "GET", "PATCH"], allow_headers=["Content-Type"])
+                   allow_methods=["POST", "GET", "PATCH"], allow_headers=["Content-Type", "Authorization"])
+
+
+@app.middleware('http')
+async def security_audit(request: Request, call_next):
+    request.state.correlation_id = str(uuid4())
+    protected = request.url.path.startswith('/api/v1/')
+    try:
+        response = await call_next(request)
+    except Exception:
+        if protected: audit.append(request, 500)
+        raise
+    if protected: audit.append(request, response.status_code)
+    response.headers['X-Request-ID'] = request.state.correlation_id
+    return response
 
 
 @app.get("/health")
@@ -46,7 +64,8 @@ def workflow_dependency():
 @app.post('/api/v1/documents')
 async def upload_document(request: Request,
                           document_id: str = Query(min_length=1, max_length=100),
-                          kind: Literal['claim_form', 'invoice', 'itinerary', 'police_report', 'other'] = 'other'):
+                          kind: Literal['claim_form', 'invoice', 'itinerary', 'police_report', 'other'] = 'other',
+                          identity: Identity = Depends(claim_permission('document:parse'))):
     content = bytearray()
     async for chunk in request.stream():
         content.extend(chunk)
@@ -66,7 +85,8 @@ async def upload_document(request: Request,
 
 
 @app.post("/api/v1/claims/triage", response_model=TriageResponse)
-async def triage_claim(claim: Claim, request: Request, workflow=Depends(workflow_dependency)) -> TriageResponse:
+async def triage_claim(claim: Claim, request: Request, identity: Identity = Depends(authenticate), workflow=Depends(workflow_dependency)) -> TriageResponse:
+    authorize(request, identity, 'claim:triage', claim.claim_id)
     response = await atriage(claim, workflow)
     if workflow is not None:
         response.mode = "live_extraction"
@@ -92,17 +112,65 @@ from claims_triage.review_workflow import store, ReviewUpdate, ReviewProgress
 from claims_triage.agents.review import HumanReviewBrief
 
 @app.get('/api/v1/claims/{claim_id}/review-brief', response_model=HumanReviewBrief, dependencies=[Depends(local_demo)])
-def review_brief(claim_id: str):
+def review_brief(claim_id: str, identity: Identity = Depends(claim_permission('brief:read'))):
     try: return store.read(claim_id)[0]
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
 
 @app.get('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
-def review_progress(claim_id: str):
+def review_progress(claim_id: str, identity: Identity = Depends(claim_permission('review:read'))):
     try: return store.read(claim_id)[1]
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
 
 @app.patch('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
-def update_review(claim_id: str, update: ReviewUpdate):
-    try: return store.update(claim_id,update)
+def update_review(claim_id: str, update: ReviewUpdate, request: Request, identity: Identity = Depends(claim_permission('review:update'))):
+    try:
+        old = store.read(claim_id)[1].status
+        progress = store.update(claim_id, update, actor=identity.subject)
+        request.state.transition = {'from': old, 'to': progress.status}
+        return progress
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
     except ValueError as exc: raise HTTPException(409,str(exc)) from None
+
+
+@app.get('/api/v1/session')
+def session(identity: Identity = Depends(authenticate)):
+    return {'subject': identity.subject, 'role': identity.role, 'team': identity.team,
+            'permitted_claims': sorted(c for c in CLAIM_TEAMS if permitted(identity, 'brief:read', c))}
+
+from claims_triage.security import permitted
+
+class AssignmentUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    subject: str = Field(max_length=100)
+    claim_id: str = Field(max_length=100)
+    assigned: bool
+
+@app.patch('/api/v1/demo/assignments')
+def assignment_update(update: AssignmentUpdate, identity: Identity = Depends(capability('assignments:manage'))):
+    with registry_lock:
+        target = IDENTITIES.get(update.subject)
+        if target is None or target.role != 'reviewer' or CLAIM_TEAMS.get(update.claim_id) != target.team:
+            raise HTTPException(403, 'restricted_demo_assignment')
+        assignments = set(target.assignments)
+        if update.assigned: assignments.add(update.claim_id)
+        else: assignments.discard(update.claim_id)
+        IDENTITIES[target.subject] = replace(target, assignments=frozenset(assignments))
+    return {'subject': target.subject, 'assignments': sorted(assignments)}
+
+class IdentityUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    subject: str = Field(max_length=100)
+    active: bool
+
+@app.patch('/api/v1/demo/identities')
+def identity_update(update: IdentityUpdate, identity: Identity = Depends(capability('identities:manage'))):
+    with registry_lock:
+        target = IDENTITIES.get(update.subject)
+        if target is None or target.role == 'administrator':
+            raise HTTPException(403, 'restricted_demo_identity')
+        IDENTITIES[target.subject] = replace(target, active=update.active)
+    return {'subject': target.subject, 'active': update.active}
+
+@app.get('/api/v1/demo/audit')
+def audit_metadata(identity: Identity = Depends(capability('audit:read'))):
+    return {'storage': 'bounded_in_memory_not_tamper_proof', 'events': audit.read()}

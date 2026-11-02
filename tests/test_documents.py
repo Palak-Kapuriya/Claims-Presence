@@ -129,7 +129,7 @@ def test_pdf_limits_scanned_and_encrypted(pages, encrypted, code):
 def test_file_size_limit():
     with pytest.raises(ParseIssue, match='document_size_limit'):
         decode_content(base64.b64encode(b'a' * (MAX_FILE_BYTES + 1)).decode())
-    response = client.post('/api/v1/documents?document_id=SYN', content=b'x' * (MAX_FILE_BYTES + 1), headers={'Content-Type': 'text/plain'})
+    response = client.post('/api/v1/documents?claim_id=SYN-TRAVEL-001&document_id=SYN', content=b'x' * (MAX_FILE_BYTES + 1), headers={'Content-Type': 'text/plain'})
     assert response.status_code == 413
 
 
@@ -237,7 +237,7 @@ def test_live_extraction_requires_two_explicit_gates(monkeypatch):
 
 def test_raw_upload_then_complete_travel_triage():
     claim = json.loads((ROOT / 'data/travel/complete_claim.json').read_text())
-    uploaded = client.post('/api/v1/documents?document_id=SYN-UPLOAD&kind=invoice', content=TEXT,
+    uploaded = client.post('/api/v1/documents?claim_id=SYN-TRAVEL-001&document_id=SYN-UPLOAD&kind=invoice', content=TEXT,
                           headers={'Content-Type': 'text/plain'})
     assert uploaded.status_code == 200
     assert uploaded.json()['parsed']['pages'][0]['page'] == 1
@@ -255,7 +255,7 @@ def test_raw_upload_then_complete_travel_triage():
 
 
 def test_upload_unsupported_type_and_request_limit():
-    response = client.post('/api/v1/documents?document_id=SYN', content=b'image', headers={'Content-Type': 'image/png'})
+    response = client.post('/api/v1/documents?claim_id=SYN-TRAVEL-001&document_id=SYN', content=b'image', headers={'Content-Type': 'image/png'})
     assert response.status_code == 415
     assert client.post('/api/v1/claims/triage', content=b'x' * (3 * 1024 * 1024 + 1)).status_code == 413
 
@@ -311,7 +311,7 @@ def test_parser_process_deadline(monkeypatch):
 
 def test_upload_pdf_to_triage_has_page_provenance():
     pdf = make_pdf([['Document type: invoice'], ['Incident date: 2026-10-10', 'Amount AUD: 450.00']])
-    uploaded = client.post('/api/v1/documents?document_id=SYN-PDF&kind=invoice', content=pdf,
+    uploaded = client.post('/api/v1/documents?claim_id=SYN-TRAVEL-001&document_id=SYN-PDF&kind=invoice', content=pdf,
                           headers={'Content-Type': 'application/pdf'})
     assert uploaded.status_code == 200
     response = client.post('/api/v1/claims/triage', json={**BASE, 'documents': [uploaded.json()['document']]})

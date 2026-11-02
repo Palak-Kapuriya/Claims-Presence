@@ -43,3 +43,21 @@ no public unauthenticated writes, no policy identity or insurance decision edits
 The two-prior-baggage-claims priority regression is completed; preserve its
 neutral historical context, non-priority and human-review assertions. Preserve the existing Sprint 7 regression.
 Do not start Sprint 9. See docs/triage_review.md.
+
+Sprint 9 is explicitly authorized and implemented. security.py simulates a trusted
+local demo issuer, not OAuth/OIDC production infrastructure. Never expose token
+issuance over HTTP: the gated local operator CLI uses a random environment secret
+and fixed active synthetic subjects. Preserve PyJWT signature/algorithm/issuer/
+audience/date/type validation, active registry and role consistency. Claims and
+assignments come from server state, never client JWT attributes. Apply centralized
+default-deny RBAC AND object scope before triage, document parsing or review access.
+Admins manage restricted synthetic assignments/activation and audit; no blanket
+claim permission. Review actor is the authenticated subject. All demo access is
+explicitly local, actual-loopback-only; ignore forwarding headers for trust.
+DemoStore remains disabled by default, bounded, immutable-evidence and process-local.
+Audit only bounded metadata: no tokens, secrets, documents, notes or raw narratives.
+Frontend tokens stay in memory; clear sessions and claim state on logout/expiry.
+Preserve decision=not_made and human_review_required=true, existing safety tests,
+US$0 paid API spending and US$15 ceiling. The valid-JWT reviewer-to-other-reviewer
+review-brief endpoint regression is intentionally unfinished: do not implement it
+unless separately requested. See docs/security_auth.md. Do not start Sprint 10.

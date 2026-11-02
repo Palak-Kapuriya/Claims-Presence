@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import {ReviewDashboard, type Brief} from './ReviewDashboard';
+
+import {demoSession} from './session';
+import {DemoLogin} from './DemoLogin';
+const localDemo=(import.meta as ImportMeta & {env:{VITE_LOCAL_AUTH_DEMO?:string}}).env.VITE_LOCAL_AUTH_DEMO==='true' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);
 
 type ExecutionStatus = 'completed' | 'not_configured' | 'failed' | 'timed_out' | 'blocked';
 type Trace = {agent: string; status: ExecutionStatus; started_at: string; ended_at: string; duration_ms: number; dependencies: string[]; attempts: {attempt: number; status: ExecutionStatus; error_code: string | null}[]};
@@ -14,6 +18,8 @@ type Result = { review_brief: Brief | null; claim_id: string; routing: 'human_re
 const base = (import.meta as ImportMeta & {env: {VITE_API_BASE?: string}}).env.VITE_API_BASE ?? 'http://localhost:8000';
 
 function App() {
+  const [,setSessionVersion]=useState(0);
+  useEffect(()=>demoSession.subscribe(()=>{setSessionVersion(v=>v+1);setResult(null);setDocuments([]);setError(demoSession.identity?'':'Session cleared or expired. Authenticate before accessing claims.');}),[]);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -24,37 +30,41 @@ function App() {
   async function upload(files: FileList | null) {
     if (!files) return;
     if (documents.length + files.length > 10) { setError('Maximum 10 documents.'); return; }
+    const sessionVersion=demoSession.version;
     setUploading(true); setError(''); setResult(null);
     try {
       const added: DocumentInput[] = [];
       for (const [index, file] of Array.from(files).entries()) {
         if (file.size > 512 * 1024) throw new Error('Each file must be at most 512 KiB.');
         const id = `SYN-DOC-${Date.now()}-${index}`;
-        const response = await fetch(`${base}/api/v1/documents?document_id=${id}&kind=${kind}`, {
-          method: 'POST', headers: {'Content-Type': file.type || (file.name.endsWith('.txt') ? 'text/plain' : 'application/octet-stream')}, body: file,
+        const response = await fetch(`${base}/api/v1/documents?claim_id=${encodeURIComponent((document.querySelector('[name="claim_id"]') as HTMLInputElement).value)}&document_id=${id}&kind=${kind}`, {
+          method: 'POST', headers: {...demoSession.headers(), 'Content-Type': file.type || (file.name.endsWith('.txt') ? 'text/plain' : 'application/octet-stream')}, body: file,
         });
         if (!response.ok) throw new Error(`Document could not be parsed: ${JSON.stringify((await response.json()).detail)}`);
         added.push((await response.json()).document as DocumentInput);
       }
-      setDocuments(previous => [...previous, ...added]);
+      if(sessionVersion===demoSession.version)setDocuments(previous => [...previous, ...added]);
     } catch (e) { setError(e instanceof Error ? e.message : 'Upload failed'); }
     finally { setUploading(false); }
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const sessionVersion=demoSession.version;
     setBusy(true); setError(''); setResult(null);
     try {
       const response = await fetch(`${base}/api/v1/claims/triage`, {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
+        method: 'POST', headers: {...demoSession.headers(), 'Content-Type': 'application/json'},
         body: JSON.stringify({claim_id: form.get('claim_id'), insurance_type: 'travel', state: form.get('state'), incident_description: form.get('incident_description'), claimed_amount_aud: Number(form.get('amount')), documents, synthetic_customer_id: form.get('customer_id') || null, incident_date: form.get('incident_date') || null, policy_selection: Object.values(policy).some(Boolean) ? policy : null}),
       });
       if (!response.ok) throw new Error(`Request failed (${response.status}). Check the form and backend.`);
-      setResult(await response.json() as Result);
+      const data=await response.json() as Result;
+      if(sessionVersion===demoSession.version)setResult(data);
     } catch (e) { setError(e instanceof Error ? e.message : 'Request failed'); }
     finally { setBusy(false); }
   }
   return <main><h1>Australian travel claims triage</h1><p>Synthetic demonstration only. All claims require human review. No approval or rejection is made.</p>
+    {localDemo&&<DemoLogin base={base}/>}
     <form onSubmit={submit}>
       <label>Synthetic claim ID<input name="claim_id" required maxLength={100} defaultValue="SYN-001" /></label>
       <label>Synthetic customer ID (optional)<input name="customer_id" pattern="SYN-CUST-[0-9]{3}" placeholder="SYN-CUST-001" /></label><label>Declared incident date (optional)<input name="incident_date" type="date" /></label>
@@ -66,13 +76,13 @@ function App() {
         {(Object.keys(policy) as (keyof typeof policy)[]).map(key => <label key={key}>{key}<input value={policy[key]} maxLength={150} onChange={e => setPolicy(previous => ({...previous, [key]: e.target.value}))} /></label>)}
         <button type="button" onClick={() => setPolicy({insurer_id: 'chubb-au', product_id: 'leisure-travel-single-trip', plan_id: 'overseas-comprehensive', edition: 'prepared-2025-10-30-cah-auctis-pds-1025'})}>Use registered Chubb synthetic example</button>
       </details>
-      <fieldset disabled={uploading || busy}><legend>Synthetic documents only</legend>
+      <fieldset disabled={uploading || busy || !demoSession.identity?.permitted_claims.length}><legend>Synthetic documents only</legend>
         <label>Declared type for next upload<select value={kind} onChange={e => setKind(e.target.value)}>{['claim_form','invoice','itinerary','police_report','other'].map(k => <option key={k}>{k}</option>)}</select></label>
         <label>Text or text-based PDF (512 KiB each, maximum 10 pages)<input type="file" accept=".txt,.pdf,text/plain,application/pdf" multiple onChange={e => { void upload(e.target.files); e.target.value = ''; }} /></label>
         {uploading && <p role="status">Parsing synthetic documents…</p>}
         <ul>{documents.map(d => <li key={d.document_id}>{d.document_id} ({d.kind}) <button type="button" onClick={() => { setDocuments(previous => previous.filter(x => x.document_id !== d.document_id)); setResult(null); }}>Remove</button></li>)}</ul>
       </fieldset>
-      <button disabled={busy || uploading}>{busy ? 'Triaging…' : 'Request human triage'}</button>
+      <button disabled={busy || uploading || !demoSession.identity?.permitted_claims.length}>{busy ? 'Triaging…' : 'Request human triage'}</button>
     </form>
     {error && <p role="alert">{error}</p>}
     {result?.review_brief && <ReviewDashboard brief={result.review_brief} base={base}/>}

@@ -280,3 +280,18 @@ Existing LangGraph edges and failure isolation are unchanged. History now adds H
 ## Sprint 8 synthesis and human review
 
 The existing Triage node now synthesizes `HumanReviewBrief` from the existing four specialist results without changing graph dependencies. It reuses document source validation and the independent selected-PDS verifier, retains typed history availability, and exposes stable priority reasons and bounded neutral reviewer questions. The supervisor preserves an incomplete fallback brief if the Triage runner fails. Source evidence remains immutable; optional review progress is separate, bounded process-local demonstration data behind default-disabled loopback restrictions. The existing React frontend adds a review dashboard and guarded progress controls. See [triage review](triage_review.md) for schema, precedence, endpoints, security limitations and a complete synthetic walkthrough.
+
+## Sprint 9 authentication and authorization boundary
+
+`claims_triage/security.py` uses PyJWT and an explicit synthetic registry. A trusted
+local operator CLI issues short-lived access tokens; it is neither OAuth nor OIDC.
+FastAPI authenticates signature, algorithm, issuer/audience, dates, type and active
+server identity, then applies centralized role capabilities and claim/team scope.
+Intake is checked before graph execution; upload requires an authorized claim ID;
+review reads/writes check object scope and workflow transitions. Administrative
+capabilities are restricted to synthetic assignment/activation and audit metadata.
+Loopback/configuration/origin checks supplement authentication. Source briefs remain
+separate from mutable progress; actor is derived from authentication. Bounded audit
+metadata records allowed/denied outcomes. Frontend session state and bearer tokens
+remain in memory and clear on expiry/logout. See [security_auth.md](security_auth.md)
+for the end-to-end example, trust boundaries, threat model and production limits.

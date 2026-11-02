@@ -1,0 +1,6 @@
+import {useState} from 'react';
+import {demoSession} from './session';
+export function DemoLogin({base}:{base:string}){
+ const [token,setToken]=useState('');const [message,setMessage]=useState('Paste a short-lived token issued by the local operator CLI.');
+ return <section aria-label="Local demo identity"><h2>Local synthetic demo session</h2>{demoSession.identity?<><p>User: {demoSession.identity.subject} · Role: {demoSession.identity.role}</p><p>Permitted claims: {demoSession.identity.permitted_claims.join(', ')||'none'}</p><p>Session expires: {new Date(demoSession.expiry).toLocaleTimeString()}</p><button type="button" onClick={()=>{demoSession.clear();setToken('');setMessage('Logged out.');}}>Log out</button></>:<><label>Local access token<input type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)}/></label><button type="button" onClick={()=>{const pending=token;setToken('');void demoSession.login(pending,base).then(()=>setMessage('Authenticated synthetic identity.')).catch((e:unknown)=>setMessage(e instanceof Error?e.message:'Authentication failed.'));}}>Use local token</button></>}<p role="status">{message}</p><p>Demo only. Tokens are held in memory and cleared on expiry or logout.</p></section>;
+}
