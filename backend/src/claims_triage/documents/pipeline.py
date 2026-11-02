@@ -32,6 +32,8 @@ def process_documents(claim, extractor: Extractor | None = None) -> tuple[list[D
                 report.flags.append('untrusted_instruction_detected')
             try:
                 facts = validate_evidence(extractor.extract(parsed), parsed)
+                if getattr(extractor, 'last_error', None):
+                    report.flags.append('model_fallback_'+extractor.last_error)
                 report.facts = facts
                 report.extraction_status = 'completed'
                 if facts.document_type != doc.kind:

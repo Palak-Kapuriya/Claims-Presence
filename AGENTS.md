@@ -60,3 +60,19 @@ Frontend tokens stay in memory; clear sessions and claim state on logout/expiry.
 Preserve decision=not_made and human_review_required=true, existing safety tests,
 US$0 paid API spending and US$15 ceiling. The valid-JWT cross-reviewer review-brief regression is completed; preserve
 its non-disclosing denial, unchanged claim state and positive owner-access controls. See docs/security_auth.md. Do not start Sprint 10.
+
+Sprint 10 is explicitly authorized and complete. All optional paid extraction and
+policy calls must use model_runtime/router.py; no SDK bypass or model IDs in agents.
+Keep default catalog empty/disabled and require explicit positive Decimal pricing,
+task gates, allowlists, token/context/deadline limits and shared SQLite reservations.
+Never reset/delete/move the ledger to restore balance. Mark dispatch before any
+provider attempt; ambiguous outcomes retain liabilities. Only proven pre-dispatch
+reservations can release. Reconcile reported usage, retain real overruns and freeze
+new paid work. Preserve independent extraction/citation verification and upstream
+failure categories; History/Risk/Triage stay deterministic. Use bounded safe trace
+fields only; no prompts, text, customer IDs, notes, raw outputs, secrets or JWTs.
+Observability uses existing administrator audit capability/local JWT restrictions;
+no claim scope expansion. Tests inject providers and never call paid APIs. The exact
+two simultaneous .08 reservations for the final .10 regression remains the learner's
+unfinished exercise; retain the general eight-worker race test. See
+docs/model_routing_observability.md. Do not start Sprint 11.

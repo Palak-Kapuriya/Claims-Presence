@@ -55,3 +55,23 @@ def legacy_api_sessions(request, monkeypatch):
     monkeypatch.setattr(TestClient, '__init__', signed_init)
     if hasattr(request.module, 'client'):
         monkeypatch.setattr(request.module, 'client', TestClient(request.module.app))
+
+@pytest.fixture
+def offline_router(tmp_path, monkeypatch):
+    """Explicit synthetic prices and mock provider; production gates stay mandatory."""
+    from claims_triage.model_runtime.router import Catalog, ModelRouter, OpenAIProvider
+    from claims_triage.model_runtime.ledger import BudgetLedger
+    def make(client, *, task='policy_analysis'):
+        monkeypatch.setenv('OPENAI_API_KEY','synthetic-never-live')
+        monkeypatch.setenv('POLICY_ANALYSIS_MODE','llm')
+        monkeypatch.setenv('POLICY_ENABLE_LIVE_ANALYSIS','true')
+        monkeypatch.setenv('CLAIMS_EXTRACTOR','openai')
+        monkeypatch.setenv('CLAIMS_ENABLE_LIVE_EXTRACTION','true')
+        catalog=Catalog.model_validate({'models':[{'model_id':'synthetic-model','tasks':[task],
+            'context_tokens':50000,'output_tokens':2000,'input_price_per_million':'1',
+            'output_price_per_million':'2','pricing_version':'synthetic-not-provider-prices',
+            'enabled':True,'max_request_usd':'1','timeout_seconds':5}],
+            'allowlist':['synthetic-model'],'routes':{task:'synthetic-model'}})
+        from uuid import uuid4
+        return ModelRouter(catalog,BudgetLedger(tmp_path/(str(uuid4())+'.sqlite3'),legacy_paths=[]),OpenAIProvider(client))
+    return make

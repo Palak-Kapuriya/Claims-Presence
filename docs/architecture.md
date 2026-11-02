@@ -295,3 +295,19 @@ separate from mutable progress; actor is derived from authentication. Bounded au
 metadata records allowed/denied outcomes. Frontend session state and bearer tokens
 remain in memory and clear on expiry/logout. See [security_auth.md](security_auth.md)
 for the end-to-end example, trust boundaries, threat model and production limits.
+
+## Sprint 10 central optional model boundary
+
+Extraction and Policy proposals route through the typed model_runtime catalog and
+single provider adapter. Both task gates, explicit prices, model/task allowlists,
+context/output/deadline limits and an atomic durable SQLite reservation must pass
+before dispatch. One shared ignored local DB enforces the configured US$15 budget;
+legacy policy reservations migrate conservatively. Uncertain outcomes retain
+liabilities; actual configured usage reconciles, and overruns freeze new calls.
+Deterministic fallbacks never skip source/citation validation. History, Risk and
+Triage remain deterministic with mandatory human review and no claim decision.
+
+Server correlation IDs parent bounded request/graph/agent/router/budget/provider/
+validation/fallback/review spans. Existing admin audit capability protects the local
+observability API and small frontend panel; no raw text or new claim access exists.
+See [full configuration, trust boundaries and limitations](model_routing_observability.md).

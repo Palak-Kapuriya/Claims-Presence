@@ -219,3 +219,17 @@ See [security setup, role matrix, threat model and unfinished exercise](docs/sec
 The synthetic authorization evaluation matched all 48 expected outcomes with zero
 unexpected grants, denied state mutations or safety invariant failures. All work
 remains offline with US$0 paid API spending and a US$15 project ceiling.
+
+## Sprint 10: shared model routing and local observability
+
+Both optional paid tasks now use one typed, allowlisted router and durable SQLite
+budget ledger under the US$15 configured project ceiling. Explicit prices and both
+task gates are required; defaults remain deterministic/offline. Ambiguous dispatched
+calls retain liabilities, and source/citation verification remains independent.
+The existing local administrator UI adds bounded privacy-safe tracing and aggregate
+metrics behind the existing audit capability. Reviewers gain no telemetry access.
+
+See [model configuration, lifecycle, walkthrough, limits and unfinished exercise](docs/model_routing_observability.md).
+Checks: **528 backend tests**, **3 frontend session tests**, TypeScript and build
+passed; **56/56 synthetic scenarios** passed. Paid application API spending **US$0**.
+Sprint 11 has not started.

@@ -1,9 +1,8 @@
-"""Optional bounded proposal classification, reusing the existing OpenAI SDK pattern."""
-import fcntl
+"""Optional policy proposals; all paid dispatch/accounting belongs to model_runtime."""
 import json
-from pathlib import Path
 from claims_triage.policy.models import Proposals, Usage
-from rag.core import atomic_json
+from claims_triage.model_runtime.router import Task, RouteError, configured_router
+from claims_triage.model_runtime.telemetry import span
 
 SYSTEM = (
     'Classify potentially relevant policy evidence into the supplied proposal schema. '
@@ -15,57 +14,40 @@ SYSTEM = (
 )
 
 
-class BudgetLedger:
-    """Persist conservative reservations across processes; failed calls retain reservations."""
-    def __init__(self, path=Path('.cache/policy/sprint5_budget.json')):
-        self.path=Path(path)
-
-    def reserve(self):
-        self.path.parent.mkdir(parents=True,exist_ok=True)
-        with self.path.with_suffix('.lock').open('a') as lock:
-            fcntl.flock(lock,fcntl.LOCK_EX)
-            data=json.loads(self.path.read_text()) if self.path.exists() else {'calls':0,'reserved_usd':0.0}
-            if data['calls']>=2 or data['reserved_usd']+.25>1:
-                raise ValueError('Sprint 5 live budget/call cap exhausted')
-            data['calls']+=1
-            data['reserved_usd']=round(data['reserved_usd']+.25,2)
-            atomic_json(self.path,data)
-
-
 class OpenAIAnalyzer:
-    def __init__(self, *, enabled=False, client=None, ledger=None):
-        if not enabled:raise ValueError('Explicit live enablement required')
-        self.client=client
-        self.ledger=ledger or BudgetLedger()
+    def __init__(self, *, enabled=False, router=None):
+        if not enabled: raise ValueError('Explicit live enablement required')
+        self.router=router
         self.usage=Usage()
+        self.last_error=None
 
-    def usage_snapshot(self):
-        return self.usage.model_copy(deep=True)
+    def usage_snapshot(self): return self.usage.model_copy(deep=True)
 
     def propose(self,state):
-        # Only bounded facts and verified evidence IDs/quotes. No raw documents/system roles.
+        from claims_triage.policy.engine import deterministic_proposals
         payload={
             'selection':state.selection.model_dump(exclude={'policy'}),
             'facts':[{'id':f.fact_id,'kind':f.kind,'value':f.value[:300],'origin':f.origin} for f in state.review.facts[:12]],
             'evidence':[{'id':e.evidence_id,'quote':e.quote} for e in state.evidence[:18]],
         }
         content=json.dumps(payload,ensure_ascii=False)
-        if len(content.encode())>12000:raise ValueError('Live context byte limit')
-        self.ledger.reserve()
-        self.usage=Usage(provider='openai',calls=1,reserved_cost_usd=.25,
-            cost_basis='Conservative reservation, not provider billing: USD10/M input and USD40/M output ceilings; 12000 input bytes + schema allowance, 1500 output tokens. Verify rates/provider project cap before opt-in.')
-        if self.client is None:
-            from openai import OpenAI
-            self.client=OpenAI(timeout=5,max_retries=0)
-        response=self.client.responses.parse(
-            model='gpt-4.1-mini-2025-04-14',max_output_tokens=1500,
-            input=[{'role':'system','content':SYSTEM},{'role':'user','content':content}],
-            text_format=Proposals,
-        )
-        usage=getattr(response,'usage',None)
-        if usage is not None:
-            self.usage.input_tokens=usage.input_tokens
-            self.usage.output_tokens=usage.output_tokens
-            self.usage.estimated_cost_usd=(usage.input_tokens*10+usage.output_tokens*40)/1000000
-        if response.output_parsed is None:raise ValueError('Model refused or malformed output')
-        return Proposals.model_validate_json(response.output_parsed.model_dump_json())
+        if len(content.encode())>12000: raise ValueError('Live context byte limit')
+        self.last_error=None
+        self.usage=Usage()
+        router=None
+        try:
+            router=self.router or configured_router()
+            return router.call(Task.POLICY,[{'role':'system','content':SYSTEM},
+                {'role':'user','content':content}],Proposals,output_tokens=1500)
+        except RouteError as exc:
+            self.last_error=exc.category
+            with span('fallback',task=Task.POLICY.value,status='deterministic',fallback_reason=exc.category):
+                return deterministic_proposals(state)
+        finally:
+            if router is not None:
+                usage=router.last_usage
+                self.usage=Usage(provider='openai',calls=usage.get('calls',0),
+                    reserved_cost_usd=float(usage.get('reserved',0)),
+                    input_tokens=usage.get('input_tokens',0),output_tokens=usage.get('output_tokens',0),
+                    estimated_cost_usd=float(usage['actual']) if 'actual' in usage else 0,
+                    cost_basis='Configured prices; actual provider billing may differ. Missing usage retains liability.')

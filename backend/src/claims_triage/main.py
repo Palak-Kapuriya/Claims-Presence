@@ -1,4 +1,5 @@
 import asyncio
+from claims_triage.model_runtime.telemetry import span, telemetry
 import base64
 import os
 from functools import lru_cache
@@ -29,7 +30,9 @@ async def security_audit(request: Request, call_next):
     request.state.correlation_id = str(uuid4())
     protected = request.url.path.startswith('/api/v1/')
     try:
-        response = await call_next(request)
+        with span('request', trace_id=request.state.correlation_id) as request_span:
+            response = await call_next(request)
+            request_span['status']='ok' if response.status_code<400 else 'failed'
     except Exception:
         if protected: audit.append(request, 500)
         raise
@@ -174,3 +177,15 @@ def identity_update(update: IdentityUpdate, identity: Identity = Depends(capabil
 @app.get('/api/v1/demo/audit')
 def audit_metadata(identity: Identity = Depends(capability('audit:read'))):
     return {'storage': 'bounded_in_memory_not_tamper_proof', 'events': audit.read()}
+
+
+@app.get('/api/v1/demo/observability')
+def observability(identity: Identity = Depends(capability('audit:read'))):
+    # Existing admin capability includes local-mode and actual-loopback authentication.
+    from claims_triage.model_runtime.ledger import BudgetLedger
+    try:
+        budget=BudgetLedger(os.getenv('CLAIMS_BUDGET_DB','.cache/models/budget.sqlite3')).snapshot()
+    except Exception:
+        raise HTTPException(503,'budget_observability_unavailable') from None
+    return {'metrics':telemetry.snapshot(), 'budget':budget, 'timeline':telemetry.read(),
+            'limitations':'Bounded local demo; traces are not durable production observability. Configured costs are not provider invoices.'}

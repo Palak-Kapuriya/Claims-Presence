@@ -4,6 +4,7 @@ import './style.css';
 import {ReviewDashboard, type Brief} from './ReviewDashboard';
 
 import {demoSession} from './session';
+import {Observability} from './Observability';
 import {DemoLogin} from './DemoLogin';
 const localDemo=(import.meta as ImportMeta & {env:{VITE_LOCAL_AUTH_DEMO?:string}}).env.VITE_LOCAL_AUTH_DEMO==='true' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);
 
@@ -64,7 +65,7 @@ function App() {
     finally { setBusy(false); }
   }
   return <main><h1>Australian travel claims triage</h1><p>Synthetic demonstration only. All claims require human review. No approval or rejection is made.</p>
-    {localDemo&&<DemoLogin base={base}/>}
+    {localDemo&&<><DemoLogin base={base}/><Observability base={base}/></>}
     <form onSubmit={submit}>
       <label>Synthetic claim ID<input name="claim_id" required maxLength={100} defaultValue="SYN-001" /></label>
       <label>Synthetic customer ID (optional)<input name="customer_id" pattern="SYN-CUST-[0-9]{3}" placeholder="SYN-CUST-001" /></label><label>Declared incident date (optional)<input name="incident_date" type="date" /></label>

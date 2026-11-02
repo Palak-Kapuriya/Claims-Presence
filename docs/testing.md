@@ -557,3 +557,30 @@ expected. No production security logic changed.
 Actual checks: security suite **83 passed in 3.02s**; full backend **472 passed in
 21.19s**, zero failures/skips; frontend session suite **3 passed**; TypeScript and
 production build passed (31 modules). Whitespace checks passed. Paid API spend **US$0**.
+
+## Sprint 10 routing, budget and observability
+
+Actual required checks: **528 backend tests passed in 23.81s**, including all 472
+prior regressions and 56 new deterministic scenarios; **3 frontend session tests
+passed**; standalone `npx tsc --noEmit` passed; production build passed (Vite 7.3.7,
+32 modules). No failures/skips and no paid calls. Application API spending **US$0**.
+
+Commands: `.venv/bin/python -m pytest tests -q`,
+`npm run test:session`, `npx tsc --noEmit`, `npm run build` (frontend directory),
+and `.venv/bin/python -m evaluations.model_runtime.runner` (repository root).
+Synthetic evaluation: **56/56** expected outcomes, zero unexpected dispatches or
+budget grants. Provider adapters are injected mocks with invented fixture prices;
+no test or evaluation uses a live provider. Results:
+`evaluations/model_runtime/results.json`.
+
+The eight-worker real-thread SQLite race proves only five US$3 reservations fit
+US$15, with unique IDs and no network. Restart/uncertainty/overrun and protected
+real-JWT endpoint cases exercise persistence and existing security boundaries.
+Earlier optional-SDK tests now inject explicit configured routers and a shared
+ledger rather than the removed policy JSON ledger. Their original evidence,
+fixed-role, human-review and no-decision assertions remain; timeout/malformed
+router failures now assert the specified deterministic fallback behavior.
+
+The separate learner test for exactly two .08 paid requests competing for .10
+remains unfinished in `tests/test_model_runtime.py`. See
+[exercise assertions and walkthrough](model_routing_observability.md).

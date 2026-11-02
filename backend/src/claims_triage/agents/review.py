@@ -1,4 +1,5 @@
 """Deterministic evidence synthesis; source verification never establishes coverage."""
+from claims_triage.model_runtime.telemetry import traced
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from claims_triage.agents.intelligence import Signal
@@ -56,6 +57,7 @@ class HumanReviewBrief(Model):
     human_review_required: Literal[True] = True
 
 
+@traced('review_brief')
 def synthesize(claim, upstream, *, selected_factory=None):
     refs={}
     def ref(key,origin,summary,state):

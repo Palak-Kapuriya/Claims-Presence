@@ -1,5 +1,6 @@
 """Dependency-aware orchestration; specialists own analysis, never scheduling."""
 import asyncio
+from claims_triage.model_runtime.telemetry import traced, span
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -84,6 +85,7 @@ def safe_result(name: AgentName, status: ExecutionStatus) -> AgentResult:
 
 
 def specialist_node(name: AgentName, specialist: Specialist, policy: ExecutionPolicy):
+    @traced('agent', agent=name.value)
     async def run(state: SupervisorState) -> dict:
         started = datetime.now(timezone.utc)
         timer = perf_counter()
@@ -152,10 +154,12 @@ def build_graph(specialists: dict[AgentName, Specialist] | None = None,
 graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1), AgentName.POLICY: ExecutionPolicy(30, 1), AgentName.HISTORY: ExecutionPolicy(10, 1)})
 
 
+@traced('graph')
 async def atriage(claim: Claim, workflow=None) -> TriageResponse:
     final = await (workflow if workflow is not None else graph).ainvoke(
         {'claim': claim, 'results': {}, 'traces': {}})
-    brief=final['results'][AgentName.TRIAGE].review_brief
+    with span('review_brief'):
+        brief=final['results'][AgentName.TRIAGE].review_brief
     if brief is None:
         from claims_triage.agents.review import synthesize
         brief=synthesize(claim,{name:final['results'][name] for name in DEPENDENCIES[AgentName.TRIAGE]})

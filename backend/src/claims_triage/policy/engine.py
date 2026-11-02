@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 import re
 from typing import Callable
+from claims_triage.model_runtime.telemetry import traced
 
 from rag.core import RagError, digest, validate_index, verify_quote
 from rag.selection import resolve_policy
@@ -131,6 +132,7 @@ def deterministic_proposals(state: AnalysisState) -> Proposals:
                                         claim_fact_ids=fact_ids) for c in state.evidence])
 
 
+@traced('validation',task='policy_analysis')
 def verify_findings(proposals: Proposals, state: AnalysisState, selected) -> list[PolicyFinding]:
     proposals = Proposals.model_validate_json(proposals.model_dump_json())
     known = {c.evidence_id: c for c in state.evidence}
@@ -258,6 +260,9 @@ class PolicyWorkflow:
         finally:
             if self.analyzer is not None:
                 report.usage=self.analyzer.usage_snapshot()
+                if getattr(self.analyzer,'last_error',None):
+                    report.error_codes.append('model_fallback_'+self.analyzer.last_error)
+                    report.uncertainties.append('Paid analysis unavailable; independently verified deterministic proposals used.')
         categories={finding.category for finding in report.findings}
         for category in ['potential_coverage','condition','possible_exclusion','limits_and_excess']:
             if category not in categories:

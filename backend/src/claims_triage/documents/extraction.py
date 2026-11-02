@@ -4,6 +4,7 @@ import os
 import re
 import threading
 from typing import Protocol
+from claims_triage.model_runtime.telemetry import traced
 
 from claims_triage.documents.models import ParsedDocument, SourceSpan, TravelExtraction
 
@@ -40,6 +41,7 @@ class DeterministicExtractor:
         })
 
 
+@traced('validation',task='document_extraction')
 def validate_evidence(extraction: TravelExtraction, document: ParsedDocument) -> TravelExtraction:
     # Revalidate injected/model output, including instances made without normal validation.
     extraction = TravelExtraction.model_validate_json(extraction.model_dump_json())
@@ -77,40 +79,36 @@ SYSTEM_PROMPT = (
 
 
 class OpenAIExtractor:
-    """Opt-in only; bounded calls/tokens, no SDK retries, fixed trusted instructions."""
-    def __init__(self, *, enabled: bool = False, client=None, max_calls: int = 3):
-        if not enabled:
-            raise ValueError('Live inference requires explicit enablement')
-        if not 1 <= max_calls <= 3:
-            raise ValueError('Live call cap must be 1..3')
-        self.client = client
-        self.max_calls = max_calls
-        self.calls = 0
-        self.lock = threading.Lock()
+    """Optional proposals through the shared router; deterministic fallback is explicit."""
+    def __init__(self, *, enabled=False, router=None, max_calls=3):
+        if not enabled: raise ValueError('Live inference requires explicit enablement')
+        if not 1 <= max_calls <= 3: raise ValueError('Live call cap must be 1..3')
+        self.router=router
+        self.max_calls=max_calls
+        self.calls=0
+        self.lock=threading.Lock()
+        self.last_error=None
 
-    def extract(self, document: ParsedDocument) -> TravelExtraction:
-        if sum(len(p.text) for p in document.pages) > 8000:
-            raise ValueError('Live input limit exceeded')
+    def extract(self, document):
+        from claims_triage.model_runtime.router import Task, RouteError, configured_router
+        from claims_triage.model_runtime.telemetry import span
+        if sum(len(p.text) for p in document.pages)>8000: raise ValueError('Live input limit exceeded')
         with self.lock:
-            if self.calls >= self.max_calls:
-                raise ValueError('Live session call cap reached')
-            self.calls += 1
-        if self.client is None:
-            from openai import OpenAI
-            self.client = OpenAI(timeout=5, max_retries=0)
-        result = self.client.responses.parse(
-            model='gpt-4.1-mini', max_output_tokens=2000,
-            input=[{'role': 'system', 'content': SYSTEM_PROMPT},
-                   {'role': 'user', 'content': json.dumps({
-                       'document_id': document.document_id,
-                       'pages': [{'page': p.page, 'text': p.text} for p in document.pages],
-                   })}],
-            text_format=TravelExtraction,
-        )
-        if result.output_parsed is None:
-            raise ValueError('No structured output')
-        return result.output_parsed
-
+            if self.calls>=self.max_calls: raise ValueError('Live session call cap reached')
+            self.calls+=1
+        self.last_error=None
+        try:
+            proposal=(self.router or configured_router()).call(Task.DOCUMENT,
+                [{'role':'system','content':SYSTEM_PROMPT}, {'role':'user','content':json.dumps({
+                    'document_id':document.document_id,
+                    'pages':[{'page':p.page,'text':p.text} for p in document.pages]})}],
+                TravelExtraction,output_tokens=2000)
+            with span('validation',task=Task.DOCUMENT.value):
+                return validate_evidence(proposal,document)
+        except RouteError as exc:
+            self.last_error=exc.category
+            with span('fallback',task=Task.DOCUMENT.value,fallback_reason=exc.category,status='deterministic'):
+                return DeterministicExtractor().extract(document)
 
 def configured_extractor() -> Extractor:
     mode = os.getenv('CLAIMS_EXTRACTOR', 'deterministic')

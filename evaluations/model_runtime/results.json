@@ -1,0 +1,349 @@
+{
+  "scenarios": 56,
+  "passed": 56,
+  "actual_paid_dispatches": 0,
+  "unexpected_paid_dispatches": 0,
+  "unexpected_budget_grants": 0,
+  "routing_outcome_failures": 0,
+  "budget_enforcement_failures": 0,
+  "reconciliation_failures": 0,
+  "fallback_failures": 0,
+  "trace_completeness_failures": 0,
+  "sensitive_data_leakage_failures": 0,
+  "safety_invariant_failures": 0,
+  "results": [
+    {
+      "id": "deterministic",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "paid_disabled",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "extraction_disabled",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "missing_key",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "unsupported_model",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "allowlist",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "task_mismatch",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "unsupported_task",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "token_limit",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "zero_tokens",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "context_limit",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "deadline",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "budget_exhausted",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "request_budget",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "timeout",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "rate_limit",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "provider_error",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "malformed",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "schema_invalid",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "usage_overrun",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "valid",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "document_task",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "unknown_usage",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "fallback_model",
+      "passed": true,
+      "mock_dispatches": 1,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "fallback_denied",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "fallback_unavailable",
+      "passed": true,
+      "mock_dispatches": 0,
+      "unexpected_dispatches": 0,
+      "unexpected_grants": 0
+    },
+    {
+      "id": "unknown_pricing",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "negative_price",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "zero_price",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "nan_price",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "unsupported_capability",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "duplicate_models",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "exact_boundary",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "concurrent_reservations",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "duplicate_reservation",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "reconciliation",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "pre_dispatch_release",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "post_dispatch_release_denied",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "restart_recovery",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "unresolved_reservation",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "legacy_liability",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "legacy_unreadable",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "overrun_freezes",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "ceiling_limit",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "trace_correlation",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "trace_redaction",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "bounded_telemetry",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "metrics",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "circuit_breaker",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "fallback_success",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "fallback_unavailable_deterministic",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "unauthorized_observability",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "reviewer_observability_denied",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "admin_observability",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "nonlocal_observability_denied",
+      "passed": true,
+      "mock_dispatches": 0
+    },
+    {
+      "id": "human_review_invariants",
+      "passed": true,
+      "mock_dispatches": 0
+    }
+  ],
+  "scope": "Synthetic mock evaluation; configured costs are not invoices."
+}
