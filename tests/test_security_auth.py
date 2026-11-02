@@ -1,4 +1,4 @@
-"""Real FastAPI security matrix. The exact cross-reviewer brief exercise is intentionally absent."""
+"""Real FastAPI security matrix and cross-reviewer brief regression."""
 from dataclasses import replace
 from collections import OrderedDict
 import json
@@ -30,6 +30,25 @@ def test_reviewer_scope_service_default_deny(security_demo):
     assert not permitted(IDENTITIES['demo-reviewer-a'],'brief:read','SYN-002')
     assert not permitted(IDENTITIES['demo-reviewer-a'],'approve','SYN-001')
     assert not permitted(Identity('unknown','reviewer','team-a',assignments=frozenset({'SYN-001'})),'brief:read','SYN-001')
+
+def test_valid_reviewer_cannot_read_another_reviewers_brief(security_demo):
+    reviewer_a = {'Authorization': 'Bearer ' + issue_token('demo-reviewer-a')}
+    reviewer_b = {'Authorization': 'Bearer ' + issue_token('demo-reviewer-b')}
+    before = {claim_id: store.read(claim_id) for claim_id in ['SYN-001', 'SYN-002']}
+
+    denied = security_demo.get('/api/v1/claims/SYN-002/review-brief', headers=reviewer_a)
+    assert denied.status_code == 404
+    assert denied.json() == {'detail': 'not_found'}
+    assert all(store.read(claim_id) == snapshot for claim_id, snapshot in before.items())
+
+    # Both owners retain access; denial is object scope, not a broken JWT or route.
+    for claim_id, headers in [('SYN-001', reviewer_a), ('SYN-002', reviewer_b)]:
+        allowed = security_demo.get(f'/api/v1/claims/{claim_id}/review-brief', headers=headers)
+        assert allowed.status_code == 200
+        assert allowed.json()['claim_id'] == claim_id
+        assert allowed.json()['decision'] == 'not_made'
+        assert allowed.json()['human_review_required'] is True
+    assert all(store.read(claim_id) == snapshot for claim_id, snapshot in before.items())
 
 def test_denial_does_not_disclose_existence(security_demo):
     headers={'Authorization':'Bearer '+issue_token('demo-senior-a')}

@@ -103,9 +103,28 @@ This is demonstration security, not a penetration test or certification. Any loc
 
 The full backend suite preserves MCP, policy citation, History/Risk, triage and no-decision/human-review regressions. Earlier API tests now use narrowly scoped signed synthetic sessions in `tests/conftest.py`; no security dependency is bypassed. Document tests include the newly required claim ID. The actual TypeScript DemoSession is exercised by `npm run test:session` (Node 24 supports type transformation); no browser storage mock substitutes for session code. Production build includes TypeScript checking. See testing.md for final results.
 
-## One unfinished exercise
+## Completed cross-reviewer authorization exercise
 
-Add `test_valid_reviewer_cannot_read_another_reviewers_brief` to `tests/test_security_auth.py`. Use the `security_demo` fixture: it enables explicit local gates, resets bounded stores and seeds SYN-001/SYN-002/SYN-003. Use `issue_token('demo-reviewer-a')` and `issue_token('demo-reviewer-b')` to construct real signed Bearer headers. Snapshot SYN-002 review progress with `store.read('SYN-002')[1].model_dump()`. Have reviewer A GET the real `/api/v1/claims/SYN-002/review-brief`; assert status 404 and `{'detail':'not_found'}`. Assert the snapshot remains identical. Then have reviewer B GET that same assigned brief; assert 200, SYN-002 claim ID, decision not_made and mandatory human review. This exact valid-token cross-reviewer brief regression is intentionally not implemented. Other service-level and endpoint checks cover general scope enforcement.
+`test_valid_reviewer_cannot_read_another_reviewers_brief` in
+`tests/test_security_auth.py` uses the `security_demo` fixture and `issue_token`
+to create valid signed access tokens for reviewer A and reviewer B. It snapshots
+both claims' immutable briefs and mutable review progress, then calls the actual
+FastAPI SYN-002 brief endpoint as reviewer A. The API must return exactly 404 with
+`{"detail":"not_found"}` and neither claim may change.
+
+Positive controls then read SYN-001 as reviewer A and SYN-002 as reviewer B. Both
+must return 200 with the right claim ID, mandatory human review and no decision.
+Snapshots must still match after all reads. These controls establish that denial
+comes from object-level scope, rather than invalid JWTs or a broken endpoint.
+Audit records may be appended as designed; the test checks claim state, not that
+all system state is unchanged.
+
+Authentication answers who is calling; authorization additionally checks whether
+that identity may read this specific claim. Both users have the reviewer role, but
+only the assigned user may read each brief. Generic 404 avoids confirming whether
+an unassigned object exists. No production security logic changed: this regression
+protects the existing IDOR boundary. Run
+`.venv/bin/python -m pytest tests/test_security_auth.py -q`.
 
 Interview questions:
 

@@ -58,6 +58,5 @@ DemoStore remains disabled by default, bounded, immutable-evidence and process-l
 Audit only bounded metadata: no tokens, secrets, documents, notes or raw narratives.
 Frontend tokens stay in memory; clear sessions and claim state on logout/expiry.
 Preserve decision=not_made and human_review_required=true, existing safety tests,
-US$0 paid API spending and US$15 ceiling. The valid-JWT reviewer-to-other-reviewer
-review-brief endpoint regression is intentionally unfinished: do not implement it
-unless separately requested. See docs/security_auth.md. Do not start Sprint 10.
+US$0 paid API spending and US$15 ceiling. The valid-JWT cross-reviewer review-brief regression is completed; preserve
+its non-disclosing denial, unchanged claim state and positive owner-access controls. See docs/security_auth.md. Do not start Sprint 10.

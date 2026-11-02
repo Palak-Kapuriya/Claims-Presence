@@ -538,10 +538,22 @@ Authorization evaluation: **48/48** expected outcomes; **0** unexpected grants,
 **0** unexpected denials, **0** state changes after denied requests, **0** invariant
 failures. Machine-readable results: `evaluations/security_auth/results.json`.
 This is a synthetic authorization evaluation, not a penetration test/certification.
-The requested exact valid-JWT cross-reviewer review-brief regression remains the
-one unfinished exercise; instructions and interview questions are in security_auth.md.
+The valid-JWT cross-reviewer review-brief regression is now completed; explanation
+and interview questions are in security_auth.md.
 
 Final Sprint 9 actual results: **471 backend tests passed in 21.55s** (including
 all 389 previous regressions), **3 frontend session tests passed**, standalone
 `tsc --noEmit` passed, and frontend production build passed (Vite 7.3.7, 31 modules).
 Tests ran offline with deterministic extraction and no paid model calls.
+
+## Completed Sprint 9 cross-reviewer authorization exercise
+
+`test_valid_reviewer_cannot_read_another_reviewers_brief` uses actual signed demo
+tokens and real FastAPI endpoints. It proves unassigned brief access returns the
+generic 404, both claim briefs/progress remain unchanged, and both rightful owners
+retain access with human review and no-decision fields intact. Audit writes remain
+expected. No production security logic changed.
+
+Actual checks: security suite **83 passed in 3.02s**; full backend **472 passed in
+21.19s**, zero failures/skips; frontend session suite **3 passed**; TypeScript and
+production build passed (31 modules). Whitespace checks passed. Paid API spend **US$0**.
