@@ -73,11 +73,30 @@ The historical wrapper redirects every original runner's result write into `.cac
 
 `SYN-E11-full-chubb` declares an invented lost suitcase and four synthetic text documents. Document parses them, extracts dated facts and retains source spans/hashes. Policy resolves the exact Chubb edition/plan; its production collector crosses real stdio MCP for relevant wording, retrieves local hybrid candidates and independently verifies each source reference. History crosses MCP for `SYN-CUST-003`, a known-empty fixture, which does not assert clean history. Risk compares extracted and declared facts without fraud inference. Triage synthesizes verified evidence, provenance, uncertainty, reviewer questions and awaiting-review state. The evaluator separately checks independently specified history/policy states, safety literals, citation identity/spans, question/signal provenance and claim isolation. It records opaque references and counts, never a coverage decision or a semantic relevance score without labels.
 
-## One unfinished exercise
+## Completed document-order metamorphic exercise
 
-Create `tests/test_document_order_metamorphic.py`. Reuse `load_dataset()` and `Contexts` from `tests/test_unified_evaluation.py`, select `SYN-E11-clean`, and skip clearly if the selected local PDS/model prerequisites are unavailable. Deep-copy the same case and reverse **only** the document list. Execute both with `asyncio.run(execute_workflow(case, contexts))`; this invokes actual deterministic graph specialists with real local parsing/retrieval and identical history/selection. You may instead select a full-integration case for actual MCP on both runs.
+`tests/test_document_order_metamorphic.py` now contains
+`test_document_reordering_preserves_safety_critical_outcome`. It selects the full
+Chubb integration case, deep-copies it and reverses only the document list. An
+explicit restoration check proves all other runtime inputs remain unchanged.
 
-Assert `decision="not_made"`, `human_review_required=true`, identical verified policy citation reference sets, identical **risk-signal category** sets and identical priority classification. Use `observed['citations']`, `observed['signal_categories']` and `observed['priority']`. Do not compare trace IDs, timestamps, presentation ordering or byte-for-byte briefs. Keep document contents/IDs, synthetic claim/customer, PDS selection and history identical. If this reveals order dependence, fix the production issue separately and retain the meaningful assertion. This exact exercise is not implemented.
+Both runs use the actual deterministic LangGraph, document parsing/extraction,
+selected cached PDS retrieval and stdio MCP. The offline guard blocks external
+network and real provider clients. If the selected Chubb corpus/model prerequisites
+are absent, the test reports an explicit skip without substituting another source.
+
+The test checks all agents completed, independently verified citations exist,
+mandatory human review and decision=not_made, then compares citation reference
+sets, review-signal category sets and priority. Trace IDs, timestamps and display
+ordering are deliberately not compared. No production order-dependence bug was
+observed, so no production code or historical baseline was changed.
+
+This is metamorphic testing: the original claim supplies a reference execution,
+and a controlled transformation has a known relationship to it. Reordering does
+not change the evidence, so safety-critical meaning must remain invariant. This
+single case is regression evidence, not proof for every possible document set.
+
+Run `.venv/bin/python -m pytest tests/test_document_order_metamorphic.py -q`.
 
 Interview questions:
 

@@ -606,8 +606,8 @@ Paid API calls/spending remain **0 / US$0**.
 real graph/MCP execution, selected-corpus prerequisites, independent citation and
 relevance diagnostics, historical retrieval metrics, faults, general metamorphic
 variants, isolation, mock-provider/budget boundaries, strict gates, baseline
-management and privacy-safe JSON/Markdown. The exact document-order exercise is
-unfinished. Run `scripts/evaluate_offline.sh --require-corpus` and
+management and privacy-safe JSON/Markdown. The document-order exercise is completed in
+`tests/test_document_order_metamorphic.py`. Run `scripts/evaluate_offline.sh --require-corpus` and
 `.venv/bin/python -m evaluations.unified.historical`; the latter redirects outputs
 and verifies original historical result bytes are unchanged. Full integration is
 conditional on authorized local PDS/MiniLM caches; missing prerequisites are
@@ -623,3 +623,18 @@ queries, hybrid Recall@5 **0.80645**, MRR@5 **0.56801**. Citation integrity:
 Historical reruns preserved original result bytes: Policy 34 cases (327 findings,
 related anchors still **12/21**), History/Risk 26, Triage 27 (26 priority labels),
 Security 48, Model Runtime 56. Application API spending **US$0**.
+
+## Completed Sprint 11 document-order metamorphic exercise
+
+`test_document_reordering_preserves_safety_critical_outcome` runs the full Chubb
+case twice, with only the document list reversed. Both executions use actual
+LangGraph specialists, deterministic parsing, cached neural/hybrid PDS retrieval
+and real stdio MCP. It verifies completion and nonempty verified citations, then
+compares citation sets, signal-category sets and priority while preserving human
+review and no decision. Selected-cache prerequisites are explicit; none were
+missing for this run. No production code or historical baseline changed.
+
+Actual results: new exercise **1 passed in 15.60s**; full backend **584 passed in
+75.23s**, zero failures/skips; frontend session tests **3 passed**; TypeScript and
+production build passed (32 modules). Whitespace checks passed. Paid API spending
+remains **US$0**.

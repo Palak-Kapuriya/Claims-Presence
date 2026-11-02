@@ -86,6 +86,7 @@ the Sprint 5 12/21 related-source-anchor limitation. Use the historical wrapper 
 redirect new reports rather than overwrite old results. Baselines require explicit
 `--update-baseline --reason`; strict safety failures cannot be baselined. Run the
 new and existing suites plus frontend session/TypeScript/build checks. Keep paid
-spend US$0 and the US$15 ceiling. Leave the exact two-real-workflow document-order
-metamorphic test unfinished as documented in docs/evaluation_reliability.md.
+spend US$0 and the US$15 ceiling. The document-order metamorphic exercise is completed in
+tests/test_document_order_metamorphic.py; preserve its actual graph/MCP boundary,
+selected-corpus prerequisite checks and safety-critical set comparisons.
 Do not start Sprint 12. Do not modify main or archive.
