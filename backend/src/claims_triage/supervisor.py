@@ -155,8 +155,17 @@ graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1), A
 async def atriage(claim: Claim, workflow=None) -> TriageResponse:
     final = await (workflow if workflow is not None else graph).ainvoke(
         {'claim': claim, 'results': {}, 'traces': {}})
+    brief=final['results'][AgentName.TRIAGE].review_brief
+    if brief is None:
+        from claims_triage.agents.review import synthesize
+        brief=synthesize(claim,{name:final['results'][name] for name in DEPENDENCIES[AgentName.TRIAGE]})
+        brief.review_priority='attention' if brief.review_priority=='routine' else brief.review_priority
+        brief.priority_rule_ids=list(dict.fromkeys([*brief.priority_rule_ids,'TRIAGE-A1-INCOMPLETE']))
+        brief.missing_information.append('triage:brief_unavailable')
+    brief.agent_statuses[AgentName.TRIAGE]=final['results'][AgentName.TRIAGE].status
     return TriageResponse(
         claim_id=claim.claim_id,
+        review_brief=brief,
         agent_results=[final['results'][name] for name in ORDER],
         execution_trace=[final['traces'][name] for name in ORDER],
     )

@@ -17,7 +17,7 @@ from claims_triage.documents.parsing import MAX_FILE_BYTES, ParseIssue, parse_by
 app = FastAPI(title="Australian Claims Triage", version="0.1.0")
 app.add_middleware(RequestSizeLimit)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                   allow_methods=["POST"], allow_headers=["Content-Type"])
+                   allow_methods=["POST", "GET", "PATCH"], allow_headers=["Content-Type"])
 
 
 @app.get("/health")
@@ -66,8 +66,43 @@ async def upload_document(request: Request,
 
 
 @app.post("/api/v1/claims/triage", response_model=TriageResponse)
-async def triage_claim(claim: Claim, workflow=Depends(workflow_dependency)) -> TriageResponse:
+async def triage_claim(claim: Claim, request: Request, workflow=Depends(workflow_dependency)) -> TriageResponse:
     response = await atriage(claim, workflow)
     if workflow is not None:
         response.mode = "live_extraction"
+    if os.getenv("CLAIMS_LOCAL_REVIEW_DEMO") == "true" and request.client and request.client.host in {"127.0.0.1", "::1"}:
+        local_demo(request)
+        if response.review_brief is not None:
+            try: store.put(response.review_brief)
+            except ValueError: raise HTTPException(409, "claim_id_already_registered") from None
     return response
+
+# Every demo read/write requires an actual loopback peer; forwarding headers are ignored.
+def local_demo(request: Request):
+    if os.getenv('CLAIMS_LOCAL_REVIEW_DEMO') != 'true':
+        raise HTTPException(404, 'local_review_demo_disabled')
+    if request.client is None or request.client.host not in {'127.0.0.1','::1'}:
+        raise HTTPException(403, 'loopback_peer_required')
+    if request.headers.get('origin') not in {None,'http://localhost:5173','http://127.0.0.1:5173'}:
+        raise HTTPException(403, 'local_origin_required')
+    if request.headers.get('sec-fetch-site') == 'cross-site':
+        raise HTTPException(403, 'cross_site_demo_request_denied')
+
+from claims_triage.review_workflow import store, ReviewUpdate, ReviewProgress
+from claims_triage.agents.review import HumanReviewBrief
+
+@app.get('/api/v1/claims/{claim_id}/review-brief', response_model=HumanReviewBrief, dependencies=[Depends(local_demo)])
+def review_brief(claim_id: str):
+    try: return store.read(claim_id)[0]
+    except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
+
+@app.get('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
+def review_progress(claim_id: str):
+    try: return store.read(claim_id)[1]
+    except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
+
+@app.patch('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
+def update_review(claim_id: str, update: ReviewUpdate):
+    try: return store.update(claim_id,update)
+    except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
+    except ValueError as exc: raise HTTPException(409,str(exc)) from None

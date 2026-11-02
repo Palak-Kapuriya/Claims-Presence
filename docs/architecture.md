@@ -276,3 +276,7 @@ See [mcp_tools.md](mcp_tools.md) for contracts, trust boundaries, startup and wa
 ## Sprint 7 integration
 
 Existing LangGraph edges and failure isolation are unchanged. History now adds HistoryAnalysis after validated MCP retrieval. Risk adds RiskAnalysis from Document, History and explicit declarations; Triage receives both typed results while preserving human review/no decision. MCP optional customer_found and total_matching_records metadata distinguish known empty fixtures from unknown customers without breaking old payloads. See [History and Risk](history_risk.md) for typed provenance and rule details.
+
+## Sprint 8 synthesis and human review
+
+The existing Triage node now synthesizes `HumanReviewBrief` from the existing four specialist results without changing graph dependencies. It reuses document source validation and the independent selected-PDS verifier, retains typed history availability, and exposes stable priority reasons and bounded neutral reviewer questions. The supervisor preserves an incomplete fallback brief if the Triage runner fails. Source evidence remains immutable; optional review progress is separate, bounded process-local demonstration data behind default-disabled loopback restrictions. The existing React frontend adds a review dashboard and guarded progress controls. See [triage review](triage_review.md) for schema, precedence, endpoints, security limitations and a complete synthetic walkthrough.

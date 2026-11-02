@@ -200,3 +200,7 @@ Sprint 7 has not started.
 ## Sprint 7: History and Risk
 
 Typed history availability and bounded currency-separated summaries now feed deterministic, evidence-backed review signals. Severity means review urgency; every claim still requires human review with no decision. See [History and Risk](docs/history_risk.md) for architecture, evaluation, limitations and the unfinished learner exercise. Application API spend: US$0.
+
+### Sprint 8: human review briefs
+
+The existing Triage specialist now returns a typed, deterministic `review_brief` with provenance, stable priority rules, uncertainty and neutral reviewer questions. The React dashboard displays the evidence and review checklist. Mandatory human review and `decision="not_made"` remain invariant. Optional bounded in-memory workflow endpoints require explicitly enabled loopback demonstration mode; they are disabled by default and provide no production authentication or persistence. See [triage review architecture, API, walkthrough and learner exercise](docs/triage_review.md).

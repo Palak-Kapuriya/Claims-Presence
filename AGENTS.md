@@ -32,3 +32,14 @@ exercise unless separately requested. Keep tests offline and paid API spending U
 preserve the project-wide US$15 hard ceiling.
 
 Sprint 7 is authorized and complete. History must cross the actual MCP boundary; preserve known-empty, unknown, missing, malformed and unavailable states. Keep history-risk-v1 deterministic, bounded and currency-separated. Risk consumes Document and History, never interprets policy or calculates payouts. Signals require provenance, limitations and verification steps; severity is urgency, never probability. Preserve decision=not_made and mandatory human review. The repeated-incident neutral-language regression exercise is completed; preserve its neutral wording and human-review assertions. Do not start Sprint 8. See docs/history_risk.md.
+
+Sprint 8 is explicitly authorized and implemented. Triage synthesis lives in
+agents/review.py and extends the existing specialist and response contracts.
+Preserve stable TRIAGE priority rules, source-reference integrity, uncertainty,
+neutral bounded questions, decision=not_made and human_review_required=true.
+Review progress lives separately in review_workflow.py: bounded process-local demo
+storage, disabled by default, actual loopback peers only, no production auth,
+no public unauthenticated writes, no policy identity or insurance decision edits.
+Do not implement the learner's exact two-prior-baggage-claims priority regression
+exercise without a separate request. Preserve the existing Sprint 7 regression.
+Do not start Sprint 9. See docs/triage_review.md.

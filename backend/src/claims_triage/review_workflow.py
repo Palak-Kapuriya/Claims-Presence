@@ -1,0 +1,47 @@
+"""Bounded process-local demo state. No authentication or persistence claims."""
+from collections import OrderedDict
+from threading import RLock
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field
+from claims_triage.agents.review import HumanReviewBrief
+
+State = Literal['awaiting_review','in_review','needs_more_information','review_recorded']
+class ReviewUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid',str_strip_whitespace=True)
+    status: State
+    notes: str = Field(default='',max_length=2000)
+    answered_question_ids: list[str] = Field(default_factory=list,max_length=20)
+    acknowledged_evidence_refs: list[str] = Field(default_factory=list,max_length=100)
+
+class ReviewProgress(ReviewUpdate):
+    claim_id: str
+    storage: Literal['bounded_in_memory_demo_lost_on_restart'] = 'bounded_in_memory_demo_lost_on_restart'
+    reviewer_identity: Literal['not_authenticated'] = 'not_authenticated'
+    decision: Literal['not_made'] = 'not_made'
+    human_review_required: Literal[True] = True
+
+class DemoStore:
+    def __init__(self,capacity=100):
+        self.capacity=capacity; self.items=OrderedDict(); self.lock=RLock()
+    def put(self,brief: HumanReviewBrief):
+        with self.lock:
+            if brief.claim_id in self.items:
+                raise ValueError('claim_id_already_registered')
+            self.items[brief.claim_id]=(brief.model_copy(deep=True),ReviewProgress(claim_id=brief.claim_id,status='awaiting_review'))
+            while len(self.items)>self.capacity: self.items.popitem(last=False)
+    def read(self,claim_id):
+        with self.lock:
+            brief,progress=self.items[claim_id]
+            return brief.model_copy(deep=True),progress.model_copy(deep=True)
+    def update(self,claim_id,update):
+        with self.lock:
+            brief,old=self.items[claim_id]
+            allowed={'awaiting_review':{'in_review'},'in_review':{'in_review','needs_more_information','review_recorded'},'needs_more_information':{'needs_more_information','in_review'},'review_recorded':set()}
+            if update.status not in allowed[old.status]: raise ValueError('invalid_review_transition')
+            if not set(update.answered_question_ids)<={q.id for q in brief.reviewer_questions}: raise ValueError('unknown_question_reference')
+            if not set(update.acknowledged_evidence_refs)<={r.ref for r in brief.provenance}: raise ValueError('unknown_evidence_reference')
+            if len(set(update.answered_question_ids))!=len(update.answered_question_ids) or len(set(update.acknowledged_evidence_refs))!=len(update.acknowledged_evidence_refs): raise ValueError('duplicate_reference')
+            progress=ReviewProgress(claim_id=claim_id,**update.model_dump()); self.items[claim_id]=(brief,progress)
+            return progress.model_copy(deep=True)
+
+store=DemoStore()

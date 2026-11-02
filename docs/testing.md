@@ -474,3 +474,23 @@ No production rules changed. Existing schema tests cover absence of score fields
 Actual checks: History/Risk suite **40 passed in 2.75s**; full backend suite
 **337 passed in 17.60s**, zero failures/skips; frontend TypeScript and Vite build
 passed (28 modules). Paid API spending remains **US$0**.
+
+## Sprint 8
+
+Run `.venv/bin/python -m pytest tests` and `npm run build --prefix frontend`.
+Run `.venv/bin/python -m evaluations.triage_review.runner` for 27 deterministic
+synthetic scenarios and committed metrics. New tests in `tests/test_triage_review.py`
+check schema, source references/citations, priority precedence, failure/unknown
+propagation, neutral questions, bounded output, note/reference validation, state
+transitions, eviction, restart and default-disabled/nonlocal/cross-site API guards.
+Tests use injected synthetic retrieval/extraction and make no paid API calls.
+The exact repeated-two-baggage-claims highest-priority regression remains an
+unfinished learner exercise, documented in [triage review](triage_review.md).
+Synthetic evaluation performance is not real-world insurance accuracy.
+
+Sprint 8 final validation: **388 backend tests passed** (18.73 seconds); frontend
+`tsc --noEmit` and Vite production build passed. The 27-scenario evaluation passed
+all 27 schema, reference-integrity, question-category, availability, neutral-output,
+bounded-question and safety checks. Priority labels were assessed in 26 scenarios,
+with **26/26** correct; the repeated-context scenario deliberately has no expected
+priority label so the learner's priority regression remains unfinished.

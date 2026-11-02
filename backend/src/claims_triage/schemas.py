@@ -3,6 +3,7 @@ from enum import StrEnum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from claims_triage.documents.models import DocumentEvidence
+from claims_triage.agents.review import HumanReviewBrief
 from claims_triage.agents.intelligence import HistoryAnalysis, RiskAnalysis
 from claims_triage.policy.models import SelectionInput, PolicyAnalysis
 from claims_triage.mcp_tools.contracts import HistoryOutput
@@ -96,6 +97,7 @@ class AgentResult(Contract):
     history: HistoryOutput | None = None
     history_analysis: HistoryAnalysis | None = None
     risk_analysis: RiskAnalysis | None = None
+    review_brief: HumanReviewBrief | None = None
 
 
 class TriageResponse(Contract):
@@ -103,5 +105,6 @@ class TriageResponse(Contract):
     routing: Literal["human_review_required"] = "human_review_required"
     decision: Literal["not_made"] = "not_made"
     mode: Literal["deterministic_stub", "live_extraction"] = "deterministic_stub"
+    review_brief: HumanReviewBrief | None = None
     agent_results: list[AgentResult]
     execution_trace: list[ExecutionTrace] = Field(default_factory=list)

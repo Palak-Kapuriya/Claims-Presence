@@ -55,12 +55,14 @@ def risk_agent(claim: Claim, document: AgentResult, history: AgentResult) -> Age
 
 
 def triage_agent(claim: Claim, upstream: dict[str, AgentResult]) -> AgentResult:
+    from claims_triage.agents.review import synthesize
+    brief = synthesize(claim, upstream)
     policy = upstream['policy'].policy_analysis
     policy_flags = []
     if policy is not None:
         policy_flags = ['policy_review_required']
         if policy.status != 'completed': policy_flags.append('policy_abstention_escalation')
-    return AgentResult(agent=AgentName.TRIAGE, status="completed",
+    return AgentResult(agent=AgentName.TRIAGE, status="completed", review_brief=brief,
                        summary="Refer to a human claims professional. No insurance decision made.",
                        flags=["human_review_required", *policy_flags] + (
                            ["specialist_error_escalation"] if any(
