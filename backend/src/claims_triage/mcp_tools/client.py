@@ -26,6 +26,20 @@ class ToolFailure(Exception):
         super().__init__(code)
 
 
+def reassess_policy_relevance(citation, query):
+    """Reassess verified text locally; wire metadata cannot promote evidence."""
+    from rag.relevance import assessment
+    relevance = assessment(query, citation.quote, citation.section)
+    status = 'partial' if (relevance['status'] == 'partial'
+                           and citation.relevance_status == 'partial') else 'uncertain'
+    reason = relevance['reason']
+    if relevance['status'] == 'rejected':
+        reason = 'Excerpt subject mismatch; insufficient policy evidence.'
+    elif relevance['status'] == 'partial' and status == 'uncertain':
+        reason = 'Source marked uncertain; lexical support does not establish relevance.'
+    return citation.model_copy(update={'relevance_status': status, 'relevance_reason': reason})
+
+
 def validate_output(name, request, payload):
     if len(json.dumps(payload).encode()) > MAX_OUTPUT_BYTES:
         raise ToolFailure('tool_output_too_large')
@@ -42,8 +56,8 @@ def validate_output(name, request, payload):
             from claims_triage.policy.engine import verify_evidence
             if output.evidence:
                 selected = SelectedRetriever(expected,Retriever(load_index(index_directory(expected.policy)/'index.json',expected.policy)))
-                for citation in output.evidence:
-                    verify_evidence(citation,selected)
+                output.evidence = [reassess_policy_relevance(verify_evidence(citation, selected), request.query)
+                                   for citation in output.evidence]
         elif name == 'claim_history_lookup':
             if output.synthetic_customer_id != request.synthetic_customer_id or len(output.records) > request.limit:
                 raise ValueError('Customer changed')
@@ -138,17 +152,27 @@ async def local_gateway():
            'POLICY_ANALYSIS_MODE':'deterministic','POLICY_ENABLE_LIVE_ANALYSIS':'false',
            'CLAIMS_ENABLE_LIVE_EXTRACTION':'false'}
     parameters = StdioServerParameters(command=sys.executable,args=['-m','claims_triage.mcp_tools.server'],cwd=str(ROOT),env=env)
+    failure = None
     try:
         # Server stderr can contain argument echoes on validation errors; discard it.
         with open(os.devnull,'w') as stderr:
             async with stdio_client(parameters,errlog=stderr) as streams:
                 async with ClientSession(*streams,read_timeout_seconds=timedelta(seconds=25)) as session:
-                    async with asyncio.timeout(5):
-                        await session.initialize()
-                    gateway = ToolGateway(session)
-                    await gateway.discover()
-                    yield gateway
+                    try:
+                        async with asyncio.timeout(5):
+                            await session.initialize()
+                        gateway = ToolGateway(session)
+                        await gateway.discover()
+                        yield gateway
+                    except ToolFailure as exc:
+                        # Do not let SDK task groups wrap our validated safe code
+                        # in ExceptionGroup during their context-manager teardown.
+                        failure = exc
     except ToolFailure:
         raise
     except Exception:
+        if failure is not None:
+            raise failure from None
         raise ToolFailure('tool_unavailable') from None
+    if failure is not None:
+        raise failure from None
