@@ -196,3 +196,7 @@ settlement. Every result preserves human review and `decision="not_made"`.
 See [MCP architecture, contracts, security and learning exercise](docs/mcp_tools.md).
 Sprint 6 uses US$0 paid application APIs; the project hard ceiling remains US$15.
 Sprint 7 has not started.
+
+## Sprint 7: History and Risk
+
+Typed history availability and bounded currency-separated summaries now feed deterministic, evidence-backed review signals. Severity means review urgency; every claim still requires human review with no decision. See [History and Risk](docs/history_risk.md) for architecture, evaluation, limitations and the unfinished learner exercise. Application API spend: US$0.

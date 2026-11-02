@@ -1,8 +1,9 @@
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from claims_triage.documents.models import DocumentEvidence
+from claims_triage.agents.intelligence import HistoryAnalysis, RiskAnalysis
 from claims_triage.policy.models import SelectionInput, PolicyAnalysis
 from claims_triage.mcp_tools.contracts import HistoryOutput
 
@@ -25,6 +26,13 @@ class Claim(Contract):
     state: Literal["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]
     incident_description: str = Field(min_length=10, max_length=5000)
     claimed_amount_aud: float = Field(gt=0, le=100000000, allow_inf_nan=False)
+    incident_date: date | None = None
+    travel_start_date: date | None = None
+    travel_end_date: date | None = None
+    incident_type: Literal['baggage_delay','trip_cancellation','medical_expenses'] | None = None
+    theft_alleged: bool = False
+    incident_reference: str | None = Field(default=None, min_length=1, max_length=100)
+    prior_incident_reference: str | None = Field(default=None, pattern=r'^SYN-HIST-[0-9]{3}$')
     documents: list[Document] = Field(default_factory=list, max_length=10)
     policy_selection: SelectionInput | None = None
     synthetic_customer_id: str | None = Field(default=None, pattern=r"^SYN-CUST-[0-9]{3}$")
@@ -86,6 +94,8 @@ class AgentResult(Contract):
     document_evidence: list[DocumentEvidence] = Field(default_factory=list)
     policy_analysis: PolicyAnalysis | None = None
     history: HistoryOutput | None = None
+    history_analysis: HistoryAnalysis | None = None
+    risk_analysis: RiskAnalysis | None = None
 
 
 class TriageResponse(Contract):

@@ -1,0 +1,276 @@
+{
+  "metrics": {
+    "structured_output_valid": 26,
+    "expected_signals": 26,
+    "availability_correct": 26,
+    "evidence_reference_integrity": 26,
+    "human_review_invariant": 26,
+    "no_decision_invariant": 26,
+    "unexpected_signal_count": 0,
+    "clean_case_false_positive_count": 0
+  },
+  "methodology": "Synthetic deterministic rule evaluation; not a real-world fraud detection benchmark. No fraud-detection accuracy measured.",
+  "cases": 26,
+  "results": [
+    {
+      "id": "no-history",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "missing-customer",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "unknown-customer",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "mcp-unavailable",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "one-prior",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "repeated-category",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "different-categories",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "long-periods",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "window-boundary",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "window-outside",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "date-conflict",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "missing-receipt",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "missing-police",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "duplicate-upload",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "amount-conflict",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "currency-context",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "extraction-failure",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "missing-itinerary",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "complete-clean",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "conflicting-history",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "invalid-history-date",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "tool-timeout",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "document-injection",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "explicit-chronology",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "cross-customer",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    },
+    {
+      "id": "travel-order",
+      "structured_output_valid": true,
+      "expected_signals": true,
+      "unexpected_signals": [],
+      "availability_correct": true,
+      "evidence_reference_integrity": true,
+      "human_review_invariant": true,
+      "no_decision_invariant": true
+    }
+  ]
+}

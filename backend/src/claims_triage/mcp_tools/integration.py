@@ -28,4 +28,4 @@ def collect_mcp_evidence(state, selected, top_k=3, candidate_k=30):
 
 async def lookup_history(customer_id):
     async with local_gateway() as gateway:
-        return await gateway.claim_history_lookup(HistoryInput(synthetic_customer_id=customer_id))
+        return await gateway.claim_history_lookup(HistoryInput(synthetic_customer_id=customer_id,limit=10))

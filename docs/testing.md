@@ -450,3 +450,16 @@ human-review and no-decision fields. No production logic changed.
 Actual results: MCP suite **27 passed in 11.65s**; full backend **297 passed in
 15.53s**, zero failures/skips; frontend TypeScript and Vite production build passed
 (28 modules). `git diff --check` passed. Paid API calls/spending remain **0 / US$0**.
+
+## Sprint 7 validation
+
+Run `.venv/bin/python -m pytest tests`, `.venv/bin/python -m evaluations.history_risk.runner`, and `npm run build` in frontend. The 26-case separate synthetic dataset checks exact signal sets, output validity, availability, stable evidence references and safety invariants; this is not fraud-detection accuracy. Actual stdio tests verify known-empty and unknown customers. See [History and Risk](history_risk.md) for limitations and the deliberately unfinished combined neutral-language regression exercise in tests/test_history_risk.py.
+
+Actual Sprint 7 final results: **336 backend tests passed in 16.43s** (297 existing
+plus 39 added), no failures. Frontend `tsc --noEmit && vite build` passed (28
+modules, 960ms Vite build). Separate evaluation: **26/26** cases passed output
+validity, expected detection, availability, reference integrity, human-review and
+no-decision invariants; **0 unexpected signals**, **0 clean-case false positives**.
+Results are saved in evaluations/history_risk/results.json. All processing was
+local/offline with US$0 paid application API spend. The unfinished combined
+repeated-incident neutral-language exercise was not implemented.

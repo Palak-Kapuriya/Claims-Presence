@@ -1,4 +1,5 @@
 """Specialists own analysis; local MCP tools never make claim decisions."""
+from claims_triage.agents.intelligence import analyze_history, analyze_risk
 from claims_triage.documents.extraction import Extractor
 from claims_triage.documents.pipeline import process_documents
 from claims_triage.schemas import AgentName, AgentResult, Claim
@@ -30,24 +31,27 @@ def history_agent(claim: Claim) -> AgentResult:
     if claim.synthetic_customer_id is None:
         return AgentResult(agent=AgentName.HISTORY, status="not_configured",
                            summary="No synthetic customer ID supplied; history is unknown.",
-                           flags=["history_unknown"])
+                           flags=["history_unknown"], history_analysis=analyze_history(claim,availability="missing_customer_id"))
     import asyncio
     from claims_triage.mcp_tools.integration import lookup_history
     try:
         history = asyncio.run(lookup_history(claim.synthetic_customer_id))
-        return AgentResult(agent=AgentName.HISTORY,status="completed",history=history,
+        return AgentResult(agent=AgentName.HISTORY,status="completed",history=history,history_analysis=analyze_history(claim, history),
             summary="Synthetic fixture history retrieved; no fraud inference." if history.records else "No matching synthetic fixture records; this does not establish a clean history.",
             flags=["synthetic_history_only", *(["history_not_found"] if not history.records else [])])
-    except Exception:
+    except Exception as exc:
+        from claims_triage.mcp_tools.client import ToolFailure
+        state = 'malformed' if isinstance(exc, ToolFailure) and exc.code in {'tool_output_invalid','tool_output_too_large'} else 'unavailable'
         return AgentResult(agent=AgentName.HISTORY,status="not_configured",
-            summary="MCP history unavailable; history is unknown.",flags=["history_unknown","mcp_history_unavailable"])
+            summary="MCP history unavailable; history is unknown.",flags=["history_unknown","mcp_history_unavailable"],history_analysis=analyze_history(claim,availability=state))
 
 
 def risk_agent(claim: Claim, document: AgentResult, history: AgentResult) -> AgentResult:
+    analysis = analyze_risk(claim, document, history)
     return AgentResult(agent=AgentName.RISK, status="completed",
-                       summary="Stub checks input completeness only; no fraud or coverage inference.",
-                       flags=[*document.flags, *history.flags] + (
-                           ["supporting_evidence_required"] if "documents_missing" in document.flags else []))
+                       summary="Evidence-backed review signals; severity describes review urgency. Human verification required.",
+                       flags=list(dict.fromkeys([*document.flags, *history.flags, *[s.code for s in analysis.signals]])), risk_analysis=analysis)
+
 
 
 def triage_agent(claim: Claim, upstream: dict[str, AgentResult]) -> AgentResult:

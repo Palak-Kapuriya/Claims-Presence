@@ -25,8 +25,9 @@ def policy_lookup(request: PolicyInput) -> PolicyOutput:
 def claim_history_lookup(request: HistoryInput) -> HistoryOutput:
     records = [record.model_copy(deep=True) for record in HISTORY
                if record.synthetic_customer_id == request.synthetic_customer_id
-               and (request.claim_id is None or record.claim_id == request.claim_id)][:request.limit]
-    return HistoryOutput(synthetic_customer_id=request.synthetic_customer_id,outcome='found' if records else 'not_found',records=records,
+               and (request.claim_id is None or record.claim_id == request.claim_id)]
+    return HistoryOutput(synthetic_customer_id=request.synthetic_customer_id,outcome='found' if records else 'not_found',records=records[:request.limit],
+        customer_found=request.synthetic_customer_id in {'SYN-CUST-001','SYN-CUST-002','SYN-CUST-003'}, total_matching_records=len(records),
         limitations=['Entirely synthetic fixtures; not real claim history.',
                       'Customer ID isolation is not authenticated authorization.',
                       'Repeated claims do not establish fraud; no fraud score is calculated.'])

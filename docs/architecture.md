@@ -272,3 +272,7 @@ tool calls themselves are bounded and never retried by the gateway.
 
 The calculator is callable through the gateway but is absent from automatic triage.
 See [mcp_tools.md](mcp_tools.md) for contracts, trust boundaries, startup and walkthrough.
+
+## Sprint 7 integration
+
+Existing LangGraph edges and failure isolation are unchanged. History now adds HistoryAnalysis after validated MCP retrieval. Risk adds RiskAnalysis from Document, History and explicit declarations; Triage receives both typed results while preserving human review/no decision. MCP optional customer_found and total_matching_records metadata distinguish known empty fixtures from unknown customers without breaking old payloads. See [History and Risk](history_risk.md) for typed provenance and rule details.

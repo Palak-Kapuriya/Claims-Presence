@@ -30,3 +30,5 @@ currency conversion, and arithmetic-only results. Never automatically calculate
 settlement. Do not implement the learner's excess-greater-than-claim MCP regression
 exercise unless separately requested. Keep tests offline and paid API spending US$0;
 preserve the project-wide US$15 hard ceiling.
+
+Sprint 7 is authorized and complete. History must cross the actual MCP boundary; preserve known-empty, unknown, missing, malformed and unavailable states. Keep history-risk-v1 deterministic, bounded and currency-separated. Risk consumes Document and History, never interprets policy or calculates payouts. Signals require provenance, limitations and verification steps; severity is urgency, never probability. Preserve decision=not_made and mandatory human review. Do not implement the unfinished repeated-incident neutral-language regression exercise without a separate request. Do not start Sprint 8. See docs/history_risk.md.

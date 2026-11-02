@@ -53,7 +53,7 @@ class HistoryRecord(Contract):
     incident_type: Literal['baggage_delay','trip_cancellation','medical_expenses']
     incident_date: str = Field(pattern=r'^\d{4}-\d{2}-\d{2}$')
     claimed_amount: str = Field(pattern=r'^\d+\.\d{2}$')
-    currency: Literal['AUD']
+    currency: Literal['AUD','NZD','USD','EUR','GBP','JPY']
     status: Literal['closed','under_human_review']
     summary: str = Field(max_length=200)
 
@@ -68,6 +68,8 @@ class HistoryOutput(Safety):
     synthetic_customer_id: str = Field(pattern=r'^SYN-CUST-[0-9]{3}$')
     source_type: Literal['synthetic_fixture'] = 'synthetic_fixture'
     outcome: Literal['found','not_found']
+    customer_found: bool | None = None
+    total_matching_records: int | None = Field(default=None, ge=0)
     records: list[HistoryRecord] = Field(max_length=10)
     limitations: list[str] = Field(max_length=10)
 

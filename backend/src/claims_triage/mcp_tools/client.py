@@ -49,6 +49,12 @@ def validate_output(name, request, payload):
                 raise ValueError('Customer changed')
             if (output.outcome == 'found') != bool(output.records):
                 raise ValueError('Inconsistent history outcome')
+            if output.customer_found is False and (output.records or output.total_matching_records not in {None, 0}):
+                raise ValueError('Unknown customer has records')
+            if not output.records and output.total_matching_records not in {None, 0}:
+                raise ValueError('Empty response has matching records')
+            if output.total_matching_records is not None and output.total_matching_records < len(output.records):
+                raise ValueError('Invalid matching total')
             for record in output.records:
                 if record.synthetic_customer_id != request.synthetic_customer_id or (request.claim_id is not None and record.claim_id != request.claim_id):
                     raise ValueError('History isolation failed')
