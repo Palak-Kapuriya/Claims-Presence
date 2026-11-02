@@ -131,3 +131,18 @@ complete it without a separate explicit request. General crash and backup tests
 are mandatory safeguards, not that combined exercise. See
 docs/deployment_readiness.md and docs/operations_runbook.md. Do not start Sprint 14
 or modify main/archive. Paid spend remains US$0; hard ceiling US$15.
+
+Sprint 14 is explicitly authorized. Integrated evaluation lives in
+`evaluations/sprint14`; retain versioned labels outside runtime Claim inputs,
+semantic split families, real-source prerequisite skips, explicit mocked/component
+boundaries, positive injection exposure and truthful paired metric denominators.
+Never tune runtime retrieval to held-out outputs. Preserve historical results,
+Allianz artifacts and baseline retrieval strategy. MCP relevance is independently
+reassessed after source verification; wire uncertainty cannot be promoted and
+unsupported topics remain visible gaps. Preserve safe typed tool failure codes
+across SDK teardown. New combined reliability/security regressions and independent
+audit evidence live in `tests/test_sprint14*` and `docs/sprint14`.
+The routed SQLite restart-persistence learner exercise was separately authorized
+and completed before Sprint 14 in commit 4b9362c; preserve it unchanged.
+Do not start Sprint 15 or Sprint 16. Paid API spending remains US$0; hard ceiling
+remains US$15. Synthetic local test success is not production or policy readiness.
