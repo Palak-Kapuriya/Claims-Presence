@@ -116,7 +116,21 @@ def test_actual_stdio_decimal_precision_and_canonical_output():
             assert result.claimed_amount=='10.10' and result.excess_amount=='0.03'
             result=await gateway.excess_calculator(ExcessInput(claimed_amount='10.1',excess_amount='0',currency='GBP'))
             assert result.arithmetic_remainder=='10.10'
-            # Excess greater than claim protocol test intentionally left as learner exercise.
+    asyncio.run(check())
+
+
+def test_actual_stdio_excess_greater_than_claim_returns_zero():
+    async def check():
+        async with protocol_gateway() as gateway:
+            result = await gateway.excess_calculator(ExcessInput(
+                claimed_amount='100', excess_amount='250', currency='AUD'))
+            assert result.claimed_amount == '100.00'
+            assert result.excess_amount == '250.00'
+            assert result.arithmetic_remainder == '0.00'
+            assert result.currency == 'AUD'
+            assert result.arithmetic_only is True
+            assert result.decision == 'not_made'
+            assert result.human_review_required is True
     asyncio.run(check())
 
 

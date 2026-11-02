@@ -137,7 +137,7 @@ excerpts or claim narratives. Automated graph tests exercise the same protocol p
 with deterministic synthetic policy text and block all network and paid-model calls
 inside the server subprocess as well as the test process.
 
-## Tests and unfinished learning exercise
+## Tests and completed learning exercise
 
 ```sh
 .venv/bin/python -m pytest tests -q
@@ -147,13 +147,20 @@ npx tsc --noEmit
 npm run build
 ```
 
-Add one test in `tests/test_mcp_tools.py` using `asyncio.run`,
-`async with protocol_gateway() as gateway`, and `gateway.excess_calculator`.
-Supply `ExcessInput(claimed_amount="100", excess_amount="250", currency="AUD")`.
-Assert `arithmetic_remainder == "0.00"`, currency is AUD, `arithmetic_only is True`,
-`decision == "not_made"`, and `human_review_required is True`. This must cross MCP
-stdio; do not call the Python operation directly. **This test is intentionally
-not implemented.** The calculator itself already floors the arithmetic at zero.
+`test_actual_stdio_excess_greater_than_claim_returns_zero` in
+`tests/test_mcp_tools.py` completes the exercise. It starts `protocol_gateway()`,
+which initializes an official SDK MCP client and real local stdio server, then calls
+`gateway.excess_calculator` with claimed `"100"`, excess `"250"`, currency `"AUD"`.
+It verifies canonical input amounts, remainder `"0.00"`, unchanged AUD currency,
+`arithmetic_only=true`, `decision="not_made"` and mandatory human review.
+
+The tool calculates `max(Decimal("100") - Decimal("250"), Decimal("0"))`.
+Subtraction gives -150; the zero floor returns 0, formatted as `"0.00"`.
+The test crosses the MCP protocol instead of calling the arithmetic function
+locally, so it covers serialization, server invocation and validated output too.
+Zero here is an arithmetic result, not a claim rejection or payout determination.
+The production implementation already handled this case; only regression coverage
+and documentation were added for this exercise.
 
 Interview questions:
 

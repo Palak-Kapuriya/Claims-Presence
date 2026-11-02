@@ -437,7 +437,16 @@ evidence records**, **2 synthetic history records**, and a separately requested
 and `paid_api_calls=0`. It exercised the configured production gateway and server,
 not the synthetic protocol harness. Existing Allianz evaluation files were unchanged.
 
-The single unfinished exercise is documented in [mcp_tools.md](mcp_tools.md): add an
-MCP-client test for AUD 100 claimed and AUD 250 excess returning `0.00`. That test
-has deliberately not been implemented. No Sprint 7 work or live paid-model testing
-was performed.
+The excess-floor exercise is now completed and documented in [mcp_tools.md](mcp_tools.md).
+No Sprint 7 work or live paid-model testing was performed.
+
+## Completed Sprint 6 excess-floor exercise
+
+`test_actual_stdio_excess_greater_than_claim_returns_zero` invokes the calculator
+through the official client and actual stdio server. AUD 100 claimed less AUD 250
+excess returns `0.00`, retains canonical amounts/currency, and preserves arithmetic-only,
+human-review and no-decision fields. No production logic changed.
+
+Actual results: MCP suite **27 passed in 11.65s**; full backend **297 passed in
+15.53s**, zero failures/skips; frontend TypeScript and Vite production build passed
+(28 modules). `git diff --check` passed. Paid API calls/spending remain **0 / US$0**.
