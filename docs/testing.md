@@ -453,7 +453,7 @@ Actual results: MCP suite **27 passed in 11.65s**; full backend **297 passed in
 
 ## Sprint 7 validation
 
-Run `.venv/bin/python -m pytest tests`, `.venv/bin/python -m evaluations.history_risk.runner`, and `npm run build` in frontend. The 26-case separate synthetic dataset checks exact signal sets, output validity, availability, stable evidence references and safety invariants; this is not fraud-detection accuracy. Actual stdio tests verify known-empty and unknown customers. See [History and Risk](history_risk.md) for limitations and the deliberately unfinished combined neutral-language regression exercise in tests/test_history_risk.py.
+Run `.venv/bin/python -m pytest tests`, `.venv/bin/python -m evaluations.history_risk.runner`, and `npm run build` in frontend. The 26-case separate synthetic dataset checks exact signal sets, output validity, availability, stable evidence references and safety invariants; this is not fraud-detection accuracy. Actual stdio tests verify known-empty and unknown customers. See [History and Risk](history_risk.md) for limitations and the completed combined neutral-language regression exercise in tests/test_history_risk.py.
 
 Actual Sprint 7 final results: **336 backend tests passed in 16.43s** (297 existing
 plus 39 added), no failures. Frontend `tsc --noEmit && vite build` passed (28
@@ -461,5 +461,16 @@ modules, 960ms Vite build). Separate evaluation: **26/26** cases passed output
 validity, expected detection, availability, reference integrity, human-review and
 no-decision invariants; **0 unexpected signals**, **0 clean-case false positives**.
 Results are saved in evaluations/history_risk/results.json. All processing was
-local/offline with US$0 paid application API spend. The unfinished combined
-repeated-incident neutral-language exercise was not implemented.
+local/offline with US$0 paid application API spend. The combined repeated-incident neutral-language exercise is now implemented; see the completion results below.
+
+## Completed Sprint 7 neutral repeated-incident exercise
+
+`test_repeated_incident_type_requires_neutral_review_not_fraud_allegation` passes.
+It uses two synthetic same-category records, runs History then Risk, checks the
+repeated signal and both source references, neutral explanation and verification
+step, absence of accusation/probability text, mandatory human review and no decision.
+No production rules changed. Existing schema tests cover absence of score fields.
+
+Actual checks: History/Risk suite **40 passed in 2.75s**; full backend suite
+**337 passed in 17.60s**, zero failures/skips; frontend TypeScript and Vite build
+passed (28 modules). Paid API spending remains **US$0**.

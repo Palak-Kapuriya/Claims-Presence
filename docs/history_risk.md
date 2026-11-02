@@ -87,13 +87,24 @@ real-world validation is claimed. Supporting and contradictory evidence must bot
 be checked by a qualified human. Application API spending remains US$0 and the
 project US$15 hard ceiling remains unchanged.
 
-## Unfinished learner exercise
+## Completed neutral-language regression exercise
 
-Edit tests/test_history_risk.py: add one regression with two same-category synthetic
-historical records. Verify HISTORY_REPEATED_TYPE exists, its explanation uses
-neutral language, no accusation or fraud probability is emitted, and human review
-remains required. The combined learning regression is intentionally unimplemented;
-production neutral wording and mandatory review safeguards are implemented.
+`test_repeated_incident_type_requires_neutral_review_not_fraud_allegation` in
+`tests/test_history_risk.py` uses the two-record same-category synthetic fixture.
+It runs History aggregation and then the actual Risk analysis function. The test
+checks that exactly one HISTORY_REPEATED_TYPE signal reaches Risk, is historical
+context with review urgency, cites both record IDs, acknowledges that separate
+incidents may be legitimate, and recommends checking evidence distinguishing them.
+It rejects accusation/probability wording in the emitted Risk JSON and verifies
+mandatory human review and decision=not_made.
+
+The reasoning is limited: two records establish a repeated category in this bounded
+sample. They do not establish a shared event, wrongdoing or a statistical likelihood.
+The regression protects both useful review context and neutral wording. Existing
+schema tests independently ensure that numerical prediction fields are absent.
+No production rule was changed for this exercise.
+
+Run `.venv/bin/python -m pytest tests/test_history_risk.py -q`.
 
 Interview questions:
 1. How would you make an explainable review signal traceable to evidence while keeping contradictory evidence visible?

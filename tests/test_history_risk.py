@@ -1,4 +1,4 @@
-"""Sprint 7 offline rules. Learner neutral-language regression remains unfinished."""
+"""Sprint 7 offline rules and completed neutral-language regression."""
 import json
 from pathlib import Path
 import pytest
@@ -29,9 +29,37 @@ def test_aggregation_currency_isolation_and_stable_codes():
     assert result.incident_type_counts=={'baggage_delay':1,'medical_expenses':1}
     assert result==analyze_history(claim,raw)
 
-# LEARNER EXERCISE (intentionally unfinished): add a regression using two same-type
-# records; assert repeated signal, neutral explanation, no accusation/probability,
-# and mandatory human review. Do not replace this comment with a skipped test.
+def test_repeated_incident_type_requires_neutral_review_not_fraud_allegation():
+    from claims_triage.agents.intelligence import analyze_risk
+    from claims_triage.schemas import AgentResult, AgentName
+
+    case = next(c for c in CASES if c['id'] == 'repeated-category')
+    claim = Claim(claim_id='SYN-NEUTRAL', insurance_type='travel', state='NSW',
+                  incident_description='Synthetic journey incident', claimed_amount_aud=100,
+                  **case.get('claim', {}))
+    history = analyze_history(claim, case['history'])
+    document = AgentResult(agent=AgentName.DOCUMENT, status='completed',
+                           summary='Synthetic empty document result')
+    risk = analyze_risk(claim, document, AgentResult(
+        agent=AgentName.HISTORY, status='completed', summary='Synthetic history',
+        history_analysis=history))
+
+    assert len(case['history']['records']) == 2
+    assert len(history.incident_type_counts) == 1
+    repeated = [s for s in risk.signals if s.code == 'HISTORY_REPEATED_TYPE']
+    assert len(repeated) == 1
+    signal = repeated[0]
+    assert signal.category == 'historical_context'
+    assert signal.severity == 'review'
+    assert 'distinct incidents may be legitimate' in signal.explanation
+    assert 'consider evidence distinguishing the events' in signal.verification_step
+    assert {r.ref for r in signal.references} == set(history.record_references)
+
+    output = risk.model_dump_json().lower()
+    for accusation in ('fraud', 'dishonest', 'suspicious person', 'probability', 'fraud_score'):
+        assert accusation not in output
+    assert risk.human_review_required is True
+    assert risk.decision == 'not_made'
 
 @pytest.mark.parametrize('customer,expected',[('SYN-CUST-003','empty'),('SYN-CUST-999','unknown_customer')])
 def test_actual_mcp_known_empty_and_unknown(customer,expected):
