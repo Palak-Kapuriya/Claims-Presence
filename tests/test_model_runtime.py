@@ -6,6 +6,64 @@ from evaluations.model_runtime.runner import CASES, execute
 def test_synthetic_model_runtime_scenario(case):
     assert execute(case)['passed']
 
+def test_routed_reservation_survives_restart_and_blocks_overspend(tmp_path, monkeypatch):
+    import json
+    from decimal import Decimal
+    from evaluations.model_runtime.runner import ENV, FakeProvider, Output, catalog, model
+    from claims_triage.model_runtime.ledger import BudgetLedger
+    from claims_triage.model_runtime.router import ModelRouter, RouteError, Task
+
+    for name, value in ENV.items():
+        monkeypatch.setenv(name, value)  # Synthetic gate values; no real SDK client.
+    reservation_ids = iter(['restart-original', 'restart-denied'])
+    monkeypatch.setattr('claims_triage.model_runtime.router.uuid4', lambda: next(reservation_ids))
+    messages = [{'role': 'user', 'content': 'Synthetic restart persistence request'}]
+    output_tokens = 100
+    input_bound = (len(json.dumps(messages, ensure_ascii=False).encode()) +
+                   len(json.dumps(Output.model_json_schema()).encode()) + 4096)
+    config = catalog(models=[model(
+        input_price_per_million='1',
+        output_price_per_million=str((Decimal('80000') - input_bound) / output_tokens),
+    )])
+    path = tmp_path / 'restart.sqlite3'
+    first = BudgetLedger(path, total='.10', legacy_paths=[])
+    provider = FakeProvider('unknown_usage')
+    router = ModelRouter(config, first, provider)
+    assert router.call(Task.POLICY, messages, Output, output_tokens=output_tokens).value == 1
+    assert provider.calls == 1
+    assert router.last_usage['reserved'] == Decimal('.08')
+    before = first.snapshot()
+    assert Decimal(before['confirmed_usage']) == 0
+    assert Decimal(before['active_reservations']) == Decimal('.08')
+    assert Decimal(before['available']) == Decimal('.02')
+    assert before['outstanding_count'] == 1
+
+    # BudgetLedger closes each SQLite connection at transaction exit; it has no
+    # close() method. Drop both owners, then reopen the same file independently.
+    del router, first
+    restarted = BudgetLedger(path, total='.10', legacy_paths=[])
+    assert restarted.snapshot() == before
+    router = ModelRouter(config, restarted, provider)
+    with pytest.raises(RouteError) as denied:
+        router.call(Task.POLICY, messages, Output, output_tokens=output_tokens)
+    assert denied.value.category == 'budget_exhausted'
+    assert provider.calls == 1  # Denial happens before any second mock dispatch.
+    assert router.last_usage == {}
+    assert restarted.snapshot() == before
+
+    # Only now supply known synthetic usage for the previously uncertain call;
+    # restarting or denying another request must never refund its liability.
+    assert restarted.reconcile('restart-original', '.03')
+    final = restarted.snapshot()
+    assert Decimal(final['total']) == Decimal('.10')
+    assert Decimal(final['confirmed_usage']) == Decimal('.03')
+    assert Decimal(final['active_reservations']) == 0
+    assert final['outstanding_count'] == 0
+    assert Decimal(final['available']) == Decimal('.07')
+    assert not final['overrun']
+    assert not restarted.frozen()
+    assert provider.calls == 1
+
 def test_two_paid_requests_compete_for_final_ten_cents(tmp_path, monkeypatch):
     import json
     from concurrent.futures import ThreadPoolExecutor
