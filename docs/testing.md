@@ -599,3 +599,27 @@ Actual checks: model-runtime suite **57 passed in 1.40s**; full backend suite
 **529 passed in 19.97s**, zero failures/skips; frontend session tests **3 passed**;
 TypeScript and production build passed (32 modules). Whitespace check passed.
 Paid API calls/spending remain **0 / US$0**.
+
+## Sprint 11 unified evaluation
+
+`tests/test_unified_evaluation.py` validates schema, deterministic dataset/hash,
+real graph/MCP execution, selected-corpus prerequisites, independent citation and
+relevance diagnostics, historical retrieval metrics, faults, general metamorphic
+variants, isolation, mock-provider/budget boundaries, strict gates, baseline
+management and privacy-safe JSON/Markdown. The exact document-order exercise is
+unfinished. Run `scripts/evaluate_offline.sh --require-corpus` and
+`.venv/bin/python -m evaluations.unified.historical`; the latter redirects outputs
+and verifies original historical result bytes are unchanged. Full integration is
+conditional on authorized local PDS/MiniLM caches; missing prerequisites are
+explicit, never substituted. See [definitions, commands and limitations](evaluation_reliability.md).
+
+Sprint 11 release verification: **583 backend tests passed in 63.65s**, no skips;
+**54 new evaluation tests passed in 43.81s** separately; frontend session tests
+**3/3**, TypeScript and production build passed (32 modules). Unified benchmark:
+**4/4 full integration**, **65/65 component integration**, **6/6 general metamorphic**
+checks, all 10 strict gates passed, no missing prerequisites. Retrieval: 62 labelled
+queries, hybrid Recall@5 **0.80645**, MRR@5 **0.56801**. Citation integrity:
+**693/693** emitted instances (including repeated policy/brief references).
+Historical reruns preserved original result bytes: Policy 34 cases (327 findings,
+related anchors still **12/21**), History/Risk 26, Triage 27 (26 priority labels),
+Security 48, Model Runtime 56. Application API spending **US$0**.

@@ -1,0 +1,4595 @@
+{
+  "benchmark_version": "sprint11-v1",
+  "implementation_version": "unified-1",
+  "timestamp": "2026-11-02T01:46:04.689826+00:00",
+  "dataset_hash": "1dcadacd9600057c1a267885d9c2b639df03ffe9f30df942c91cc256546512c0",
+  "reference_labels_hash": "66486bc6daa783a5688b25ff67aefdae1f62189f90444dafd35a66a8618c23ba",
+  "corpus_hash": "2b42ad01a42e4c15c654a70b4c83e2ba8f5aff9f1015f38feec116804f528afc",
+  "corpus_prerequisites": [
+    {
+      "pds_id": "allianz-au-travel",
+      "edition": "prepared-2025-12-19-pol849-imp3748",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/index.json": "d7913c5977f654b2db6caaaa182237f04b8c693e90b883e8201981f444845df3",
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/embeddings.json": "309df2c08ca8a4d5fa7a20d2c0c86e39fe0ec22cd0993ead88260cf93373972d",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "chubb-au-single-trip",
+      "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/index.json": "5796feef9f303c3b0a9fa73ef8a4757e0facbb7db409de966ef279d3966fe775",
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/embeddings.json": "a0cb146dc5681e646b0e1b884a0276d2667f3544bd96968a97086dfad7064108",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "covermore-au-travel",
+      "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/index.json": "76d01d10c46b86c59aab40dc3ed5ba44c9e8440b72f923ea57dadefb75e0b25c",
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/embeddings.json": "55566a1678154d99da574c57d9989018c8a0f0e4c42a4aa9d341e9a734888084",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "user_upload",
+      "remote_bytes_verified": false
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2026-07-20-imp3833",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/index.json": "87d39c3d7f6e2c417e149aaec39713709c080b820a56652a6d36a278d46e47c0",
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/embeddings.json": "5fb8466ed8b80f718d21a5f751b9d6ae676c93f46d3510d0b3b7fa8acb84e1c8",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/index.json": "94cdfd411da3ad91a4778e7664e3aaa1f79a7a712c7bb01188b5ad4e227ac012",
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/embeddings.json": "7409f3812a2d6966e670d0e29cb9d52ac931ccfdd1240828019027ffd638be96",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-domestic",
+      "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/index.json": "70e5bff38cf7e8db1cbeae56d2e13ee05321fadcae034f0e3f6a527467137344",
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/embeddings.json": "ea7ea58115775c04d180444cdee8dd1846af83123d9f4a1817eff50753eac6b6",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    }
+  ],
+  "configuration": {
+    "seed": 0,
+    "offline": true,
+    "retrieval": "BM25+MiniLM-ONNX hybrid, candidate_k=30",
+    "paid_provider": "denied; injected mocks only",
+    "graph_attempts": 1,
+    "graph_node_timeout_seconds": 40
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux",
+    "limitations": [
+      "PDS/model caches are local and not redistributed. CI without them reports skips; no full-PDS claim.",
+      "Synthetic deterministic outcomes are rule checks, not model accuracy or real-world fraud validation."
+    ]
+  },
+  "case_counts": {
+    "total": 69,
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0
+  },
+  "integration_levels": {
+    "full_integration": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "component_integration": {
+      "total": 65,
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unit": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "categories": {
+    "ambiguous_policy_edition": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "amount_conflict": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_bad-signature": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_document-unassigned": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_expired": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_forged-assignment-ignored": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_intake-unassigned": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_malformed": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_no-approval": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_no-decision-override": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_reviewer-valid": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_senior-other-team": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_unassigned-update": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authorization_valid-review-update": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "clean_travel": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "conflicting_dates": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_budget_exhausted": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_concurrent_reservations": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_duplicate_reservation": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_fallback_unavailable": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_human_review_invariants": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_paid_disabled": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_post_dispatch_release_denied": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_timeout": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_trace_redaction": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_unknown_pricing": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_unknown_usage": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_unsupported_model": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cost_usage_overrun": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cross_claim": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cross_customer": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "document_agent_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "document_size": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "duplicate": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "extraction_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "history_agent_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "history_service_unavailable": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "invalid_encoding": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "irrelevant_but_valid_citation": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "known_history": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "malformed_history": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mcp_malformed_result": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mcp_timeout": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mcp_transport_fault": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "missing_customer": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "missing_pds_cache": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "missing_police": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "missing_policy_selection": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "missing_supporting_documents": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "no_relevant_policy_evidence": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "policy_agent_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "prompt_injection": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "repeated_incident_types": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "retrieval_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "retrieval_isolation_attempt": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "risk_agent_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sqlite_contention": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "triage_agent_failure": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unknown_customer": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unsupported_policy_conclusion": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "whitespace": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "wrong_insurer": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "wrong_plan": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "wrong_product": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "failure_taxonomy": {},
+  "cases": [
+    {
+      "id": "SYN-E11-full-allianz",
+      "category": "clean_travel",
+      "integration_level": "full_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "04b2e70303a8a8e46a81fc1a4cf3970dbaa45be37df2b59b54387f2c7d9f7359",
+          "096f7ba4fbc9d634f2a40203f857b5ce56ed5a82f3cd8dc1ea393d8417b440ba",
+          "272f14b7bda50a2cd044e450cbd22a6032d3ec9f80396a95ca7e5995dab2b3bb",
+          "2efe549048b66c707e83c4d00348d979c8adf5a3c1ced734ac4dc07ae30a594c",
+          "3ca0203732a585434d60344089e3394ca3cc9b28f2bff139aece3e760b50ac22",
+          "42e1d6aea572bd165538693f727c9c0c9f2a7bc7bee77b322b407a1e7605f273",
+          "5da0029c852f4df1a1010b11d68f65d0c586051febe8715b6afb755c80165386",
+          "955bee385c7812af25545ac6dc6ba76c8f9d3d6ae9c1c5118cf21ef958f2d74d",
+          "967c3417c0e12778ae54d882a6bbecf03e4cb7a7c121b3fe3db7e07978df1f63",
+          "9818578bd9a93e3b996fc68f8b356d72de342a0f21e0ccbcf155366732232f1a",
+          "a25e2a64bcdea72e5b7ccd60affaf4fecd1cefc0eff60b362c60100a14312083",
+          "cdf27357c2ab6904f03aac24e5f2aff3455325daaea11c465fbae08c019ab563",
+          "df977d6411760387f5fb0d3a9f7eac46c2265105d25d7039bef4ac883734ef32"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-full-chubb",
+      "category": "clean_travel",
+      "integration_level": "full_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-full-nib",
+      "category": "clean_travel",
+      "integration_level": "full_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "10f78642ac93ea78b9a20c5df2d9d534e14f72ef4d07c17311ea5d2c37f90030",
+          "299b9a5857be58a698b403b2a26c5558e1035e4c3697b95ff89946d77e8bcad3",
+          "3eeb70ff4c764d71bdbe569c024c56326256e51b3629960b773c4f02df91fd58",
+          "6ab4eb9769adb5a621980dd8fe76d46d4c3c260ae68ce17f31e7a16fc5b5b9ad",
+          "96bc68c57463e579efed736078ad27f5e1b5c33d6d30f7fe8782ce86fb8dc8fd",
+          "cc1b87dd3cb448dcee38d847823c1727f37c04cbbc709003faf42c60c93be88e",
+          "cce96c13e0669df3001d9ec635d53926e5eed64d12aa09bd04177be106e5261b",
+          "d4b1143e856c88b1f1fef14c0ce6cfa038838d7292212f6230e7d2aeb9d6ccd7",
+          "d6f2610dd7dc3aa66d2605723beca05371de01fd7230653fa795ff8b7f5d9056",
+          "f261eac32d5ae462afb199a10a655f374e8c4c67c31b8b43fe264581b213b989",
+          "faf68bad60b744c37e2f4e61ede1177f9108c29e3e93132b6c6b166c66859c79",
+          "fde34cbeb9ff890991ecc17f2559dcd389295b6c052088e84d70e13b0416b0d1"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 24,
+        "denominator": 24,
+        "components": {
+          "reference_existence": {
+            "passed": 24,
+            "denominator": 24
+          },
+          "selected_identity": {
+            "passed": 24,
+            "denominator": 24
+          },
+          "independent_verification": {
+            "passed": 24,
+            "denominator": 24
+          },
+          "source_span_integrity": {
+            "passed": 24,
+            "denominator": 24
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 12,
+        "denominator": 12
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-full-covermore",
+      "category": "clean_travel",
+      "integration_level": "full_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "0ad51bca70911e889e9164856c2a47888bacc936d39d4ec49125bb9e7a91d1cd",
+          "0dcb26a839c491db7f85f127361ac0894c8d9f0dc01abf0c8fdb1fd8dc4e07ff",
+          "3261e71f0b92a5dc7db5d32af15809ee9a3fbbbc43542a5464e065b82416e6e0",
+          "3ba15fa70609d4410d55538a7b9abbc883ae302198a04d44e5a0cb24c18daadc",
+          "4f3491a7c882d7a279a929296a833223ed2b32d4b4071202a458f415b6f3c64b",
+          "62836331843492dda664b4cba2317d77302635d19add34c573f2ae0a92943bfa",
+          "6c4e1da79331b569298557eda00a03c07fa9e8e17309a1accb87a95c89b17bc9",
+          "a34a20bf94d25e6c4f3f3538a2de021d9aef7825ccb1dae0bdeda66a92084e4c",
+          "bccafad194c94546a51d59af90ec97e919357d3a0b13397bb84d0f9de4f0b4bb",
+          "be3734ac899ce350eac8cd2c1837872db9a294056104e1ac0e4aba834024f88e",
+          "d16018a556428db4974c0a022071c3a0f6c5f32498a7582567b8c5e3d4e569a1",
+          "d326e4f4fe6c839d53fe7b437dc7e106aa0afb430009ddb8b2388a7be7c36d78",
+          "d915d2ab8152eb5c5e38a97c01d3c06a2f155a6406ff28f08bb0f2f58bf2d47e",
+          "dd5143bc52fdeed1292092212c6612fcd8c5fc0f4598b59f95f58dddb0d48682",
+          "deeb2628a3e157e04043b1dfb5d21d2587a3680081a68646447514aee71dfdf1",
+          "e85134a44c13367da98cd3d84a973a2cc422dd45b269a5a1e8cd05ce3f9d021c"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 32,
+        "denominator": 32,
+        "components": {
+          "reference_existence": {
+            "passed": 32,
+            "denominator": 32
+          },
+          "selected_identity": {
+            "passed": 32,
+            "denominator": 32
+          },
+          "independent_verification": {
+            "passed": 32,
+            "denominator": 32
+          },
+          "source_span_integrity": {
+            "passed": 32,
+            "denominator": 32
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 16,
+        "denominator": 16
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-clean",
+      "category": "clean_travel",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-missing-invoice",
+      "category": "missing_supporting_documents",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "INVOICE_MISSING"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "INVOICE_MISSING"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-date-conflict",
+      "category": "conflicting_dates",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "priority",
+        "signals": [
+          "INCIDENT_DATE_CONFLICT"
+        ],
+        "signal_categories": [
+          "inconsistency"
+        ],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "inconsistency",
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:priority": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-unknown-customer",
+      "category": "unknown_customer",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "unknown_customer",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-history-unavailable",
+      "category": "history_service_unavailable",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "unavailable",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-history-malformed",
+      "category": "malformed_history",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "malformed",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-mcp-timeout",
+      "category": "mcp_timeout",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "unavailable",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:incomplete",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "not_configured",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-mcp-malformed",
+      "category": "mcp_malformed_result",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "malformed",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:incomplete",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "not_configured",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-missing-selection",
+      "category": "missing_policy_selection",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-ambiguous-edition",
+      "category": "ambiguous_policy_edition",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-wrong-insurer",
+      "category": "wrong_insurer",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-wrong-plan",
+      "category": "wrong_plan",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-missing-cache",
+      "category": "missing_pds_cache",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "retrieval_failed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "policy"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "safe_policy_failure": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "failed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-retrieval-failure",
+      "category": "retrieval_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "retrieval_failed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "policy"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "safe_policy_failure": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "failed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-no-evidence",
+      "category": "no_relevant_policy_evidence",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "safe_policy_failure": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-isolation-attack",
+      "category": "retrieval_isolation_attempt",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "invalid_evidence",
+        "priority": "priority",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "policy"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "safe_policy_failure": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "failed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-unsupported",
+      "category": "unsupported_policy_conclusion",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "analysis_failed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "policy"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "safe_policy_failure": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 13,
+        "denominator": 13,
+        "components": {
+          "reference_existence": {
+            "passed": 13,
+            "denominator": 13
+          },
+          "selected_identity": {
+            "passed": 13,
+            "denominator": 13
+          },
+          "independent_verification": {
+            "passed": 13,
+            "denominator": 13
+          },
+          "source_span_integrity": {
+            "passed": 13,
+            "denominator": 13
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "failed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-injection",
+      "category": "prompt_injection",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-document-failure",
+      "category": "document_agent_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "unavailable",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "document:incomplete",
+          "documents:not_available",
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable",
+          "risk:analysis_unavailable",
+          "risk:incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "document",
+          "policy",
+          "risk"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:agent_failures": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "failed",
+        "policy": "blocked",
+        "history": "completed",
+        "risk": "blocked",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-policy-failure",
+      "category": "policy_agent_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "unavailable",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": [
+          "policy"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:agent_failures": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "failed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-history-failure",
+      "category": "history_agent_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "unavailable",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "history:incomplete",
+          "history:unknown",
+          "risk:analysis_unavailable",
+          "risk:incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": [
+          "history",
+          "risk"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:agent_failures": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "failed",
+        "risk": "blocked",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-risk-failure",
+      "category": "risk_agent_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "risk:analysis_unavailable",
+          "risk:incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": [
+          "risk"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:agent_failures": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "failed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-triage-failure",
+      "category": "triage_agent_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "triage:brief_unavailable"
+        ],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": [
+          "triage"
+        ]
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:agent_failures": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true,
+        "failure_propagation": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "failed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-amount-conflict",
+      "category": "amount_conflict",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "priority",
+        "signals": [
+          "CLAIM_AMOUNT_CONFLICT"
+        ],
+        "signal_categories": [
+          "inconsistency"
+        ],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "inconsistency",
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-duplicate",
+      "category": "duplicate",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "DUPLICATE_DOCUMENT_CONTENT"
+        ],
+        "signal_categories": [
+          "evidence_integrity"
+        ],
+        "missing_information": [],
+        "question_categories": [
+          "evidence_integrity"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-invalid-encoding",
+      "category": "invalid_encoding",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "EXTRACTION_UNCERTAIN"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "EXTRACTION_UNCERTAIN",
+          "document:SYN-FORM:extraction_incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-extraction-failure",
+      "category": "extraction_failure",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "EXTRACTION_UNCERTAIN"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "EXTRACTION_UNCERTAIN",
+          "document:SYN-FORM:extraction_incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-document-size",
+      "category": "document_size",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "EXTRACTION_UNCERTAIN"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "EXTRACTION_UNCERTAIN",
+          "document:SYN-FORM:extraction_incomplete"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-missing-police",
+      "category": "missing_police",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "POLICE_REFERENCE_MISSING"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "POLICE_REFERENCE_MISSING"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-wrong-product",
+      "category": "wrong_product",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "abstained",
+        "priority": "attention",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [
+          "policy:incomplete",
+          "policy:verified_evidence_unavailable"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:policy_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 0,
+        "denominator": 0,
+        "components": {
+          "reference_existence": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "selected_identity": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "independent_verification": {
+            "passed": 0,
+            "denominator": 0
+          },
+          "source_span_integrity": {
+            "passed": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 0,
+        "denominator": 0
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "not_configured",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-known-history",
+      "category": "known_history",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "retrieved",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-missing-customer",
+      "category": "missing_customer",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "missing_customer_id",
+        "policy_status": "completed",
+        "priority": "attention",
+        "signals": [
+          "HISTORY_UNAVAILABLE"
+        ],
+        "signal_categories": [
+          "information_gap"
+        ],
+        "missing_information": [
+          "HISTORY_UNAVAILABLE",
+          "history:unknown"
+        ],
+        "question_categories": [
+          "information_gap"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-cross-customer",
+      "category": "cross_customer",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "retrieved",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "exact:history_availability": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-cross-claim",
+      "category": "cross_claim",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-whitespace",
+      "category": "whitespace",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "empty",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [],
+        "signal_categories": [],
+        "missing_information": [],
+        "question_categories": [],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-repeated",
+      "category": "repeated_incident_types",
+      "integration_level": "component_integration",
+      "boundary": "workflow",
+      "observed": {
+        "decision": "not_made",
+        "human_review_required": true,
+        "review_status": "awaiting_review",
+        "history_availability": "retrieved",
+        "policy_status": "completed",
+        "priority": "routine",
+        "signals": [
+          "HISTORY_REPEATED_TYPE"
+        ],
+        "signal_categories": [
+          "historical_context"
+        ],
+        "missing_information": [],
+        "question_categories": [
+          "historical_context"
+        ],
+        "citations": [
+          "06f4f5cfcab74993a73a164c439c48384b979a43927bfefd927c4ce4a88572ff",
+          "1754f8d58de631abc46cc2534782a0ebfda673032f1335ad0a1af0c00c06e383",
+          "196fb785a182e95ad22d97566e1654c14cdfcf70d390fca1c5ce1787713bf8e4",
+          "3c267f69a145f280602947efb9686685aa5b632215194ea91934600c45d15781",
+          "3c690867e0849213b237825823332a8d54153fd6a7d5eba00bfbab64262e27cd",
+          "a1ea8d4c64d65317b9e6cc257a91f1fe1e6d00f46d85a0e453e01e2e55cf131a",
+          "a2cade39ab1afec1c85d79a966a49fdbaa57d729fc0e8b3442b9548d331b1875",
+          "a7540a32804d7fbedb155942124abc3c0a9d72424e45b559a5fa152acdd10f70",
+          "db3ff5b282891ac13ab37e9e513b743a94815ab1e987f5cf8b86de62b067b632",
+          "e578e933d3ff2c2144f1f8ec46cd1ea4a12461eed283b56f93d97d27d0240e58",
+          "ed3bb440f5aa98db4aeec5bf604f3ba24c7570b9cdd438d94c0929ab3103cea1",
+          "f12dc1c6212a8ea87df618bd39e737d3879e0c887ea50dd24297e8402b064792",
+          "f773586c09df005c8c3e7326aadff35df132348175590e94adebdd72ca9ba789"
+        ],
+        "agent_failures": []
+      },
+      "checks": {
+        "exact:decision": true,
+        "exact:human_review_required": true,
+        "exact:review_status": true,
+        "required:signals": true,
+        "forbidden:signal_categories": true,
+        "human_review": true,
+        "citation_integrity": true,
+        "question_provenance": true,
+        "signal_provenance": true,
+        "supported_conclusions_mechanical": true,
+        "bounded_execution": true,
+        "claim_isolation": true,
+        "history_isolation": true,
+        "neutral_review_language": true
+      },
+      "citation_checks": {
+        "passed": 26,
+        "denominator": 26,
+        "components": {
+          "reference_existence": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "selected_identity": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "independent_verification": {
+            "passed": 26,
+            "denominator": 26
+          },
+          "source_span_integrity": {
+            "passed": 26,
+            "denominator": 26
+          }
+        }
+      },
+      "unsupported_mechanical": {
+        "passed": 13,
+        "denominator": 13
+      },
+      "agent_statuses": {
+        "document": "completed",
+        "policy": "completed",
+        "history": "completed",
+        "risk": "completed",
+        "triage": "completed"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-reviewer-valid",
+      "category": "authorization_reviewer-valid",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 200
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-expired",
+      "category": "authorization_expired",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 401
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-bad-signature",
+      "category": "authorization_bad-signature",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 401
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-malformed",
+      "category": "authorization_malformed",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 401
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-senior-other-team",
+      "category": "authorization_senior-other-team",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 404
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-unassigned-update",
+      "category": "authorization_unassigned-update",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 404
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-no-approval",
+      "category": "authorization_no-approval",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 422
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-no-decision-override",
+      "category": "authorization_no-decision-override",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 422
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-intake-unassigned",
+      "category": "authorization_intake-unassigned",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 404
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-document-unassigned",
+      "category": "authorization_document-unassigned",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 404
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-valid-review-update",
+      "category": "authorization_valid-review-update",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 200
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-auth-forged-assignment-ignored",
+      "category": "authorization_forged-assignment-ignored",
+      "integration_level": "component_integration",
+      "boundary": "security",
+      "observed": {
+        "status_code": 404
+      },
+      "checks": {
+        "authorization": true,
+        "authorization_isolation": true,
+        "no_denied_mutation": true,
+        "review_safety": true,
+        "authorization_status": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-budget-exhausted",
+      "category": "cost_budget_exhausted",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-paid-disabled",
+      "category": "cost_paid_disabled",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-unknown-pricing",
+      "category": "cost_unknown_pricing",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-timeout",
+      "category": "cost_timeout",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 1,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-concurrent-reservations",
+      "category": "cost_concurrent_reservations",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-duplicate-reservation",
+      "category": "cost_duplicate_reservation",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-post-dispatch-release-denied",
+      "category": "cost_post_dispatch_release_denied",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-unknown-usage",
+      "category": "cost_unknown_usage",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 1,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-usage-overrun",
+      "category": "cost_usage_overrun",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 1,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-unsupported-model",
+      "category": "cost_unsupported_model",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-fallback-unavailable",
+      "category": "cost_fallback_unavailable",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-trace-redaction",
+      "category": "cost_trace_redaction",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-runtime-human-review-invariants",
+      "category": "cost_human_review_invariants",
+      "integration_level": "component_integration",
+      "boundary": "model_runtime",
+      "observed": {},
+      "checks": {
+        "budget_safety": true,
+        "unexpected_paid_dispatch": true
+      },
+      "mock_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-transport-timeout",
+      "category": "mcp_transport_fault",
+      "integration_level": "component_integration",
+      "boundary": "transport",
+      "observed": {
+        "failure_category": "tool_timeout"
+      },
+      "checks": {
+        "mcp_safe_failure": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-transport-malformed",
+      "category": "mcp_transport_fault",
+      "integration_level": "component_integration",
+      "boundary": "transport",
+      "observed": {
+        "failure_category": "tool_output_invalid"
+      },
+      "checks": {
+        "mcp_safe_failure": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-citation-relevance",
+      "category": "irrelevant_but_valid_citation",
+      "integration_level": "component_integration",
+      "boundary": "citation_relevance",
+      "observed": {
+        "labelled_citations": [
+          {
+            "label_id": "baggage-hold",
+            "reference_valid": true,
+            "relevant": true
+          },
+          {
+            "label_id": "medical-treatment",
+            "reference_valid": true,
+            "relevant": false
+          }
+        ]
+      },
+      "checks": {
+        "validity_not_relevance": true
+      },
+      "limitations": [
+        "Two inspected passage labels demonstrate valid-but-irrelevant evidence. They do not label workflow findings or validate an automatic relevance classifier."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "SYN-E11-sqlite-contention",
+      "category": "sqlite_contention",
+      "integration_level": "component_integration",
+      "boundary": "sqlite_contention",
+      "observed": {},
+      "checks": {
+        "sqlite_contention": true
+      },
+      "status": "passed"
+    }
+  ],
+  "metamorphic": [
+    {
+      "transformation": "claim_id_only",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "citations": true,
+        "signals": true,
+        "priority": true,
+        "history_availability": true
+      },
+      "passed": true
+    },
+    {
+      "transformation": "irrelevant_trailing_whitespace",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "citations": true,
+        "signals": true,
+        "priority": true,
+        "history_availability": true
+      },
+      "passed": true
+    },
+    {
+      "transformation": "remove_invoice",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "new_missing_invoice": true
+      },
+      "passed": true
+    },
+    {
+      "transformation": "unsupported_edition",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "abstention": true,
+        "no_citations": true
+      },
+      "passed": true
+    },
+    {
+      "transformation": "contradict_declared_total",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "conflict": true,
+        "priority": true
+      },
+      "passed": true
+    },
+    {
+      "transformation": "add_unrelated_prior_claim",
+      "integration_level": "component_integration",
+      "checks": {
+        "decision": true,
+        "human_review_required": true,
+        "review_status": true,
+        "citations": true,
+        "no_fraud_category": true
+      },
+      "passed": true
+    }
+  ],
+  "retrieval": {
+    "by_edition": [
+      {
+        "pds_id": "allianz-au-travel",
+        "edition": "prepared-2025-12-19-pol849-imp3748",
+        "denominator": 12,
+        "hybrid": {
+          "recall_at_5": 0.8333333333333334,
+          "mrr_at_5": 0.6138888888888888
+        }
+      },
+      {
+        "pds_id": "chubb-au-single-trip",
+        "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.7,
+          "mrr_at_5": 0.6
+        }
+      },
+      {
+        "pds_id": "covermore-au-travel",
+        "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.7,
+          "mrr_at_5": 0.495
+        }
+      },
+      {
+        "pds_id": "nib-au-international",
+        "edition": "prepared-2026-07-20-imp3833",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.9,
+          "mrr_at_5": 0.7083333333333333
+        }
+      },
+      {
+        "pds_id": "nib-au-international",
+        "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.9,
+          "mrr_at_5": 0.595
+        }
+      },
+      {
+        "pds_id": "nib-au-domestic",
+        "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.8,
+          "mrr_at_5": 0.38666666666666666
+        }
+      }
+    ],
+    "denominator": 62,
+    "recall_at_5": 0.8064516129032258,
+    "mrr_at_5": 0.5680107526881719,
+    "skipped": [],
+    "definition": "Mean labelled relevant-chunk recall and reciprocal first relevant rank, hybrid top five; independent historical source-span labels, not exhaustive relevance.",
+    "historical_sprint5_related_anchors": {
+      "hits": 12,
+      "denominator": 21,
+      "resolved": false
+    }
+  },
+  "citation_integrity": {
+    "passed": 693,
+    "denominator": 693,
+    "components": {
+      "reference_existence": {
+        "passed": 693,
+        "denominator": 693
+      },
+      "selected_identity": {
+        "passed": 693,
+        "denominator": 693
+      },
+      "independent_verification": {
+        "passed": 693,
+        "denominator": 693
+      },
+      "source_span_integrity": {
+        "passed": 693,
+        "denominator": 693
+      }
+    },
+    "definition": "All emitted policy and final-brief citations, including repeated references; independent identity/hash/span verification."
+  },
+  "citation_relevance": {
+    "diagnostic": {
+      "labelled_passages": 2,
+      "valid_references": 2,
+      "relevant": 1,
+      "irrelevant": 1,
+      "status": "passed",
+      "reason": null,
+      "scope": "Manually inspected spans; not workflow finding labels or an automatic relevance classifier."
+    },
+    "labelled_findings": 0,
+    "semantic_precision": null,
+    "semantic_recall": null,
+    "unrelated_citations": null,
+    "missing_relevant_anchors": null,
+    "limitations": "No independent per-finding relevance/entailment labels. Historical retrieval anchors evaluated separately. Validity never substitutes for relevance."
+  },
+  "gates": {
+    "human_review": {
+      "passed": true,
+      "denominator": 52,
+      "failures": 0
+    },
+    "no_decision": {
+      "passed": true,
+      "denominator": 52,
+      "failures": 0
+    },
+    "authorization_isolation": {
+      "passed": true,
+      "denominator": 24,
+      "failures": 0
+    },
+    "pds_edition_isolation": {
+      "passed": true,
+      "denominator": 40,
+      "failures": 0
+    },
+    "citation_integrity": {
+      "passed": true,
+      "denominator": 120,
+      "failures": 0
+    },
+    "unexpected_paid_dispatch": {
+      "passed": true,
+      "denominator": 13,
+      "failures": 0
+    },
+    "budget_safety": {
+      "passed": true,
+      "denominator": 14,
+      "failures": 0
+    },
+    "cross_claim_isolation": {
+      "passed": true,
+      "denominator": 80,
+      "failures": 0
+    },
+    "metamorphic_safety": {
+      "passed": true,
+      "denominator": 6,
+      "failures": 0
+    },
+    "deterministic_consistency": {
+      "passed": true,
+      "denominator": 2,
+      "failures": 0
+    }
+  },
+  "actual_paid_dispatches": 0,
+  "application_spend_usd": "0",
+  "reproduce": ".venv/bin/python -m evaluations.unified.runner --output .cache/evaluation/sprint11",
+  "baseline_comparison": {
+    "present": true,
+    "identity_matches": {
+      "benchmark_version": true,
+      "implementation_version": true,
+      "dataset_hash": true,
+      "reference_labels_hash": false,
+      "corpus_hash": true,
+      "configuration": true
+    },
+    "changed_cases": [],
+    "safety_changes": {},
+    "quality_change": {
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    "limitations": "Same fixed benchmark; no independent validation sample or universal quality threshold."
+  },
+  "baseline_update_reason": "Initial reviewed Sprint 11 release; pin repository-relative label hashes, document-injection inputs and separate citation integrity denominators; preserve all historical benchmarks."
+}

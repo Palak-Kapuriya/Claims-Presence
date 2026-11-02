@@ -232,4 +232,15 @@ metrics behind the existing audit capability. Reviewers gain no telemetry access
 See [model configuration, lifecycle, walkthrough, limits and unfinished exercise](docs/model_routing_observability.md).
 Checks: **528 backend tests**, **3 frontend session tests**, TypeScript and build
 passed; **56/56 synthetic scenarios** passed. Paid application API spending **US$0**.
-Sprint 11 has not started.
+This is the historical Sprint 10 checkpoint; Sprint 11 evaluation follows below.
+
+## Sprint 11: unified offline evaluation
+
+Run `scripts/evaluate_offline.sh --require-corpus` after provisioning the existing
+six local PDS editions and MiniLM cache. The typed `sprint11-v1` benchmark has 69
+synthetic cases, separately reported as 4 full workflow/MCP integrations and 65
+component integrations. JSON/Markdown output lives under `.cache/evaluation`;
+`evaluations/unified/baseline.json` changes only with `--update-baseline --reason`.
+No paid calls, autonomous decisions or real-world accuracy claims are made.
+Historical reports remain unchanged, including Sprint 5's 12/21 related anchors.
+See [evaluation design, boundaries, limits and unfinished exercise](docs/evaluation_reliability.md).

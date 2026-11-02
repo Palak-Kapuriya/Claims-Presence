@@ -311,3 +311,17 @@ Server correlation IDs parent bounded request/graph/agent/router/budget/provider
 validation/fallback/review spans. Existing admin audit capability protects the local
 observability API and small frontend panel; no raw text or new claim access exists.
 See [full configuration, trust boundaries and limitations](model_routing_observability.md).
+
+## Sprint 11 evaluation boundary
+
+The offline `evaluations/unified` layer consumes a typed versioned synthetic
+benchmark and executes the existing LangGraph, collecting specialist results and
+HumanReviewBrief. Expectations remain outside runtime Claim inputs. Four full
+cases preserve production deterministic extraction, PDS retrieval and real stdio
+MCP; injected component workflows state every bypass. Real transport fault cases,
+JWT/FastAPI cases and mock-provider/real-ledger cases have separate denominators.
+Independent source/hash/span checks remain in production code, not benchmark
+labels. JSON/Markdown reports contain bounded results and references, no raw
+claim/document text. Strict gates and explicitly reviewed baseline updates wrap
+the existing architecture without adding claim decisions or external services.
+See [evaluation reliability](evaluation_reliability.md).

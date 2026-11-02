@@ -76,3 +76,16 @@ no claim scope expansion. Tests inject providers and never call paid APIs. The e
 retain its real SQLite transaction, mock-only dispatch and pre-reconciliation
 reservation assertions, plus the general eight-worker race test. See
 docs/model_routing_observability.md. Do not start Sprint 11.
+
+Sprint 11 is explicitly authorized and complete. Unified evaluation lives in
+`evaluations/unified`; preserve typed case/runtime-label separation, offline
+provider/network guards, truthful integration denominators, local corpus/model
+hashes, exact selection and independently verified citation spans. Never turn
+unlabelled relevance into model accuracy. Preserve all historical evaluations and
+the Sprint 5 12/21 related-source-anchor limitation. Use the historical wrapper to
+redirect new reports rather than overwrite old results. Baselines require explicit
+`--update-baseline --reason`; strict safety failures cannot be baselined. Run the
+new and existing suites plus frontend session/TypeScript/build checks. Keep paid
+spend US$0 and the US$15 ceiling. Leave the exact two-real-workflow document-order
+metamorphic test unfinished as documented in docs/evaluation_reliability.md.
+Do not start Sprint 12. Do not modify main or archive.

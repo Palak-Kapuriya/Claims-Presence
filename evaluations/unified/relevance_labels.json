@@ -1,0 +1,29 @@
+{
+  "version": "sprint11-relevance-v1",
+  "scope": "Two manually inspected Chubb source spans; relevance to the stated question only, not coverage, entailment or exhaustive relevance.",
+  "question": "Which wording describes personal baggage lost or stolen while checked into a transport luggage hold?",
+  "selection": [
+    "chubb-au",
+    "leisure-travel-single-trip",
+    "overseas-comprehensive",
+    "prepared-2025-10-30-cah-auctis-pds-1025"
+  ],
+  "labels": [
+    {
+      "id": "baggage-hold",
+      "page": 49,
+      "start": 680,
+      "end": 945,
+      "relevant": true,
+      "reason": "The inspected span explicitly describes lost or stolen checked-in personal baggage and a transport luggage hold."
+    },
+    {
+      "id": "medical-treatment",
+      "page": 38,
+      "start": 800,
+      "end": 1070,
+      "relevant": false,
+      "reason": "The inspected span discusses emergency medical and hospital treatment, and does not address checked-in baggage loss."
+    }
+  ]
+}
