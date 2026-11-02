@@ -653,8 +653,8 @@ wording uncertainty, bounded query expansion, stable ranking/deduplication,
 complementary condition/exclusion passages, missing evidence, all-uncertain
 abstention, and rejection of uncertain references proposed by a model. Existing
 MCP, auth, model/budget, graph and no-decision regressions remain passing.
-The genuine-PDS valid-but-irrelevant combined exercise remains intentionally
-unimplemented, as requested; general heuristic tests use synthetic text.
+The genuine-PDS valid-but-irrelevant combined exercise is now completed;
+general heuristic tests additionally use synthetic text.
 
 The unchanged original Policy metric reproduced **12/21** before changes; the
 paired after result is **11/21**, including development2/5→4/5 and held-out
@@ -666,3 +666,17 @@ Recall@5 .8064516129/MRR@5 .5680107527. Full after Policy evaluator reports
 passing. Latency comparisons are descriptive cached local CPU timings, not
 controlled production latency benchmarks. Paid API spending remains **US$0**.
 See evaluations/retrieval_quality/validation.json and docs/retrieval_quality.md.
+
+## Completed Sprint 12 valid-but-irrelevant citation exercise
+
+`test_genuine_medical_citation_is_valid_but_insufficient_for_baggage_question`
+uses the registered Chubb medical span on page38 and a baggage question. Real
+source verification succeeds; production relevance rejects the unrelated passage.
+A controlled single-passage collector runs the actual PolicyWorkflow and verifies
+insufficient-evidence abstention, no findings and mandatory human review/no decision.
+This is component integration, not a whole-corpus retrieval or MCP evaluation.
+No production code, source labels or historical reports changed.
+
+Actual checks: exercise **1 passed in 2.46s**; full backend **595 passed in 93.35s**,
+zero failures/skips; frontend session tests **3 passed**; TypeScript and production
+build passed (32 modules). Whitespace checks passed. Paid API spending **US$0**.

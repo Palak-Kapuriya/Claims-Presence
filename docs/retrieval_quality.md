@@ -20,9 +20,33 @@ Evaluation uses a frozen grouped SHA256 insurer/event split, grouping loss/theft
 
 All execution is offline with local caches. US$0 application API spending; US$15 hard ceiling remains. More candidate scoring/query encoding adds latency and bounded temporary dictionaries; no new persistent index/model cache. Historical reports and labels remain unchanged. No autonomous coverage, approval, rejection, payout or fraud decisions; no regulatory compliance or real-world accuracy claim.
 
-## Unfinished learning exercise
+## Completed genuine-PDS relevance exercise
 
-Create `tests/test_retrieval_relevance_exercise.py` yourself. This exact exercise has intentionally not been implemented. Use one genuine correct-edition local PDS passage and a question it does not answer, deterministic offline fixtures, the real independent `verify_evidence`, and `assessment`/the production relevance path. Assert citation verification succeeds, relevance rejects or marks insufficient, Policy does not treat it as sufficient evidence, no unsupported coverage conclusion appears, and human review remains mandatory with `decision="not_made"`. The new general regressions use synthetic source text and do not implement this real-PDS combination.
+`tests/test_retrieval_relevance_exercise.py` contains
+`test_genuine_medical_citation_is_valid_but_insufficient_for_baggage_question`.
+It reuses the independently inspected Chubb medical-treatment span on PDF page38,
+offsets800:1070, from the registered single-trip edition. The question asks about
+lost/stolen checked-in baggage in a transport luggage hold. The policy excerpt
+is read only from the local canonical cache; full text is not committed.
+
+The real independent verifier succeeds for its identity, hash, page and exact span.
+The production relevance assessment rejects the medical passage for the baggage
+question, and production ranking selects nothing when it is the sole passage.
+An injected single-passage collector then exercises the real PolicyWorkflow with
+a synthetic baggage claim: the report abstains with insufficient evidence, no
+findings, a visible evidence gap, mandatory human review and decision=not_made.
+This is a focused component integration, not a whole-corpus recall or MCP test.
+The injection controls available candidates; it does not replace source or
+relevance verification. Existing integration tests cover full retrieval and MCP.
+
+Source validity answers “did these words occur here?” Relevance asks “do they
+address this question?” A genuine medical clause cannot become sufficient baggage
+evidence merely because its citation is valid. No finding means no unsupported
+coverage assertion is generated; abstention is not a coverage rejection. If the
+selected local PDS/model caches are missing, the test skips explicitly rather than
+inventing wording or using another insurer. No production code changed.
+
+Run `.venv/bin/python -m pytest tests/test_retrieval_relevance_exercise.py -q`.
 
 Interview questions:
 

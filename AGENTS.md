@@ -100,5 +100,7 @@ Preserve historical results and frozen dev/held-out split; original21 regressed
 12→11, held-out10/16→7/16. Do not retune to held-out labels or claim improvement.
 Generic preexisting fact-completeness suggestions are advisory; actual failed
 Policy analysis or missing retrieval topics must remain material review gaps.
-Leave the exact genuine-PDS-valid-but-irrelevant citation exercise unfinished.
+The genuine-PDS validity-versus-relevance exercise is completed in
+tests/test_retrieval_relevance_exercise.py; preserve its real verifier, relevance
+rejection and PolicyWorkflow abstention assertions.
 Do not start Sprint 13. Paid API spending remains US$0.
