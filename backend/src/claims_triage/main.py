@@ -59,6 +59,17 @@ def health() -> dict[str, str]:
     return {"status": "ok", "mode": "live_extraction" if live else "deterministic_stub"}
 
 
+@app.get('/api/v1/policies/catalog')
+def policy_catalog(identity: Identity = Depends(authenticate)):
+    """Read-only registered public metadata, not inferred contract applicability.
+
+    No corpus reads, model initialization, paths, credentials or user evidence are
+    exposed. Authentication and the demo's actual-peer checks remain mandatory.
+    """
+    from rag.selection import load_catalog
+    return load_catalog().model_dump(mode='json')
+
+
 @lru_cache(maxsize=1)
 def live_workflow():
     extractor = configured_extractor()
