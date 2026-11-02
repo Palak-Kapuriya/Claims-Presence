@@ -396,3 +396,48 @@ and expects independent verification to reject it. No production logic changed.
 Actual checks: Policy Agent suite **48 passed in 1.04s**; full backend suite
 **270 passed in 5.18s**, zero failures/skips; frontend TypeScript and Vite build
 passed (28 modules). No paid API calls; spending remains US$0.
+
+## Sprint 6 MCP verification
+
+Actual final checks on 2026-11-02:
+
+| Check | Result |
+| --- | --- |
+| Full backend `.venv/bin/python -m pytest tests -q` | **296 passed in 14.03s**, zero failures/skips |
+| MCP protocol/security suite `tests/test_mcp_tools.py` | **26 passed in 9.95s** |
+| Frontend `npx tsc --noEmit` | Passed |
+| Frontend `npm run build` | Passed; 28 modules, Vite production build |
+| `.venv/bin/python -m pip check` | No broken requirements |
+| `git diff --check` | Passed |
+| Paid application API calls / spending | **0 / US$0**, project ceiling US$15 |
+
+The 270 existing tests remain intact. New coverage includes official SDK server
+startup/discovery and all three calls across real stdio, strict published input
+schemas, all registered insurer/edition isolation, missing/unsupported selection,
+customer/claim isolation, bounded results, unknown fixtures, Decimal precision and
+formatting, invalid amounts/currencies, tool allowlisting and argument injection,
+timeouts, malformed/oversized responses, actual unexpected server-process exit,
+independent rejection of tampered quotes/hash/provenance, inert source instructions,
+unknown/unavailable history, safe policy failure and a complete graph→MCP→graph
+regression with human-review/no-decision invariants.
+
+The server fixture supplies deterministic synthetic policy pages and vectors through
+the existing RAG implementation. Both parent test process and MCP subprocess block
+network and paid model clients. No licensed caches or network downloads are required
+for automated MCP tests. Failure-injection gateway tests supplement the protocol
+tests; they do not replace actual MCP invocation coverage. The restricted execution
+sandbox could not support the initial subprocess/thread runs, so the reported full
+suite used authorized local execution permissions. No tests were skipped for this.
+
+The separate real-cache walkthrough command
+`.venv/bin/python -m scripts.mcp_walkthrough` completed with **13 verified policy
+evidence records**, **2 synthetic history records**, and a separately requested
+**AUD 950.00 arithmetic remainder** from AUD 1,200 less AUD 250. It reported
+`policy_status="completed"`, `decision="not_made"`, `human_review_required=true`
+and `paid_api_calls=0`. It exercised the configured production gateway and server,
+not the synthetic protocol harness. Existing Allianz evaluation files were unchanged.
+
+The single unfinished exercise is documented in [mcp_tools.md](mcp_tools.md): add an
+MCP-client test for AUD 100 claimed and AUD 250 excess returning `0.00`. That test
+has deliberately not been implemented. No Sprint 7 work or live paid-model testing
+was performed.

@@ -1,6 +1,6 @@
 # Australian Multi-Agent Travel Claims Triage
 
-Sprint 4B travel document-processing and multi-insurer PDS retrieval foundation, rebuilt from scratch. Synthetic demonstration only: no paid
+Sprint 6 local MCP tools, evidence-grounded Policy specialist and multi-insurer PDS retrieval, rebuilt from scratch. Synthetic demonstration only: no paid
 LLM calls, real claim data, coverage decisions, approvals, or rejections.
 Every valid request is referred for human review.
 
@@ -58,7 +58,7 @@ refresh, install that file before the editable package with `--no-deps`.
 ## Boundaries
 
 This is a production-style structure, not a production deployment. Authentication,
-persistence, OCR, policy interpretation, history integrations,
+persistence, OCR, semantic policy interpretation, live insurer history integrations,
 durable tracing, and deployment hardening are not implemented. Documents support bounded UTF-8 text and text-based PDF parsing with validated
 source references. Parsed evidence cannot establish authenticity, coverage or fraud.
 Execution traces are returned per request; they are not persisted.
@@ -172,3 +172,27 @@ See [Policy workflow, real walkthrough, optional gates and learning exercise](do
 and [actual test/evaluation results](docs/testing.md). No paid inference was used.
 Optional LLM assistance is disabled by default and restricted to validated evidence
 classification; it cannot select policies or make claim decisions. Sprint 6 is not implemented.
+
+## Sprint 6: local MCP tools
+
+The official Python MCP SDK **1.30.0** serves exactly three read-only tools over
+local stdio: `policy_lookup`, `claim_history_lookup`, and `excess_calculator`.
+Policy and History specialists use a typed MCP gateway; the supervisor retains
+its existing dependencies. No public MCP endpoint or paid API is used.
+
+```sh
+# Protocol server (usually launched by the client, not manually)
+.venv/bin/python -m claims_triage.mcp_tools.server
+# Full offline example, with registered indexes and pinned model already cached
+.venv/bin/python -m scripts.mcp_walkthrough
+```
+
+Claims may supply `synthetic_customer_id`, for example `SYN-CUST-001`. This accesses
+invented fixtures only; customer-ID isolation is not authenticated authorization.
+Unavailable history remains unknown. Policy failures abstain without substituting
+another source. Excess arithmetic is a manually called utility and never determines
+settlement. Every result preserves human review and `decision="not_made"`.
+
+See [MCP architecture, contracts, security and learning exercise](docs/mcp_tools.md).
+Sprint 6 uses US$0 paid application APIs; the project hard ceiling remains US$15.
+Sprint 7 has not started.

@@ -154,11 +154,12 @@ def verify_findings(proposals: Proposals, state: AnalysisState, selected) -> lis
 
 class PolicyWorkflow:
     def __init__(self, *, resolver: Callable = resolve_policy, factory: Callable = open_selected,
-                 analyzer=None, top_k=3, candidate_k=30):
+                 analyzer=None, top_k=3, candidate_k=30, collector=collect_evidence):
         if not 1 <= top_k <= candidate_k <= 30:
             raise ValueError('Policy retrieval requires 1 <= top_k <= candidate_k <= 30')
         self.resolver, self.factory, self.analyzer = resolver, factory, analyzer
         self.top_k, self.candidate_k = top_k, candidate_k
+        self.collector = collector
 
     def run(self, claim, document) -> PolicyAnalysis:
         state = AnalysisState()
@@ -211,7 +212,7 @@ class PolicyWorkflow:
             return report
         try:
             if selected.selection != state.selection: raise ValueError('Wrong selected retriever')
-            collect_evidence(state,selected,self.top_k,self.candidate_k)
+            self.collector(state,selected,self.top_k,self.candidate_k)
         except (ValueError, KeyError, TypeError, AttributeError):
             report.status='invalid_evidence'
             report.support_status='retrieval_or_analysis_failure'

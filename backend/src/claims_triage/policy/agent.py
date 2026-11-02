@@ -4,12 +4,14 @@ from claims_triage.policy.models import PolicyAnalysis
 
 
 def configured_workflow():
+    from claims_triage.mcp_tools.integration import collect_mcp_evidence
     mode=os.getenv('POLICY_ANALYSIS_MODE','deterministic')
-    if mode=='deterministic':return PolicyWorkflow()
+    if mode=='deterministic':
+        return PolicyWorkflow(collector=collect_mcp_evidence)
     if mode!='llm' or os.getenv('POLICY_ENABLE_LIVE_ANALYSIS')!='true':
         raise ValueError('Invalid or ungated policy analysis mode')
     from claims_triage.policy.llm import OpenAIAnalyzer
-    return PolicyWorkflow(analyzer=OpenAIAnalyzer(enabled=True))
+    return PolicyWorkflow(analyzer=OpenAIAnalyzer(enabled=True), collector=collect_mcp_evidence)
 
 
 def run_policy_agent(claim,document,workflow=None):

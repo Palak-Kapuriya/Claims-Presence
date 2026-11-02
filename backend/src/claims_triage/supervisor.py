@@ -55,7 +55,7 @@ async def document(claim, upstream):
 
 
 async def history(claim, upstream):
-    return history_agent(claim)
+    return await asyncio.to_thread(history_agent, claim)
 
 
 async def policy(claim, upstream):
@@ -149,7 +149,7 @@ def build_graph(specialists: dict[AgentName, Specialist] | None = None,
 
 
 # Ten PDF parses have individual 3-second hard deadlines; do not retry this read-only batch.
-graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1), AgentName.POLICY: ExecutionPolicy(30, 1)})
+graph = build_graph(node_policies={AgentName.DOCUMENT: ExecutionPolicy(40, 1), AgentName.POLICY: ExecutionPolicy(30, 1), AgentName.HISTORY: ExecutionPolicy(10, 1)})
 
 
 async def atriage(claim: Claim, workflow=None) -> TriageResponse:

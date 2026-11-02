@@ -1,4 +1,4 @@
-"""Deterministic specialists; no tools, models, or external requests."""
+"""Specialists own analysis; local MCP tools never make claim decisions."""
 from claims_triage.documents.extraction import Extractor
 from claims_triage.documents.pipeline import process_documents
 from claims_triage.schemas import AgentName, AgentResult, Claim
@@ -27,9 +27,20 @@ def policy_agent(claim: Claim, document: AgentResult) -> AgentResult:
 
 
 def history_agent(claim: Claim) -> AgentResult:
-    return AgentResult(agent=AgentName.HISTORY, status="not_configured",
-                       summary="No claims history connected; history is unknown.",
-                       flags=["history_unknown"])
+    if claim.synthetic_customer_id is None:
+        return AgentResult(agent=AgentName.HISTORY, status="not_configured",
+                           summary="No synthetic customer ID supplied; history is unknown.",
+                           flags=["history_unknown"])
+    import asyncio
+    from claims_triage.mcp_tools.integration import lookup_history
+    try:
+        history = asyncio.run(lookup_history(claim.synthetic_customer_id))
+        return AgentResult(agent=AgentName.HISTORY,status="completed",history=history,
+            summary="Synthetic fixture history retrieved; no fraud inference." if history.records else "No matching synthetic fixture records; this does not establish a clean history.",
+            flags=["synthetic_history_only", *(["history_not_found"] if not history.records else [])])
+    except Exception:
+        return AgentResult(agent=AgentName.HISTORY,status="not_configured",
+            summary="MCP history unavailable; history is unknown.",flags=["history_unknown","mcp_history_unavailable"])
 
 
 def risk_agent(claim: Claim, document: AgentResult, history: AgentResult) -> AgentResult:

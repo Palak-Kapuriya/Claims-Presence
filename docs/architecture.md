@@ -231,3 +231,44 @@ Claim adds an optional backwards-compatible typed policy selection; AgentResult 
 a typed policy analysis. No new graph or duplicate retrieval engine exists. Policy
 managed failures preserve their report and terminal trace. See [policy_agent.md](policy_agent.md)
 for architecture diagram, limits, optional LLM gates and security boundaries.
+
+## Sprint 6: protocol tools beneath the existing graph
+
+```mermaid
+flowchart TD
+    Claim --> Supervisor[LangGraph supervisor]
+    Supervisor --> Document
+    Supervisor --> History
+    Document --> Policy
+    Document --> Risk
+    History --> Risk
+    Policy --> Gateway[Typed MCP gateway]
+    History --> Gateway
+    Gateway -->|official SDK stdio| Server[Local MCP server]
+    Server --> Retrieval[Existing selected RAG]
+    Server --> Fixtures[Synthetic history fixtures]
+    Server --> Arithmetic[Explicit manual arithmetic utility]
+    Retrieval --> Verification[Identity, hash, provenance and span checks]
+    Verification --> Policy
+    Document --> Triage
+    History --> Triage
+    Risk --> Triage
+    Policy --> Triage
+    Triage --> Human[Human review; decision not_made]
+```
+
+`PolicyWorkflow` accepts a collector injection, preserving deterministic isolated
+unit tests and the existing independent citation verifier. The configured specialist
+uses MCP to collect evidence; the selected local index still verifies every accepted
+quote and finding. Its existing dual live-analysis gates remain unchanged and disabled
+by default. The MCP server has no analyzer and cannot invoke paid models.
+
+History uses optional explicit `synthetic_customer_id`; missing IDs produce unknown
+history, missing fixtures produce a labelled not-found outcome, and MCP failures produce
+`mcp_history_unavailable`. Graph dependencies and failure isolation remain unchanged.
+History runs in a worker thread like Policy so synchronous stdio adapter work does not
+block the graph event loop. History has a ten-second node deadline and one attempt;
+tool calls themselves are bounded and never retried by the gateway.
+
+The calculator is callable through the gateway but is absent from automatic triage.
+See [mcp_tools.md](mcp_tools.md) for contracts, trust boundaries, startup and walkthrough.
