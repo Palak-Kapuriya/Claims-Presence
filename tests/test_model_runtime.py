@@ -6,5 +6,70 @@ from evaluations.model_runtime.runner import CASES, execute
 def test_synthetic_model_runtime_scenario(case):
     assert execute(case)['passed']
 
-# Learner exercise intentionally absent: the exact two simultaneous .08 requests
-# competing for the final .10 must be added by the learner. See docs/model_routing_observability.md.
+def test_two_paid_requests_compete_for_final_ten_cents(tmp_path, monkeypatch):
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    from decimal import Decimal
+    from threading import Barrier, Event, Lock
+    from types import SimpleNamespace
+    from evaluations.model_runtime.runner import ENV, Output, catalog, model
+    from claims_triage.model_runtime.ledger import BudgetLedger
+    from claims_triage.model_runtime.router import ModelRouter, RouteError, Task
+
+    for name, value in ENV.items():
+        monkeypatch.setenv(name, value)  # Synthetic key; only the mock is injected.
+    messages = [{'role': 'user', 'content': 'Synthetic budget race'}]
+    output_tokens = 100
+    input_bound = (len(json.dumps(messages, ensure_ascii=False).encode()) +
+                   len(json.dumps(Output.model_json_schema()).encode()) + 4096)
+    # Synthetic prices make the router's real maximum-charge calculation exactly .08.
+    output_price = (Decimal('80000') - input_bound) / output_tokens
+    config = catalog(models=[model(input_price_per_million='1',
+                                   output_price_per_million=str(output_price))])
+    path = tmp_path / 'race.sqlite3'
+    ledger = BudgetLedger(path, total='.10', legacy_paths=[])
+    start = Barrier(3)
+    entered, denied, finish = Event(), Event(), Event()
+    lock = Lock()
+    dispatches = []
+
+    class MockProvider:
+        def dispatch(self, *args):
+            with lock:
+                dispatches.append('mock')
+            entered.set()
+            assert finish.wait(30), 'Test must release mock provider'
+            return SimpleNamespace(output_parsed=Output(value=1),
+                                   usage=SimpleNamespace(input_tokens=100, output_tokens=20))
+
+    def request():
+        # Independent connections/routers compete for the same durable ledger.
+        router = ModelRouter(config, BudgetLedger(path, total='.10', legacy_paths=[]),
+                             provider=MockProvider())
+        start.wait(timeout=10)
+        try:
+            result = router.call(Task.POLICY, messages, Output, output_tokens=output_tokens)
+            assert result.value == 1
+            return 'success'
+        except RouteError as exc:
+            assert exc.category == 'budget_exhausted'
+            denied.set()
+            return 'denied'
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(request) for _ in range(2)]
+        try:
+            start.wait(timeout=10)
+            assert entered.wait(10), 'One request must reach the mock provider'
+            assert denied.wait(10), 'Other request must be denied before dispatch'
+            snapshot = ledger.snapshot()  # Observe before winner can reconcile/refund.
+            assert Decimal(snapshot['active_reservations']) == Decimal('.08')
+            assert Decimal(snapshot['available']) == Decimal('.02')
+            assert snapshot['outstanding_count'] == 1
+            assert not snapshot['overrun']
+            assert dispatches == ['mock']
+        finally:
+            finish.set()
+        assert sorted(f.result(timeout=10) for f in futures) == ['denied', 'success']
+    assert dispatches == ['mock']
+    assert ledger.snapshot()['outstanding_count'] == 0

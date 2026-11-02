@@ -72,7 +72,7 @@ new paid work. Preserve independent extraction/citation verification and upstrea
 failure categories; History/Risk/Triage stay deterministic. Use bounded safe trace
 fields only; no prompts, text, customer IDs, notes, raw outputs, secrets or JWTs.
 Observability uses existing administrator audit capability/local JWT restrictions;
-no claim scope expansion. Tests inject providers and never call paid APIs. The exact
-two simultaneous .08 reservations for the final .10 regression remains the learner's
-unfinished exercise; retain the general eight-worker race test. See
+no claim scope expansion. Tests inject providers and never call paid APIs. The exact two-request .08/.10 routed concurrency regression is completed;
+retain its real SQLite transaction, mock-only dispatch and pre-reconciliation
+reservation assertions, plus the general eight-worker race test. See
 docs/model_routing_observability.md. Do not start Sprint 11.

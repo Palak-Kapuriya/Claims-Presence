@@ -581,6 +581,21 @@ ledger rather than the removed policy JSON ledger. Their original evidence,
 fixed-role, human-review and no-decision assertions remain; timeout/malformed
 router failures now assert the specified deterministic fallback behavior.
 
-The separate learner test for exactly two .08 paid requests competing for .10
-remains unfinished in `tests/test_model_runtime.py`. See
+The two-request .08/.10 concurrency exercise is now completed in
+`tests/test_model_runtime.py`. See
 [exercise assertions and walkthrough](model_routing_observability.md).
+
+## Completed Sprint 10 concurrent budget exercise
+
+`test_two_paid_requests_compete_for_final_ten_cents` synchronizes two router
+requests with a Barrier and uses independent connections to a real temporary
+SQLite ledger. Synthetic pricing reserves exactly .08 each from .10 total. The
+winner blocks inside a mock provider while the loser is denied before dispatch.
+The observed snapshot is .08 reserved/.02 available with one outstanding request;
+after release there is exactly one success, one denial and no outstanding liability.
+No production logic changed and no real provider is called.
+
+Actual checks: model-runtime suite **57 passed in 1.40s**; full backend suite
+**529 passed in 19.97s**, zero failures/skips; frontend session tests **3 passed**;
+TypeScript and production build passed (32 modules). Whitespace check passed.
+Paid API calls/spending remain **0 / US$0**.

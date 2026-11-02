@@ -220,19 +220,30 @@ Actual results: **56/56**, zero unexpected paid dispatches or budget grants;
 all privacy, correlation, fallback and human-review assertions passed. No live
 paid API calls occurred.
 
-## Your one unfinished exercise
+## Completed two-request budget exercise
 
-Add `test_two_paid_requests_compete_for_final_ten_cents` to
-`tests/test_model_runtime.py`. It is intentionally not implemented or skipped.
-Use a temporary real SQLite ledger with total US$0.10 and two worker threads
-synchronized by a `threading.Barrier`. Inject a mock provider only. Make each
-request require US$0.08; use configured synthetic pricing and token/input bounds
-that produce that reservation, or an injected deterministic reservation amount
-at the router boundary while still exercising the real atomic ledger.
-Assert exactly one grant and one budget denial, only the winner reaches mock
-provider dispatch, reserved total never exceeds US$0.10 (capture before reconciling
-with a barrier/event), and zero real API calls. This exact two-request routed
-regression is left to you; the separate eight-worker ledger race is already tested.
+`test_two_paid_requests_compete_for_final_ten_cents` in
+`tests/test_model_runtime.py` now implements this regression. Two worker threads,
+separate routers and SQLite connections start together using a three-party Barrier.
+Both require exactly US$0.08 against the same temporary US$0.10 ledger. Explicit
+synthetic pricing makes the real router charge calculation .08; no provider price
+or real key is used.
+
+A mock provider blocks on an Event after the winning reservation is committed.
+The main test waits for both mock entry and the other worker's budget denial, then
+checks the ledger BEFORE releasing the winner: .08 reserved, .02 available, exactly
+one outstanding reservation, no overrun, and exactly one mock dispatch. Finally it
+releases the mock, checks one success and one denial, and verifies reconciliation
+cleared the outstanding reservation.
+
+SQLite BEGIN IMMEDIATE serializes the read/check/write reservation transaction.
+The loser sees the winner's .08 liability and cannot reserve another .08. Barriers
+create real concurrency; Events prevent early reconciliation from making funds
+available before the contention is observed. Which worker wins is intentionally
+unspecified. All provider work is mocked, with network/real SDK calls blocked by
+the test harness. No production routing or budget code changed.
+
+Run `.venv/bin/python -m pytest tests/test_model_runtime.py -q`.
 
 Interview questions:
 1. Why must a reservation commit before provider dispatch, and what happens when
