@@ -1,5 +1,67 @@
 # Sprint 12: retrieval relevance and grounding
 
+## Final strategy configuration
+
+**The default is now `baseline`.** Set `CLAIMS_RETRIEVAL_STRATEGY=experimental`
+only to opt into the Sprint 12 experiment; set `baseline` or leave the variable
+unset for the historical strategy. Values are case-sensitive and validated by
+`rag.relevance.RetrievalSettings`; unknown/empty values raise configuration errors,
+never silently select a strategy. Restart the local backend after changing its
+operator environment. The fixed MCP launcher forwards the validated strategy to
+its child, without forwarding API keys or paid-operation gates. Claim narratives
+and API request bodies cannot select a strategy.
+
+```sh
+# Default / explicitly restored historical path:
+export CLAIMS_RETRIEVAL_STRATEGY=baseline
+# Explicit research opt-in:
+export CLAIMS_RETRIEVAL_STRATEGY=experimental
+```
+
+The pre-Sprint-12 path used six fixed questions, one raw hybrid query per question,
+top-three results in existing RRF order, and an excerpt at the first wording cue.
+Sprint 12 added query variants, a larger candidate pool, heuristic reranking and
+subject-focused excerpt placement. Those changes displaced some relevant Chubb
+anchors despite gains on development cases. BM25, MiniLM and RRF themselves did
+not change. Baseline restores the former query/ranking/selection/excerpt behaviour
+where safe; experimental retains those new heuristics. Both paths reuse the same
+function and the same insurer/product/plan/edition resolver.
+
+Safety is shared: independent citation identity/hash/span verification is unchanged;
+explicitly unrelated passages are rejected; uncertain excerpts cannot produce
+findings, including through optional model proposals; all-uncertain evidence
+abstains; human review and no-decision remain mandatory. Baseline does not backfill
+rejected top-three passages from lower ranks, which preserves historical ordering
+instead of introducing another ranking policy. Safety checks may change individual
+passages or findings relative to the original unguarded implementation.
+
+### Final paired measurement
+
+The original 21 cases, labels and frozen split were rerun under both settings:
+
+| Split | Baseline | Experimental |
+| --- | --- | --- |
+| Development | 2/5 | 4/5 |
+| Held-out | 10/16 | 7/16 |
+| Overall | 12/21 | 11/21 |
+
+Thus the **historical anchor metric** is reproduced for the safe baseline. This is
+not a claim that every old citation or finding is identical: conservative relevance
+and abstention protections remain active. Baseline emitted270 verified citation
+instances and experimental296; both have zero abstentions among these21 cases and
+preserve human review/no decision. Independent synthetic uncertainty tests exercise
+abstention separately. Approximate warm-cache Policy latency was493ms baseline and
+618ms experimental, one trial per case with alternating strategy order. These
+local measurements are descriptive, not directly interchangeable with the earlier
+cold-initialization434/678ms figures or production latency.
+
+New paired outputs are in `evaluations/retrieval_quality/strategy_fix`, leaving all
+historical results and split files unchanged. Reproduce with
+`.venv/bin/python -m evaluations.retrieval_quality.strategy_fix.runner`.
+No held-out label, weight or query template was tuned for this fix.
+
+## Historical Sprint 12 experiment
+
 The original Policy Agent selected related source anchors in 12/21 assessed synthetic cases. The unchanged evaluator reproduces that result. This measures matching chunk IDs against related inspected anchors, not legal entailment, excerpt completeness or coverage accuracy. Baseline artifacts and corpus/model hashes are in `evaluations/retrieval_quality/before.json`; the pre-change analysis is `baseline_diagnostic.md`.
 
 Development diagnostics found rank-seven anchors excluded by top-three selection. A medical treatment case's labelled evacuation anchor was absent from the top ten; its original label already limits its relevance. Generic citation extraction selected the first wording cue and could omit the question subject. Available headings are incomplete, page/chunk boundaries can separate concepts, MiniLM input is truncated at 256 tokens, and citations are bounded to 280 original characters. The last three are known constraints, not measured causal failures under chunk-ID labels. No baseline loss was attributed to citation verification.

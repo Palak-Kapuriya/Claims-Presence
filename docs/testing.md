@@ -680,3 +680,31 @@ No production code, source labels or historical reports changed.
 Actual checks: exercise **1 passed in 2.46s**; full backend **595 passed in 93.35s**,
 zero failures/skips; frontend session tests **3 passed**; TypeScript and production
 build passed (32 modules). Whitespace checks passed. Paid API spending **US$0**.
+
+## Sprint 12 final safe-strategy configuration fix
+
+`CLAIMS_RETRIEVAL_STRATEGY` is validated and defaults to baseline. Experimental
+requires explicit opt-in. New tests cover default historical top-k ordering,
+explicit expansion, invalid/empty values, shared Policy/MCP use, validated child
+process environment, exact citation verification and policy identity rejection.
+Uncertain-evidence abstention and model-proposal rejection run under both settings.
+The completed genuine-PDS validity-versus-relevance exercise remains unchanged.
+
+Actual full backend result: **609 passed in 86.46s**, zero failures/skips, including
+all Policy and actual-MCP integration regressions. Frontend session suite **3 passed**;
+standalone TypeScript and production build passed (32 modules). Dependency and
+whitespace checks passed. New paired original21 results reproduce baseline12/21
+(development2/5, held-out10/16) versus experimental11/21 (4/5,7/16). All270 baseline
+and296 experimental citations verify; neither setting abstained on these21 cases.
+Approximate warm-cache mean Policy latency493ms versus618ms; no production latency
+guarantee or direct comparison with previous cold-inclusive timings is claimed.
+
+New outputs live under evaluations/retrieval_quality/strategy_fix. Historical
+results, labels, frozen split and baseline files remain unchanged. No weights or
+queries were tuned against held-out labels. Paid API spending remains **US$0**.
+
+Unified verification completed under **both** strategies: **69/69** each (4 full,
+65 component), no failures/skips, all **10 unchanged strict safety gates** pass.
+Baseline verifies693/693 citation instances; experimental648/648. Reports are
+strategy_fix/unified_baseline and unified_experimental; historical baseline files
+were not rewritten. Validation metadata is in strategy_fix/validation.json.

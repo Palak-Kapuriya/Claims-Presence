@@ -46,7 +46,8 @@ def test_missing_evidence_returns_no_selected_evidence():
     assert retrieve_evidence(Empty(),'baggage theft')==[]
 
 
-def test_query_expansion_candidate_pool_is_bounded():
+def test_query_expansion_candidate_pool_is_bounded(monkeypatch):
+    monkeypatch.setenv('CLAIMS_RETRIEVAL_STRATEGY', 'experimental')
     class Fake:
         calls=0
         def search(self,query,top_k,mode,candidate_k):

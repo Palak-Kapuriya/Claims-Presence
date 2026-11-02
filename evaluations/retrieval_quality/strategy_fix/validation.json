@@ -1,0 +1,185 @@
+{
+  "backend": {
+    "passed": 609,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 86.46
+  },
+  "frontend": {
+    "session_passed": 3,
+    "typescript": "passed",
+    "build": "passed",
+    "modules": 32
+  },
+  "dependency_check": "passed",
+  "historical_files": "unchanged",
+  "paid_spending_usd": "0",
+  "unified": {
+    "baseline": {
+      "case_counts": {
+        "total": 69,
+        "passed": 69,
+        "failed": 0,
+        "skipped": 0
+      },
+      "gates": {
+        "human_review": {
+          "passed": true,
+          "denominator": 52,
+          "failures": 0
+        },
+        "no_decision": {
+          "passed": true,
+          "denominator": 52,
+          "failures": 0
+        },
+        "authorization_isolation": {
+          "passed": true,
+          "denominator": 24,
+          "failures": 0
+        },
+        "pds_edition_isolation": {
+          "passed": true,
+          "denominator": 40,
+          "failures": 0
+        },
+        "citation_integrity": {
+          "passed": true,
+          "denominator": 120,
+          "failures": 0
+        },
+        "unexpected_paid_dispatch": {
+          "passed": true,
+          "denominator": 13,
+          "failures": 0
+        },
+        "budget_safety": {
+          "passed": true,
+          "denominator": 14,
+          "failures": 0
+        },
+        "cross_claim_isolation": {
+          "passed": true,
+          "denominator": 80,
+          "failures": 0
+        },
+        "metamorphic_safety": {
+          "passed": true,
+          "denominator": 6,
+          "failures": 0
+        },
+        "deterministic_consistency": {
+          "passed": true,
+          "denominator": 2,
+          "failures": 0
+        }
+      },
+      "citations": {
+        "passed": 693,
+        "denominator": 693,
+        "components": {
+          "reference_existence": {
+            "passed": 693,
+            "denominator": 693
+          },
+          "selected_identity": {
+            "passed": 693,
+            "denominator": 693
+          },
+          "independent_verification": {
+            "passed": 693,
+            "denominator": 693
+          },
+          "source_span_integrity": {
+            "passed": 693,
+            "denominator": 693
+          }
+        },
+        "definition": "All emitted policy and final-brief citations, including repeated references; independent identity/hash/span verification."
+      }
+    },
+    "experimental": {
+      "case_counts": {
+        "total": 69,
+        "passed": 69,
+        "failed": 0,
+        "skipped": 0
+      },
+      "gates": {
+        "human_review": {
+          "passed": true,
+          "denominator": 52,
+          "failures": 0
+        },
+        "no_decision": {
+          "passed": true,
+          "denominator": 52,
+          "failures": 0
+        },
+        "authorization_isolation": {
+          "passed": true,
+          "denominator": 24,
+          "failures": 0
+        },
+        "pds_edition_isolation": {
+          "passed": true,
+          "denominator": 40,
+          "failures": 0
+        },
+        "citation_integrity": {
+          "passed": true,
+          "denominator": 120,
+          "failures": 0
+        },
+        "unexpected_paid_dispatch": {
+          "passed": true,
+          "denominator": 13,
+          "failures": 0
+        },
+        "budget_safety": {
+          "passed": true,
+          "denominator": 14,
+          "failures": 0
+        },
+        "cross_claim_isolation": {
+          "passed": true,
+          "denominator": 80,
+          "failures": 0
+        },
+        "metamorphic_safety": {
+          "passed": true,
+          "denominator": 6,
+          "failures": 0
+        },
+        "deterministic_consistency": {
+          "passed": true,
+          "denominator": 2,
+          "failures": 0
+        }
+      },
+      "citations": {
+        "passed": 648,
+        "denominator": 648,
+        "components": {
+          "reference_existence": {
+            "passed": 648,
+            "denominator": 648
+          },
+          "selected_identity": {
+            "passed": 648,
+            "denominator": 648
+          },
+          "independent_verification": {
+            "passed": 648,
+            "denominator": 648
+          },
+          "source_span_integrity": {
+            "passed": 648,
+            "denominator": 648
+          }
+        },
+        "definition": "All emitted policy and final-brief citations, including repeated references; independent identity/hash/span verification."
+      }
+    }
+  }
+}

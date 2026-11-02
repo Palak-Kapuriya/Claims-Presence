@@ -1,0 +1,739 @@
+{
+  "configuration": {
+    "default": "baseline",
+    "environment": "CLAIMS_RETRIEVAL_STRATEGY",
+    "top_k": 3,
+    "candidate_k": 30,
+    "offline": true
+  },
+  "dataset_hash": "a575beb3a7678802317831e9f907cf5ffc31d8a86e7a6ea36d8f9efb7349af6b",
+  "split_hash": "603bd3d501a8bf6cc019c50252b5c8058f9a8ccb93927db701ba518e6158969a",
+  "corpus": [
+    {
+      "pds_id": "allianz-au-travel",
+      "edition": "prepared-2025-12-19-pol849-imp3748",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/index.json": "d7913c5977f654b2db6caaaa182237f04b8c693e90b883e8201981f444845df3",
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/embeddings.json": "309df2c08ca8a4d5fa7a20d2c0c86e39fe0ec22cd0993ead88260cf93373972d",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "chubb-au-single-trip",
+      "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/index.json": "5796feef9f303c3b0a9fa73ef8a4757e0facbb7db409de966ef279d3966fe775",
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/embeddings.json": "a0cb146dc5681e646b0e1b884a0276d2667f3544bd96968a97086dfad7064108",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "covermore-au-travel",
+      "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/index.json": "76d01d10c46b86c59aab40dc3ed5ba44c9e8440b72f923ea57dadefb75e0b25c",
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/embeddings.json": "55566a1678154d99da574c57d9989018c8a0f0e4c42a4aa9d341e9a734888084",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "user_upload",
+      "remote_bytes_verified": false
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2026-07-20-imp3833",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/index.json": "87d39c3d7f6e2c417e149aaec39713709c080b820a56652a6d36a278d46e47c0",
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/embeddings.json": "5fb8466ed8b80f718d21a5f751b9d6ae676c93f46d3510d0b3b7fa8acb84e1c8",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/index.json": "94cdfd411da3ad91a4778e7664e3aaa1f79a7a712c7bb01188b5ad4e227ac012",
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/embeddings.json": "7409f3812a2d6966e670d0e29cb9d52ac931ccfdd1240828019027ffd638be96",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-domestic",
+      "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/index.json": "70e5bff38cf7e8db1cbeae56d2e13ee05321fadcae034f0e3f6a527467137344",
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/embeddings.json": "ea7ea58115775c04d180444cdee8dd1846af83123d9f4a1817eff50753eac6b6",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    }
+  ],
+  "historical": {
+    "overall": "12/21",
+    "development": "2/5",
+    "held_out": "10/16"
+  },
+  "metrics": {
+    "baseline": {
+      "development": {
+        "cases": 5,
+        "anchor_hits": 2,
+        "citation_instances": 69,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 5
+        },
+        "mean_policy_latency_ms": 485.73881199990865,
+        "human_review_and_no_decision": true
+      },
+      "held_out": {
+        "cases": 16,
+        "anchor_hits": 10,
+        "citation_instances": 201,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 16
+        },
+        "mean_policy_latency_ms": 494.7625661880011,
+        "human_review_and_no_decision": true
+      },
+      "all": {
+        "cases": 21,
+        "anchor_hits": 12,
+        "citation_instances": 270,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 21
+        },
+        "mean_policy_latency_ms": 492.6140532860743,
+        "human_review_and_no_decision": true
+      }
+    },
+    "experimental": {
+      "development": {
+        "cases": 5,
+        "anchor_hits": 4,
+        "citation_instances": 73,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 5
+        },
+        "mean_policy_latency_ms": 613.9026597986231,
+        "human_review_and_no_decision": true
+      },
+      "held_out": {
+        "cases": 16,
+        "anchor_hits": 7,
+        "citation_instances": 223,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 16
+        },
+        "mean_policy_latency_ms": 619.1654766871579,
+        "human_review_and_no_decision": true
+      },
+      "all": {
+        "cases": 21,
+        "anchor_hits": 11,
+        "citation_instances": 296,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "statuses": {
+          "completed": 21
+        },
+        "mean_policy_latency_ms": 617.9124250470306,
+        "human_review_and_no_decision": true
+      }
+    }
+  },
+  "cases": {
+    "baseline": [
+      {
+        "id": "SYN-allianz-lost_baggage",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 13,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 642.052249997505
+      },
+      {
+        "id": "SYN-allianz-stolen_baggage",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 13,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 717.2911610105075
+      },
+      {
+        "id": "SYN-allianz-cancellation",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 15,
+        "findings": 8,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 567.1463750040857
+      },
+      {
+        "id": "SYN-allianz-delay",
+        "brand": "allianz",
+        "split": "development",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 13,
+        "findings": 8,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 696.7468849907164
+      },
+      {
+        "id": "SYN-allianz-medical",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 635.8884029905312
+      },
+      {
+        "id": "SYN-chubb-lost_baggage",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 13,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 441.75822399847675
+      },
+      {
+        "id": "SYN-chubb-stolen_baggage",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 13,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 555.4824010032462
+      },
+      {
+        "id": "SYN-chubb-cancellation",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 11,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 449.2686500016134
+      },
+      {
+        "id": "SYN-chubb-delay",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 11,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 508.21646201075055
+      },
+      {
+        "id": "SYN-chubb-medical",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 13,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 406.8565039924579
+      },
+      {
+        "id": "SYN-nib-lost_baggage",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 320.0694429979194
+      },
+      {
+        "id": "SYN-nib-stolen_baggage",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 341.4991229947191
+      },
+      {
+        "id": "SYN-nib-cancellation",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 14,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 472.3230729869101
+      },
+      {
+        "id": "SYN-nib-delay",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 10,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 298.5499000060372
+      },
+      {
+        "id": "SYN-nib-medical",
+        "brand": "nib",
+        "split": "development",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 12,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 337.5048309972044
+      },
+      {
+        "id": "SYN-covermore-lost_baggage",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 16,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 460.96291800495237
+      },
+      {
+        "id": "SYN-covermore-stolen_baggage",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 16,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 475.2059040038148
+      },
+      {
+        "id": "SYN-covermore-cancellation",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 12,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 458.2735220028553
+      },
+      {
+        "id": "SYN-covermore-delay",
+        "brand": "covermore",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 474.8151000094367
+      },
+      {
+        "id": "SYN-covermore-medical",
+        "brand": "covermore",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 629.3917970033363
+      },
+      {
+        "id": "SYN-relevant-exclusions",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 13,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 455.59219300048426
+      }
+    ],
+    "experimental": [
+      {
+        "id": "SYN-allianz-lost_baggage",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 669.9040730018169
+      },
+      {
+        "id": "SYN-allianz-stolen_baggage",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 931.5605799929472
+      },
+      {
+        "id": "SYN-allianz-cancellation",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 726.460246994975
+      },
+      {
+        "id": "SYN-allianz-delay",
+        "brand": "allianz",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 18,
+        "findings": 14,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 739.0848109935177
+      },
+      {
+        "id": "SYN-allianz-medical",
+        "brand": "allianz",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 16,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 795.2695459971437
+      },
+      {
+        "id": "SYN-chubb-lost_baggage",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 12,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 564.9247330002254
+      },
+      {
+        "id": "SYN-chubb-stolen_baggage",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 12,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 599.8956120020011
+      },
+      {
+        "id": "SYN-chubb-cancellation",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 747.0759360003285
+      },
+      {
+        "id": "SYN-chubb-delay",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 14,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 585.7773410098162
+      },
+      {
+        "id": "SYN-chubb-medical",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 15,
+        "findings": 14,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 633.383338994463
+      },
+      {
+        "id": "SYN-nib-lost_baggage",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 16,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 479.39461399801075
+      },
+      {
+        "id": "SYN-nib-stolen_baggage",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 16,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 462.29277399834245
+      },
+      {
+        "id": "SYN-nib-cancellation",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 15,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 418.48525901150424
+      },
+      {
+        "id": "SYN-nib-delay",
+        "brand": "nib",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 14,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 381.4696829940658
+      },
+      {
+        "id": "SYN-nib-medical",
+        "brand": "nib",
+        "split": "development",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 16,
+        "findings": 13,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 444.8914539971156
+      },
+      {
+        "id": "SYN-covermore-lost_baggage",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 661.9939950032858
+      },
+      {
+        "id": "SYN-covermore-stolen_baggage",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 633.1094289926114
+      },
+      {
+        "id": "SYN-covermore-cancellation",
+        "brand": "covermore",
+        "split": "development",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 15,
+        "findings": 12,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 590.4336100065848
+      },
+      {
+        "id": "SYN-covermore-delay",
+        "brand": "covermore",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 13,
+        "findings": 10,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 746.5346300014062
+      },
+      {
+        "id": "SYN-covermore-medical",
+        "brand": "covermore",
+        "split": "held_out",
+        "anchor_selected": false,
+        "status": "completed",
+        "citations": 12,
+        "findings": 9,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 663.6282440013019
+      },
+      {
+        "id": "SYN-relevant-exclusions",
+        "brand": "chubb",
+        "split": "held_out",
+        "anchor_selected": true,
+        "status": "completed",
+        "citations": 12,
+        "findings": 11,
+        "citations_valid": true,
+        "human_review_required": true,
+        "decision": "not_made",
+        "latency_ms": 500.5910159961786
+      }
+    ]
+  },
+  "paid_api_spending_usd": "0",
+  "limits": [
+    "Same original21cases/unchanged chunk-ID anchor definition and split; not semantic relevance.",
+    "Baseline preserves original rank/top-k/excerpt placement but retains unrelated/uncertain evidence guards.",
+    "Caches warmed before timing; alternating strategy order, one trial per case. Descriptive CPU timing, not production benchmark.",
+    "No held-out tuning; old historical reports and baselines remain unchanged."
+  ]
+}

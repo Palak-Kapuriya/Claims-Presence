@@ -306,7 +306,9 @@ def test_default_api_missing_selection_is_visible_abstention():
     assert result['policy_analysis']['error_codes']==['policy_selection_missing']
 
 
-def test_sprint12_only_uncertain_evidence_abstains(context):
+@pytest.mark.parametrize('strategy', ['baseline', 'experimental'])
+def test_sprint12_only_uncertain_evidence_abstains(context, monkeypatch, strategy):
+    monkeypatch.setenv('CLAIMS_RETRIEVAL_STRATEGY', strategy)
     """Synthetic source fixture; deliberately not the learner's real-PDS exercise."""
     from claims_triage.policy.engine import collect_evidence
     def uncertain(state,selected,top_k,candidate_k):
@@ -320,7 +322,9 @@ def test_sprint12_only_uncertain_evidence_abstains(context):
     assert report.requires_human_review and report.decision=='not_made'
 
 
-def test_uncertain_reference_cannot_be_promoted_by_model_proposal(context):
+@pytest.mark.parametrize('strategy', ['baseline', 'experimental'])
+def test_uncertain_reference_cannot_be_promoted_by_model_proposal(context, monkeypatch, strategy):
+    monkeypatch.setenv('CLAIMS_RETRIEVAL_STRATEGY', strategy)
     from claims_triage.policy.engine import AnalysisState, verify_findings
     c = claim()
     report = context[2].run(c, document_agent(c))

@@ -336,3 +336,14 @@ Unknown wording remains uncertain, all-uncertain evidence abstains, and model
 proposals cannot promote uncertain references. Briefs preserve Policy uncertainty
 and follow-up gaps. The fixed experiment regressed on held-out anchors; see
 [retrieval_quality.md](retrieval_quality.md). No new cross-encoder or paid call.
+
+## Sprint 12 final strategy setting
+
+`rag.relevance.RetrievalSettings` validates operator-only
+`CLAIMS_RETRIEVAL_STRATEGY`: baseline by default, experimental by explicit opt-in.
+Policy and MCP use the shared retrieve_evidence function; the fixed stdio launcher
+forwards only the validated setting. Baseline uses original hybrid top-k order and
+first-cue excerpts; experimental uses bounded variants/reranking/subject excerpts.
+Both retain irrelevant-evidence rejection, uncertainty abstention, independent
+citation checks and exact policy identity isolation. Historical anchor performance
+was reverified12/21 baseline versus11/21 experimental. See retrieval_quality.md.

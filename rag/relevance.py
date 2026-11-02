@@ -4,8 +4,21 @@ No evaluation files, source IDs or insurer-specific coverage rules are used here
 Unknown wording is retained as uncertain; explicit subject mismatch is rejected.
 """
 import re
+import os
 from time import perf_counter
+from typing import Literal
+from pydantic import BaseModel, ConfigDict
 from rag.retrieval import tokens
+
+
+class RetrievalSettings(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    strategy: Literal['baseline', 'experimental'] = 'baseline'
+
+
+def retrieval_settings():
+    """Operator configuration only; invalid values fail rather than select a fallback."""
+    return RetrievalSettings(strategy=os.getenv('CLAIMS_RETRIEVAL_STRATEGY', 'baseline'))
 
 CONCEPTS = {
     'baggage': r'baggage|luggage|suitcase|personal (?:effects|belongings)',
@@ -81,12 +94,24 @@ def retrieve_evidence(selected, query, top_k=3, candidate_k=30, diagnostics=None
     validate_query(query, candidate_k)
     if not 1 <= top_k <= candidate_k <= 30:
         raise ValueError("Evidence retrieval requires 1 <= top_k <= candidate_k <= 30")
+    settings = retrieval_settings()
     start=perf_counter();pool={}
-    for variant in query_variants(query):
-        for row in selected.search(variant,top_k=candidate_k,mode='hybrid',candidate_k=candidate_k):
+    variants = query_variants(query) if settings.strategy == 'experimental' else [query]
+    for variant in variants:
+        depth = candidate_k if settings.strategy == 'experimental' else top_k
+        for row in selected.search(variant,top_k=depth,mode='hybrid',candidate_k=candidate_k):
             pool.setdefault(row['chunk_id'],row)
     retrieved=perf_counter()
-    rows=rank_candidates(query,list(pool.values()),top_k)
+    if settings.strategy == 'experimental':
+        rows=rank_candidates(query,list(pool.values()),top_k)
+    else:
+        # Preserve historical top-k order; do not backfill rejected passages from
+        # lower ranks. Source validity and conservative relevance remain independent.
+        rows=[]
+        for row in pool.values():
+            relevance=assessment(query,row['text'],row.get('section'))
+            if relevance['status'] != 'rejected':
+                rows.append({**row,'relevance':relevance})
     if diagnostics is not None:
         diagnostics.update(candidate_count=len(pool), selected_count=len(rows), retrieval_ms=(retrieved-start)*1000, reranking_ms=(perf_counter()-retrieved)*1000, gate_counts={status:sum(assessment(query,r["text"],r.get("section"))["status"]==status for r in pool.values()) for status in ["partial","uncertain","rejected"]})
     return rows

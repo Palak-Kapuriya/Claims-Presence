@@ -104,3 +104,12 @@ The genuine-PDS validity-versus-relevance exercise is completed in
 tests/test_retrieval_relevance_exercise.py; preserve its real verifier, relevance
 rejection and PolicyWorkflow abstention assertions.
 Do not start Sprint 13. Paid API spending remains US$0.
+
+Sprint 12 final fix: CLAIMS_RETRIEVAL_STRATEGY defaults to baseline; experimental
+is explicit opt-in. Preserve strict validation (unknown values fail), shared Policy
+and MCP selection and validated subprocess environment forwarding. Baseline keeps
+historical top-k/rank/excerpt behaviour where safe without removing relevance,
+uncertainty, citation or no-decision safeguards. Do not backfill rejected baseline
+top-k results or tune against held-out labels. Newpaired results12/21 vs11/21
+live under evaluations/retrieval_quality/strategy_fix; oldreports/labels/split and
+completed learning exercises remain unchanged. Do not start Sprint 13.

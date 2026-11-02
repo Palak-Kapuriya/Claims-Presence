@@ -130,7 +130,10 @@ class ToolGateway:
 @asynccontextmanager
 async def local_gateway():
     # No inherited API keys, proxy credentials, provider gates or claim-controlled paths.
+    from rag.relevance import retrieval_settings
+    strategy = retrieval_settings().strategy
     env = {'PATH':os.defpath,'PYTHONPATH':str(ROOT/'backend/src')+os.pathsep+str(ROOT),
+           'CLAIMS_RETRIEVAL_STRATEGY':strategy,
            'PYTHONUNBUFFERED':'1','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1',
            'POLICY_ANALYSIS_MODE':'deterministic','POLICY_ENABLE_LIVE_ANALYSIS':'false',
            'CLAIMS_ENABLE_LIVE_EXTRACTION':'false'}

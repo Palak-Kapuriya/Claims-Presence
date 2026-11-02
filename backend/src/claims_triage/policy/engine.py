@@ -96,7 +96,8 @@ def evidence_from_row(row: dict, selected, question: str | None = None) -> Polic
     pattern = '|'.join(PATTERNS.values())
     match = re.search(pattern, text, re.I)
     point = match.start() if match else 0
-    if question:
+    from rag.relevance import retrieval_settings
+    if question and retrieval_settings().strategy == 'experimental':
         from rag.relevance import concepts, CONCEPTS
         subject_matches = [m for name in concepts(question) for m in re.finditer(CONCEPTS[name], text, re.I)]
         if subject_matches: point = min(m.start() for m in subject_matches)
@@ -172,6 +173,8 @@ def verify_findings(proposals: Proposals, state: AnalysisState, selected) -> lis
 class PolicyWorkflow:
     def __init__(self, *, resolver: Callable = resolve_policy, factory: Callable = open_selected,
                  analyzer=None, top_k=3, candidate_k=30, collector=collect_evidence):
+        from rag.relevance import retrieval_settings
+        retrieval_settings()  # Fail configuration validation before running a specialist.
         if not 1 <= top_k <= candidate_k <= 30:
             raise ValueError('Policy retrieval requires 1 <= top_k <= candidate_k <= 30')
         self.resolver, self.factory, self.analyzer = resolver, factory, analyzer

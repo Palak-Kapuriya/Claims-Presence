@@ -247,6 +247,11 @@ See [evaluation design, boundaries, limits and unfinished exercise](docs/evaluat
 
 ## Sprint 12: experimental relevance selection
 
+Current default: `CLAIMS_RETRIEVAL_STRATEGY=baseline`. The experimental selector
+requires explicit `experimental` opt-in. Both preserve independent citation and
+relevance safeguards. The final paired rerun reproduces12/21 baseline versus11/21
+experimental; see the configuration section in docs/retrieval_quality.md.
+
 Policy and MCP policy lookup now share bounded deterministic query variants,
 section/subject/cue reranking and a conservative relevance gate, with independent
 source verification unchanged. This experiment **regressed on held-out cases**:
