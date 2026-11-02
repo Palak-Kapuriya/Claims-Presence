@@ -1,6 +1,4 @@
-"""Sprint 8 deterministic synthesis and local demonstration security regressions.
-The exact two-prior-baggage-claims priority regression is intentionally a learner exercise.
-"""
+"""Sprint 8 synthesis, priority and local demonstration security regressions."""
 import json
 from pathlib import Path
 import pytest
@@ -34,9 +32,50 @@ def test_priority_precedence_and_no_numeric_score():
     assert 'fraud_score' not in b.model_dump() and 'payout' not in b.model_dump()
 
 def test_history_context_is_not_a_priority_rule():
-    # General taxonomy check; deliberately does not implement the learner's two-baggage case.
+    # General taxonomy check, complemented by the concrete two-baggage regression.
     b=scenario({'id':'rules'})
     assert all('HISTORY' not in rule for rule in b.priority_rule_ids)
+
+
+def test_two_prior_baggage_claims_alone_do_not_raise_highest_priority():
+    import base64
+    from claims_triage.schemas import Claim, AgentResult, AgentName
+    from claims_triage.agents.specialists import document_agent, risk_agent
+    from claims_triage.agents.intelligence import analyze_history
+    from claims_triage.agents.review import synthesize
+
+    history_cases = json.loads((Path(__file__).parents[1] /
+                               'evaluations/history_risk/cases.json').read_text())
+    raw = next(c['history'] for c in history_cases if c['id'] == 'repeated-category')
+    assert len(raw['records']) == 2
+    assert len({r['incident_type'] for r in raw['records']}) == 1
+    assert all('baggage' in r['incident_type'] for r in raw['records'])
+    documents = []
+    for kind in ['claim_form', 'invoice', 'police_report']:
+        content = f'Document type: {kind}\nIncident date: 2026-10-10\nAmount AUD: 100.00\n'
+        documents.append(dict(document_id='SYN-' + kind, kind=kind, description='Synthetic',
+                              content_base64=base64.b64encode(content.encode()).decode()))
+    claim = Claim(claim_id='SYN-REPEAT-PRIORITY', insurance_type='travel', state='NSW',
+                  incident_description='Synthetic stolen baggage incident.',
+                  claimed_amount_aud=100, synthetic_customer_id='SYN-CUST-001',
+                  documents=documents)
+    document = document_agent(claim)
+    history = AgentResult(agent=AgentName.HISTORY, status='completed', summary='Synthetic',
+                          history_analysis=analyze_history(claim, raw))
+    policy = AgentResult(agent=AgentName.POLICY, status='not_configured',
+                         summary='No policy selected in this isolated rule test.')
+    risk = risk_agent(claim, document, history)
+    assert not any(s.category in {'inconsistency', 'evidence_integrity'}
+                   for s in risk.risk_analysis.signals)
+    hashes = [d.sha256 for d in document.document_evidence]
+    assert len(set(hashes)) == len(hashes)
+    brief = synthesize(claim, dict(document=document, policy=policy, history=history, risk=risk))
+    assert any(s.code == 'HISTORY_REPEATED_TYPE' for s in brief.review_signals)
+    assert brief.contradictions == []
+    assert brief.review_priority != 'priority'
+    assert not any(rule.startswith('TRIAGE-P') for rule in brief.priority_rule_ids)
+    assert brief.human_review_required is True
+    assert brief.decision == 'not_made'
 
 
 def test_workflow_transitions_isolation_and_immutable_evidence():

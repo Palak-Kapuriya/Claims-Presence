@@ -40,6 +40,6 @@ neutral bounded questions, decision=not_made and human_review_required=true.
 Review progress lives separately in review_workflow.py: bounded process-local demo
 storage, disabled by default, actual loopback peers only, no production auth,
 no public unauthenticated writes, no policy identity or insurance decision edits.
-Do not implement the learner's exact two-prior-baggage-claims priority regression
-exercise without a separate request. Preserve the existing Sprint 7 regression.
+The two-prior-baggage-claims priority regression is completed; preserve its
+neutral historical context, non-priority and human-review assertions. Preserve the existing Sprint 7 regression.
 Do not start Sprint 9. See docs/triage_review.md.

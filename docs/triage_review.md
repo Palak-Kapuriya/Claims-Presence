@@ -63,9 +63,25 @@ Run `.venv/bin/python -m evaluations.triage_review.runner`. The committed 27 syn
 
 Limitations: deterministic question templates are coarse; date/amount extraction and existing risk rules define the available conflicts; summaries deliberately omit narratives and item details; bounded questions can omit less urgent gaps; local state has no audit durability, concurrency revision token, authentication or shared storage. Notes are unverified human annotations. This is travel-only synthetic decision support, not production claims processing.
 
-## Unfinished learner exercise
+## Completed repeated-baggage priority exercise
 
-Add a test to `tests/test_triage_review.py` using two previous synthetic baggage claims, with no conflicting dates, duplicate documents or material contradiction. Build the History and Risk results and synthesize the brief. Assert the repeated-incident signal remains visible, the highest priority is not assigned solely for repetition, `human_review_required is True` and `decision == "not_made"`. That exact regression test is intentionally **not implemented**. Existing Sprint 7 neutral-language tests remain unchanged. The evaluation does not assert a priority outcome for that learner case.
+`test_two_prior_baggage_claims_alone_do_not_raise_highest_priority` in
+`tests/test_triage_review.py` uses two same-category synthetic baggage records,
+runs actual History aggregation, Document extraction, Risk analysis and Triage
+synthesis, and verifies the repeated signal survives in the brief. Three distinct
+synthetic documents have matching incident dates and amounts; the test checks no
+duplicate content hashes, inconsistency signals or material contradictions exist.
+
+The brief must not have `priority` or a TRIAGE-P rule, and must retain mandatory
+human review and decision=not_made. This isolated rule test leaves policy selection
+unconfigured: attention can therefore reflect missing policy analysis, but history
+repetition cannot produce highest priority. The regression tests prioritisation,
+not MCP transport (covered separately) or legal applicability.
+
+Repeated category is historical context, not a material contradiction. A reviewer
+should verify separate trips and supporting evidence without prejudging the person.
+No production priority rules changed. Run
+`.venv/bin/python -m pytest tests/test_triage_review.py -q`.
 
 Interview questions:
 
@@ -78,4 +94,4 @@ passed. All 27 synthetic cases passed schema, evidence-reference integrity,
 question-category relevance, history-state propagation, neutral-output, bounded
 unique-question and safety checks. Priority labels passed 26/26 assessed cases;
 the repeated-medical-context case tests visibility and safety without asserting
-priority. This does not implement the exact two-prior-baggage-claims learner test.
+priority. The exact two-prior-baggage-claims regression is now completed as documented above.

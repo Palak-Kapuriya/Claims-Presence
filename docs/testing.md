@@ -484,8 +484,8 @@ check schema, source references/citations, priority precedence, failure/unknown
 propagation, neutral questions, bounded output, note/reference validation, state
 transitions, eviction, restart and default-disabled/nonlocal/cross-site API guards.
 Tests use injected synthetic retrieval/extraction and make no paid API calls.
-The exact repeated-two-baggage-claims highest-priority regression remains an
-unfinished learner exercise, documented in [triage review](triage_review.md).
+The repeated-two-baggage-claims priority regression is completed and documented
+in [triage review](triage_review.md).
 Synthetic evaluation performance is not real-world insurance accuracy.
 
 Sprint 8 final validation: **388 backend tests passed** (18.73 seconds); frontend
@@ -493,4 +493,16 @@ Sprint 8 final validation: **388 backend tests passed** (18.73 seconds); fronten
 all 27 schema, reference-integrity, question-category, availability, neutral-output,
 bounded-question and safety checks. Priority labels were assessed in 26 scenarios,
 with **26/26** correct; the repeated-context scenario deliberately has no expected
-priority label so the learner's priority regression remains unfinished.
+priority label; the separate learner regression is now completed below.
+
+## Completed Sprint 8 repeated-baggage priority exercise
+
+`test_two_prior_baggage_claims_alone_do_not_raise_highest_priority` runs two
+synthetic historical baggage records through History, Document, Risk and Triage.
+It verifies repeated context stays visible, submitted content is unique, material
+contradictions are absent, no highest-priority rule is assigned, and human-review
+and no-decision invariants remain. No production logic changed.
+
+Actual checks: Triage suite **52 passed in 1.88s**; full backend suite **389 passed
+in 20.52s**, zero failures/skips; TypeScript and frontend production build passed
+(29 modules). Whitespace checks passed. Paid API spending remains **US$0**.
