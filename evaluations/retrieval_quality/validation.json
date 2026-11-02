@@ -1,0 +1,27 @@
+{
+  "backend": {
+    "command": ".venv/bin/python -m pytest tests -q",
+    "passed": 594,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 93.37
+  },
+  "frontend": {
+    "session_tests_passed": 3,
+    "typescript": "passed",
+    "production_build": "passed",
+    "modules": 32
+  },
+  "unified": {
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0,
+    "strict_gates_passed": 10,
+    "citation_instances_verified": 648
+  },
+  "dependency_check": "passed",
+  "whitespace_check": "passed",
+  "historical_tracked_files": "unchanged against starting HEAD",
+  "api_spending_usd": "0",
+  "note": "No historical baseline regenerated; original21 anchor selection regressed12to11. Experimental quality result, not demonstrated improvement."
+}

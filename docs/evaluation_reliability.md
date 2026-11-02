@@ -103,3 +103,20 @@ Interview questions:
 1. How would you distinguish a deterministic contract benchmark from independently labelled real-world outcome evaluation, and prevent benchmark contamination?
 2. How can a citation be cryptographically/source-span valid yet irrelevant, and what labels would permit precision/recall estimates?
 3. Which outputs should remain invariant under document reordering, and which transformations legitimately change priority or reviewer questions?
+
+## Sprint 12 paired quality experiment
+
+Historical Sprint 5 and Sprint 11 artifacts remain unchanged. The new
+`evaluations/retrieval_quality` directory records unchanged before measurements,
+a fixed grouped development/held-out split, per-question candidate diagnostics
+and after metrics. Original21 selection is directly comparable: 12→11 anchors,
+including development2/5→4/5 and held-out10/16→7/16. This is a negative held-out
+result, retained without tuning labels or weights. Six-edition raw hybrid search
+remains the separate control (62 queries).
+
+Sprint 12 runs the unchanged unified strict safety gates with a separate output
+and no historical baseline update. Citation-set differences are expected quality
+changes, not permission to erase historical comparisons. Question-probe recall
+reuses case-level anchors across six questions and is not independent semantic
+relevance. Two inspected passage labels cannot estimate population precision.
+See [retrieval quality](retrieval_quality.md) for exact metrics and limitations.

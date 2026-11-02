@@ -638,3 +638,31 @@ Actual results: new exercise **1 passed in 15.60s**; full backend **584 passed i
 75.23s**, zero failures/skips; frontend session tests **3 passed**; TypeScript and
 production build passed (32 modules). Whitespace checks passed. Paid API spending
 remains **US$0**.
+
+## Sprint 12 relevance selection
+
+Actual final backend suite: **594 passed in 93.37s**, zero failures/skips.
+Frontend session tests **3 passed**, standalone TypeScript and production build
+passed (32 modules). Dependency and whitespace checks passed. Unified evaluation
+**69/69** (4 full/65 component), all **10 unchanged strict gates** pass, with
+**648/648** emitted citation instances verified. Historical benchmark, registry
+and corpus-manifest tracked files are unchanged; no old baseline was regenerated.
+
+New synthetic tests cover explicit subject mismatch, paraphrase retention, unknown
+wording uncertainty, bounded query expansion, stable ranking/deduplication,
+complementary condition/exclusion passages, missing evidence, all-uncertain
+abstention, and rejection of uncertain references proposed by a model. Existing
+MCP, auth, model/budget, graph and no-decision regressions remain passing.
+The genuine-PDS valid-but-irrelevant combined exercise remains intentionally
+unimplemented, as requested; general heuristic tests use synthetic text.
+
+The unchanged original Policy metric reproduced **12/21** before changes; the
+paired after result is **11/21**, including development2/5→4/5 and held-out
+10/16→7/16. No labels or fixed weights were retuned after held-out evaluation.
+Question-probe metrics have126 reused case-anchor/question pairs, not independently
+labelled question relevance. Raw six-edition hybrid control remains62queries,
+Recall@5 .8064516129/MRR@5 .5680107527. Full after Policy evaluator reports
+284findings/34cases with all citation/identity/review/expected-behaviour invariants
+passing. Latency comparisons are descriptive cached local CPU timings, not
+controlled production latency benchmarks. Paid API spending remains **US$0**.
+See evaluations/retrieval_quality/validation.json and docs/retrieval_quality.md.

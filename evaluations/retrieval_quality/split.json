@@ -1,0 +1,29 @@
+{
+  "method": "SHA256(case ID) first byte parity; frozen before runtime changes; grouping by brand/event prevents duplicate incident leakage",
+  "dataset_sha256": "40803b2de97ee1ae2a69ca894eb531507ef91a7b28c406aad06ff8c194ad340d",
+  "development": [
+    "SYN-allianz-delay",
+    "SYN-nib-medical",
+    "SYN-covermore-lost_baggage",
+    "SYN-covermore-stolen_baggage",
+    "SYN-covermore-cancellation"
+  ],
+  "held_out": [
+    "SYN-allianz-lost_baggage",
+    "SYN-allianz-stolen_baggage",
+    "SYN-allianz-cancellation",
+    "SYN-allianz-medical",
+    "SYN-chubb-lost_baggage",
+    "SYN-chubb-stolen_baggage",
+    "SYN-chubb-cancellation",
+    "SYN-chubb-delay",
+    "SYN-chubb-medical",
+    "SYN-nib-lost_baggage",
+    "SYN-nib-stolen_baggage",
+    "SYN-nib-cancellation",
+    "SYN-nib-delay",
+    "SYN-covermore-delay",
+    "SYN-covermore-medical",
+    "SYN-relevant-exclusions"
+  ]
+}

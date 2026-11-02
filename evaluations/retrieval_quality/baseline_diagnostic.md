@@ -1,0 +1,9 @@
+# Frozen baseline diagnostic before runtime changes
+
+Expected HEAD fc395f95299baceb9382b775f2d226025c302382 confirmed. Historical Policy evaluation reproduced 12/21 (57.14%), 327 mechanically verified findings, 34 cases, zero paid calls. Sprint 11 six-edition 62-query retrieval reproduced Recall@5 0.8064516129 / MRR@5 0.5680107527. Original historical reports remain unchanged; output redirected to .cache/evaluation/historical.
+
+Split was frozen before runtime edits, grouped by insurer/event (loss/theft baggage grouped), development 5 / held-out 16. Only development diagnostics inspected before choosing fixed heuristic weights.
+
+Development: 2/5 selected related anchors. Two failures have anchor rank 7 in a question's top ten, excluded by top-three selection; nib medical's related evacuation anchor is absent from top ten, and its relationship to treatment is explicitly limited by the original label. No observed citation-verification losses. No evidence of edition mismatch. Generic first wording-cue extraction can move the 280-character excerpt away from the query subject, although the historical metric scores chunk IDs rather than excerpt overlap. Heading recognition is edition-specific and incomplete; preserve available section/page/span metadata without reconstructing text or changing canonical bytes. MiniLM truncates at 256 tokens and excerpts at 280 characters; these are limitations, not measured causal losses under chunk-ID labels.
+
+Intervention: bounded second controlled query, up to 30 candidates per query / 60 deduplicated candidates, deterministic subject/heading/type/term/prior-rank scoring plus small section-diversity penalty, independent original-span verification, explicit mismatch rejection and uncertain/partial evidence. No local cross-encoder is available or needed for this inexpensive experiment. Historical BM25/MiniLM/RRF retrieval itself remains unchanged.

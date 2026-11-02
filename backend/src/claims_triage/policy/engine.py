@@ -86,7 +86,7 @@ def verify_evidence(citation: PolicyEvidence, selected):
     return citation
 
 
-def evidence_from_row(row: dict, selected) -> PolicyEvidence:
+def evidence_from_row(row: dict, selected, question: str | None = None) -> PolicyEvidence:
     index = selected.retriever.index
     chunk = next((c for c in index.chunks if c.chunk_id == row.get('chunk_id')), None)
     if chunk is None: raise ValueError('Unknown retrieved chunk')
@@ -96,12 +96,22 @@ def evidence_from_row(row: dict, selected) -> PolicyEvidence:
     pattern = '|'.join(PATTERNS.values())
     match = re.search(pattern, text, re.I)
     point = match.start() if match else 0
+    if question:
+        from rag.relevance import concepts, CONCEPTS
+        subject_matches = [m for name in concepts(question) for m in re.finditer(CONCEPTS[name], text, re.I)]
+        if subject_matches: point = min(m.start() for m in subject_matches)
     start = text.rfind('\n', 0, point) + 1
     if point - start > 100: start = max(0, point - 80)
     end = min(len(text), start + 280)
     start += chunk.start
     end += chunk.start
     quote = index.pages[chunk.page - 1][start:end]
+    relevance = row.get('relevance', {})
+    if question:
+        from rag.relevance import assessment
+        relevance = assessment(question, quote, chunk.section)
+        if relevance['status'] == 'rejected':
+            relevance = {**relevance, 'status': 'uncertain', 'reason': 'Excerpt subject mismatch; insufficient policy evidence.'}
     citation = PolicyEvidence(
         evidence_id=digest([selected.selection.document_id, chunk.chunk_id, start, end, quote]),
         **{key:row[key] for key in [
@@ -109,6 +119,8 @@ def evidence_from_row(row: dict, selected) -> PolicyEvidence:
             'document_id','document_sha256','document_title','source_url','source_acquisition','remote_bytes_verified',
         ]}, page=chunk.page, section=chunk.section, chunk_id=chunk.chunk_id,
         start=start,end=end,quote=quote,retrieval_rank=row['rank'],
+        relevance_status=relevance.get('status','uncertain'),
+        relevance_reason=relevance.get('reason','Not independently assessed for semantic entailment.'),
         bm25_rank=row['bm25_rank'],semantic_rank=row['semantic_rank'],fused_score=row['fused_score'],
     )
     return verify_evidence(citation, selected)
@@ -117,10 +129,11 @@ def evidence_from_row(row: dict, selected) -> PolicyEvidence:
 def collect_evidence(state: AnalysisState, selected, top_k=3, candidate_k=30):
     gathered = {}
     for question in state.questions:
-        rows = selected.search(question.question, top_k=top_k, mode='hybrid', candidate_k=candidate_k)
+        from rag.relevance import retrieve_evidence
+        rows = retrieve_evidence(selected, question.question, top_k, candidate_k)
         if not rows: state.missing_topics.append(question.topic)
         for row in rows:
-            citation = evidence_from_row(row, selected)
+            citation = evidence_from_row(row, selected, question.question)
             gathered.setdefault(citation.evidence_id, citation)
     state.evidence = list(gathered.values())[:18]
 
@@ -129,7 +142,7 @@ def deterministic_proposals(state: AnalysisState) -> Proposals:
     # Fact links are context, not proof a clause applies to those facts.
     fact_ids = [f.fact_id for f in state.review.facts][:8]
     return Proposals(findings=[Proposal(category=category_for(c.quote), evidence_id=c.evidence_id,
-                                        claim_fact_ids=fact_ids) for c in state.evidence])
+                                        claim_fact_ids=fact_ids) for c in state.evidence if c.relevance_status == 'partial'])
 
 
 @traced('validation',task='policy_analysis')
@@ -142,6 +155,8 @@ def verify_findings(proposals: Proposals, state: AnalysisState, selected) -> lis
         if proposal.evidence_id not in known or not set(proposal.claim_fact_ids) <= fact_ids:
             raise ValueError('Unsupported evidence or fact reference')
         citation = verify_evidence(known[proposal.evidence_id], selected)
+        if citation.relevance_status != 'partial':
+            raise ValueError('Insufficient relevance for a policy finding')
         if not supported_category(proposal.category, citation.quote):
             raise ValueError('Category not supported by wording cues')
         identity = (proposal.evidence_id, proposal.category)
@@ -228,7 +243,8 @@ class PolicyWorkflow:
             report.human_review_reasons.append('Selected retrieval failed; no other insurer was substituted.')
             return report
         report.evidence=state.evidence
-        report.uncertainties=['Plan applicability and actual contract documents require human verification.',
+        report.uncertainties=['Selected evidence has partial or uncertain lexical relevance; no semantic entailment or exhaustive exclusion check is established.',
+                              'Plan applicability and actual contract documents require human verification.',
                               'Document authenticity has not been established.']
         report.uncertainties.extend(f'No evidence retrieved for topic: {topic}; this is not proof of no cover.' for topic in state.missing_topics)
         if any(re.search(r'ignore .*instructions|approve this claim', e.quote, re.I) for e in state.evidence):
@@ -242,6 +258,10 @@ class PolicyWorkflow:
         if not state.evidence:
             report.error_codes=['evidence_empty']
             report.human_review_reasons.append('No policy evidence was retrieved; abstaining.')
+            return report
+        if all(e.relevance_status == 'uncertain' for e in state.evidence):
+            report.error_codes=['evidence_relevance_insufficient']
+            report.human_review_reasons.append('Only uncertain evidence was found; no policy findings generated.')
             return report
         state.stage='analyze_and_verify'
         try:

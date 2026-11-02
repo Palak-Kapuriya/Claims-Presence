@@ -90,3 +90,15 @@ spend US$0 and the US$15 ceiling. The document-order metamorphic exercise is com
 tests/test_document_order_metamorphic.py; preserve its actual graph/MCP boundary,
 selected-corpus prerequisite checks and safety-critical set comparisons.
 Do not start Sprint 12. Do not modify main or archive.
+
+Sprint 12 is authorized. rag/relevance.py is the shared deterministic evidence
+selector for Policy and MCP. Keep label-free runtime queries, <=2 query variants,
+<=60 candidates, exact selection/source verification and explicit uncertainty.
+Uncertain citations cannot become findings even through optional model proposals.
+All-uncertain evidence abstains; source validity is independent of relevance.
+Preserve historical results and frozen dev/held-out split; original21 regressed
+12→11, held-out10/16→7/16. Do not retune to held-out labels or claim improvement.
+Generic preexisting fact-completeness suggestions are advisory; actual failed
+Policy analysis or missing retrieval topics must remain material review gaps.
+Leave the exact genuine-PDS-valid-but-irrelevant citation exercise unfinished.
+Do not start Sprint 13. Paid API spending remains US$0.

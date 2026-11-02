@@ -325,3 +325,14 @@ labels. JSON/Markdown reports contain bounded results and references, no raw
 claim/document text. Strict gates and explicitly reviewed baseline updates wrap
 the existing architecture without adding claim decisions or external services.
 See [evaluation reliability](evaluation_reliability.md).
+
+## Sprint 12 evidence selection
+
+The graph and BM25/MiniLM/RRF engine are unchanged. Policy collection and MCP
+policy_lookup call rag/relevance.py for two bounded query variants, subject/heading
+and wording-cue ranking, section diversity and conservative rejection of explicit
+subject mismatch. Citations retain exact original spans and independent validation.
+Unknown wording remains uncertain, all-uncertain evidence abstains, and model
+proposals cannot promote uncertain references. Briefs preserve Policy uncertainty
+and follow-up gaps. The fixed experiment regressed on held-out anchors; see
+[retrieval_quality.md](retrieval_quality.md). No new cross-encoder or paid call.

@@ -244,3 +244,17 @@ component integrations. JSON/Markdown output lives under `.cache/evaluation`;
 No paid calls, autonomous decisions or real-world accuracy claims are made.
 Historical reports remain unchanged, including Sprint 5's 12/21 related anchors.
 See [evaluation design, boundaries, limits and unfinished exercise](docs/evaluation_reliability.md).
+
+## Sprint 12: experimental relevance selection
+
+Policy and MCP policy lookup now share bounded deterministic query variants,
+section/subject/cue reranking and a conservative relevance gate, with independent
+source verification unchanged. This experiment **regressed on held-out cases**:
+the original Policy anchor metric changed from 12/21 to 11/21 (development 2/5→4/5,
+held-out 10/16→7/16). It is not a demonstrated quality improvement or resolution
+of the original limitation. No held-out retuning was performed.
+
+See [retrieval quality](docs/retrieval_quality.md) and the
+[paired results](evaluations/retrieval_quality/results.md) for diagnostics,
+denominators, latency and remaining limitations. All processing is offline,
+with no paid API spending and mandatory human review/no decision.

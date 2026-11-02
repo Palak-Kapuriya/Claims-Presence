@@ -99,6 +99,12 @@ def synthesize(claim, upstream, *, selected_factory=None):
     if availability not in {'retrieved','empty'}: missing.append('history:unknown')
     verified=[]; invalid=document_invalid
     report=policy.policy_analysis if policy else None
+    if report:
+        uncertainties.extend(report.uncertainties[:20])
+        uncertainties.extend(report.human_review_reasons[:10])
+        for note in report.uncertainties[:20]:
+            if note.startswith('No evidence retrieved for topic:'):
+                missing.append('policy:evidence_topic_unavailable')
     if report and report.status=='completed' and claim.policy_selection:
         try:
             from rag.selection import resolve_policy
@@ -136,12 +142,15 @@ def synthesize(claim, upstream, *, selected_factory=None):
     if any(s.category=='evidence_integrity' for s in safe_signals): rules.append('TRIAGE-A2-INTEGRITY-REVIEW')
     priority='priority' if any(r.startswith('TRIAGE-P') for r in rules) else 'attention' if rules else 'routine'
     if not rules: rules=['TRIAGE-R1-STANDARD-REVIEW']
+    # Existing generic fact-completeness suggestions remain advisory; material
+    # retrieval gaps and unsuccessful Policy analysis already affect priority above.
+    if report: missing.extend(report.missing_information[:20])
     for gap in sorted(set(missing)):
         key='question:'+gap
         if len(questions)>=20: break
         if gap in questions: continue
         origin='history:availability' if gap.startswith('history') else gap.split(':')[0]+':status' if gap.split(':')[0] in upstream else 'document:status'
         questions.setdefault(gap,ReviewerQuestion(id=key,text='Can the reviewer obtain or clarify the missing '+gap.replace(':',' ').replace('_',' ')+'?',category='information_gap',reason='The available agent results do not establish this information.',supporting_references=[origin],verification_action='Obtain relevant supporting information if appropriate; do not assume a document is legally required.',priority='attention'))
-    uncertainties=['Source verification is not coverage eligibility.','Document parsing does not establish authenticity.','Empty synthetic history does not establish a clean customer record.','Priority describes review workload and evidence integrity, never fraud probability.','Only bounded summaries are included; consult original sources during human review.']
+    uncertainties=uncertainties+['Source verification is not coverage eligibility.','Document parsing does not establish authenticity.','Empty synthetic history does not establish a clean customer record.','Priority describes review workload and evidence integrity, never fraud probability.','Only bounded summaries are included; consult original sources during human review.']
     if len(questions)>20: uncertainties.append('Questions truncated to 20; review all missing-information entries.')
-    return HumanReviewBrief(claim_id=claim.claim_id,synthetic_customer_id=claim.synthetic_customer_id,incident_category=claim.incident_type or ('theft_alleged' if claim.theft_alleged else 'unspecified_travel_incident'),review_priority=priority,priority_rule_ids=rules,neutral_summary='Synthetic travel claim requires human verification of declared and extracted information.',declared_fact_references=declared,document_fact_references=extracted,verified_policy_evidence=verified,policy_applicability_limitations=['Selected wording does not establish the applicable contract, coverage, conditions or exclusions.'],history_availability=availability,history_summary='Bounded synthetic fixture history; '+str(len(analysis.record_references) if analysis else 0)+' returned references. Availability is not a customer assessment.',review_signals=safe_signals,missing_information=sorted(set(missing))[:80],contradictions=contradictions,reviewer_questions=sorted(questions.values(),key=lambda q:(0 if q.priority=='priority' else 1,q.id))[:20],recommended_verification_steps=list(dict.fromkeys(q.verification_action for q in questions.values()))[:40],agent_statuses={str(k):v.status for k,v in upstream.items()},provenance=list(refs.values()),uncertainty_and_limitations=uncertainties)
+    return HumanReviewBrief(claim_id=claim.claim_id,synthetic_customer_id=claim.synthetic_customer_id,incident_category=claim.incident_type or ('theft_alleged' if claim.theft_alleged else 'unspecified_travel_incident'),review_priority=priority,priority_rule_ids=rules,neutral_summary='Synthetic travel claim requires human verification of declared and extracted information.',declared_fact_references=declared,document_fact_references=extracted,verified_policy_evidence=verified,policy_applicability_limitations=['Selected wording does not establish the applicable contract, coverage, conditions or exclusions.'],history_availability=availability,history_summary='Bounded synthetic fixture history; '+str(len(analysis.record_references) if analysis else 0)+' returned references. Availability is not a customer assessment.',review_signals=safe_signals,missing_information=sorted(set(missing))[:80],contradictions=contradictions,reviewer_questions=sorted(questions.values(),key=lambda q:(0 if q.priority=='priority' else 1,q.id))[:20],recommended_verification_steps=list(dict.fromkeys(q.verification_action for q in questions.values()))[:40],agent_statuses={str(k):v.status for k,v in upstream.items()},provenance=list(refs.values()),uncertainty_and_limitations=list(dict.fromkeys(uncertainties))[:80])

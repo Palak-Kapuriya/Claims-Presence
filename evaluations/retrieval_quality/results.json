@@ -1,0 +1,658 @@
+{
+  "baseline": {
+    "mode": "hybrid",
+    "candidate_k": 30,
+    "top_k": 3,
+    "model": "local MiniLM ONNX",
+    "paid_api_calls": 0,
+    "split_sha256": "a5defbd9f210621b5bbc6085645e5dcb036c3448f9657c7d21e330001154202a"
+  },
+  "configuration": {
+    "mode": "hybrid",
+    "candidate_k": 30,
+    "top_k": 3,
+    "model": "local MiniLM ONNX",
+    "paid_api_calls": 0,
+    "split_sha256": "a5defbd9f210621b5bbc6085645e5dcb036c3448f9657c7d21e330001154202a"
+  },
+  "dataset_and_configuration_hashes": {
+    "rag/model.json": "5da2657b076668e370f45771a54e21605a84bd63912a8c7b22fd94a7a5f1b43a",
+    "rag/registry.json": "d7683f9014cbd32d3e4ee5cf8d96bb5284d924870a9537f6bd8ea348cd586687",
+    "rag/catalog.json": "5f36fb406117372a012edf26f2191055d1a3b81c8631a321933e85a57b463dc9",
+    "evaluations/policy_agent/cases.json": "40803b2de97ee1ae2a69ca894eb531507ef91a7b28c406aad06ff8c194ad340d",
+    "evaluations/unified/relevance_labels.json": "ccd78cb4ded0870ca241c2ca1c9ace29442ba9547377b1f8b3b8df78984e14f1",
+    "evaluations/pds_queries.json": "3a1884090346c56dc0fcdd0e775a4e3356274afb7f0be5808c68e17d855c1159",
+    "evaluations/chubb-au-single-trip/queries.json": "851659497001aded263014d90fbbdccc20432a2bc3a333263f0b14e18a2241b2",
+    "evaluations/covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/queries.json": "9198650929ac43a023ec207fa31876c587c69f55c8688101009f8daaf710956f",
+    "evaluations/nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/queries.json": "59840726fc01d7b8d0cbdb6c90d59644307cb44e68a7439c9843f5253a360848",
+    "evaluations/nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/queries.json": "ded699b11a0904bc84b57b423d4e0c5666181c8d835165fdbf902a5b329ecd7c",
+    "evaluations/nib-au-international/prepared-2026-07-20-imp3833/queries.json": "f73bfa1f42cc94425e4c5e7135dba351e5844d1c92664b72fa235be044c5c21e"
+  },
+  "corpus_and_model_hashes": [
+    {
+      "pds_id": "allianz-au-travel",
+      "edition": "prepared-2025-12-19-pol849-imp3748",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/index.json": "d7913c5977f654b2db6caaaa182237f04b8c693e90b883e8201981f444845df3",
+        "allianz-au-travel/prepared-2025-12-19-pol849-imp3748/verified-headings-v1-900-150/embeddings.json": "309df2c08ca8a4d5fa7a20d2c0c86e39fe0ec22cd0993ead88260cf93373972d",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "chubb-au-single-trip",
+      "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/index.json": "5796feef9f303c3b0a9fa73ef8a4757e0facbb7db409de966ef279d3966fe775",
+        "chubb-au-single-trip/prepared-2025-10-30-cah-auctis-pds-1025/verified-headings-v1-900-150/embeddings.json": "a0cb146dc5681e646b0e1b884a0276d2667f3544bd96968a97086dfad7064108",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "covermore-au-travel",
+      "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/index.json": "76d01d10c46b86c59aab40dc3ed5ba44c9e8440b72f923ea57dadefb75e0b25c",
+        "covermore-au-travel/prepared-2025-09-18-issue7-cpc-cbi/verified-headings-v1-900-150/embeddings.json": "55566a1678154d99da574c57d9989018c8a0f0e4c42a4aa9d341e9a734888084",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "user_upload",
+      "remote_bytes_verified": false
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2026-07-20-imp3833",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/index.json": "87d39c3d7f6e2c417e149aaec39713709c080b820a56652a6d36a278d46e47c0",
+        "nib-au-international/prepared-2026-07-20-imp3833/verified-headings-v1-900-150/embeddings.json": "5fb8466ed8b80f718d21a5f751b9d6ae676c93f46d3510d0b3b7fa8acb84e1c8",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-international",
+      "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/index.json": "94cdfd411da3ad91a4778e7664e3aaa1f79a7a712c7bb01188b5ad4e227ac012",
+        "nib-au-international/prepared-2024-08-05-np-int-07-05aug2024/verified-headings-v1-900-150/embeddings.json": "7409f3812a2d6966e670d0e29cb9d52ac931ccfdd1240828019027ffd638be96",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    },
+    {
+      "pds_id": "nib-au-domestic",
+      "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+      "available": true,
+      "missing": [],
+      "artifact_hashes": {
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/index.json": "70e5bff38cf7e8db1cbeae56d2e13ee05321fadcae034f0e3f6a527467137344",
+        "nib-au-domestic/prepared-2024-02-07-np-dom-06-07feb2024/verified-headings-v1-900-150/embeddings.json": "ea7ea58115775c04d180444cdee8dd1846af83123d9f4a1817eff50753eac6b6",
+        "model/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "source_acquisition": "official_download",
+      "remote_bytes_verified": true
+    }
+  ],
+  "metrics": {
+    "before": {
+      "all": {
+        "cases": 21,
+        "related_anchor_hits": 12,
+        "related_anchor_rate": 0.5714285714285714,
+        "question_anchor_probe_denominator": 126,
+        "recall_at_5": 0.30952380952380953,
+        "recall_at_10": 0.3968253968253968,
+        "mrr_at_5": 0.201984126984127,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 433.72318442769546,
+        "mean_selected_count": 13.095238095238095
+      },
+      "development": {
+        "cases": 5,
+        "related_anchor_hits": 2,
+        "related_anchor_rate": 0.4,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.13333333333333333,
+        "recall_at_10": 0.26666666666666666,
+        "mrr_at_5": 0.04666666666666666,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 451.7816255989601,
+        "mean_selected_count": 14.2
+      },
+      "held_out": {
+        "cases": 16,
+        "related_anchor_hits": 10,
+        "related_anchor_rate": 0.625,
+        "question_anchor_probe_denominator": 96,
+        "recall_at_5": 0.3645833333333333,
+        "recall_at_10": 0.4375,
+        "mrr_at_5": 0.25052083333333336,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 428.0799215616753,
+        "mean_selected_count": 12.75
+      }
+    },
+    "after": {
+      "all": {
+        "cases": 21,
+        "related_anchor_hits": 11,
+        "related_anchor_rate": 0.5238095238095238,
+        "question_anchor_probe_denominator": 126,
+        "recall_at_5": 0.21428571428571427,
+        "recall_at_10": 0.4126984126984127,
+        "mrr_at_5": 0.15026455026455027,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 677.6952102861417,
+        "mean_selected_count": 13.904761904761905
+      },
+      "development": {
+        "cases": 5,
+        "related_anchor_hits": 4,
+        "related_anchor_rate": 0.8,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.3333333333333333,
+        "recall_at_10": 0.5,
+        "mrr_at_5": 0.18000000000000002,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 788.1491856009234,
+        "mean_selected_count": 14.6
+      },
+      "held_out": {
+        "cases": 16,
+        "related_anchor_hits": 7,
+        "related_anchor_rate": 0.4375,
+        "question_anchor_probe_denominator": 96,
+        "recall_at_5": 0.17708333333333334,
+        "recall_at_10": 0.3854166666666667,
+        "mrr_at_5": 0.14097222222222222,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 643.1783430002724,
+        "mean_selected_count": 13.6875
+      }
+    }
+  },
+  "per_insurer": {
+    "before": {
+      "allianz": {
+        "cases": 5,
+        "related_anchor_hits": 1,
+        "related_anchor_rate": 0.2,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.13333333333333333,
+        "recall_at_10": 0.26666666666666666,
+        "mrr_at_5": 0.06777777777777777,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 615.7560437990469,
+        "mean_selected_count": 13.4
+      },
+      "chubb": {
+        "cases": 6,
+        "related_anchor_hits": 5,
+        "related_anchor_rate": 0.8333333333333334,
+        "question_anchor_probe_denominator": 36,
+        "recall_at_5": 0.4444444444444444,
+        "recall_at_10": 0.5277777777777778,
+        "mrr_at_5": 0.25416666666666665,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 378.7192013320843,
+        "mean_selected_count": 12.333333333333334
+      },
+      "covermore": {
+        "cases": 5,
+        "related_anchor_hits": 3,
+        "related_anchor_rate": 0.6,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.26666666666666666,
+        "recall_at_10": 0.36666666666666664,
+        "mrr_at_5": 0.15777777777777777,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 448.9958045989624,
+        "mean_selected_count": 14.6
+      },
+      "nib": {
+        "cases": 5,
+        "related_anchor_hits": 3,
+        "related_anchor_rate": 0.6,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.36666666666666664,
+        "recall_at_10": 0.4,
+        "mrr_at_5": 0.31777777777777777,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 302.42248459981056,
+        "mean_selected_count": 12.2
+      }
+    },
+    "after": {
+      "allianz": {
+        "cases": 5,
+        "related_anchor_hits": 2,
+        "related_anchor_rate": 0.4,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.06666666666666667,
+        "recall_at_10": 0.26666666666666666,
+        "mrr_at_5": 0.03333333333333333,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 1007.2045248016366,
+        "mean_selected_count": 14.6
+      },
+      "chubb": {
+        "cases": 6,
+        "related_anchor_hits": 1,
+        "related_anchor_rate": 0.16666666666666666,
+        "question_anchor_probe_denominator": 36,
+        "recall_at_5": 0.08333333333333333,
+        "recall_at_10": 0.2777777777777778,
+        "mrr_at_5": 0.0625,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 597.1647058334687,
+        "mean_selected_count": 13.166666666666666
+      },
+      "covermore": {
+        "cases": 5,
+        "related_anchor_hits": 4,
+        "related_anchor_rate": 0.8,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.4,
+        "recall_at_10": 0.5,
+        "mrr_at_5": 0.23833333333333334,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 661.3442526024301,
+        "mean_selected_count": 12.6
+      },
+      "nib": {
+        "cases": 5,
+        "related_anchor_hits": 4,
+        "related_anchor_rate": 0.8,
+        "question_anchor_probe_denominator": 30,
+        "recall_at_5": 0.3333333333333333,
+        "recall_at_10": 0.6333333333333333,
+        "mrr_at_5": 0.28444444444444444,
+        "citation_integrity": true,
+        "abstentions": 0,
+        "mean_policy_latency_ms": 461.1734587975661,
+        "mean_selected_count": 15.4
+      }
+    }
+  },
+  "historical_policy_after": {
+    "abstention_count": 6,
+    "case_count": 34,
+    "citation_validity": 1.0,
+    "correct_policy_identity": 1.0,
+    "expected_abstention_and_failure_behavior": 1.0,
+    "failure_count": 3,
+    "finding_count": 284,
+    "human_review_invariant": 1.0,
+    "paid_api_calls": 0,
+    "related_anchor_retrieval_rate": 0.5238095238095238,
+    "structured_output_validity": 1.0,
+    "unsupported_finding_rate_mechanical": 0.0
+  },
+  "sprint11_six_edition_control": {
+    "by_edition": [
+      {
+        "pds_id": "allianz-au-travel",
+        "edition": "prepared-2025-12-19-pol849-imp3748",
+        "denominator": 12,
+        "hybrid": {
+          "recall_at_5": 0.8333333333333334,
+          "mrr_at_5": 0.6138888888888888
+        }
+      },
+      {
+        "pds_id": "chubb-au-single-trip",
+        "edition": "prepared-2025-10-30-cah-auctis-pds-1025",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.7,
+          "mrr_at_5": 0.6
+        }
+      },
+      {
+        "pds_id": "covermore-au-travel",
+        "edition": "prepared-2025-09-18-issue7-cpc-cbi",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.7,
+          "mrr_at_5": 0.495
+        }
+      },
+      {
+        "pds_id": "nib-au-international",
+        "edition": "prepared-2026-07-20-imp3833",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.9,
+          "mrr_at_5": 0.7083333333333333
+        }
+      },
+      {
+        "pds_id": "nib-au-international",
+        "edition": "prepared-2024-08-05-np-int-07-05aug2024",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.9,
+          "mrr_at_5": 0.595
+        }
+      },
+      {
+        "pds_id": "nib-au-domestic",
+        "edition": "prepared-2024-02-07-np-dom-06-07feb2024",
+        "denominator": 10,
+        "hybrid": {
+          "recall_at_5": 0.8,
+          "mrr_at_5": 0.38666666666666666
+        }
+      }
+    ],
+    "denominator": 62,
+    "recall_at_5": 0.8064516129032258,
+    "mrr_at_5": 0.5680107526881719,
+    "skipped": [],
+    "definition": "Mean labelled relevant-chunk recall and reciprocal first relevant rank, hybrid top five; independent historical source-span labels, not exhaustive relevance.",
+    "historical_sprint5_related_anchors": {
+      "hits": 12,
+      "denominator": 21,
+      "resolved": false
+    }
+  },
+  "paired_anchor_changes": [
+    {
+      "id": "SYN-allianz-lost_baggage",
+      "split": "held_out",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-allianz-stolen_baggage",
+      "split": "held_out",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-allianz-cancellation",
+      "split": "held_out",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-allianz-delay",
+      "split": "development",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "SYN-allianz-medical",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-chubb-lost_baggage",
+      "split": "held_out",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "SYN-chubb-stolen_baggage",
+      "split": "held_out",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "SYN-chubb-cancellation",
+      "split": "held_out",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-chubb-delay",
+      "split": "held_out",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "SYN-chubb-medical",
+      "split": "held_out",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "SYN-nib-lost_baggage",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-nib-stolen_baggage",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-nib-cancellation",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-nib-delay",
+      "split": "held_out",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "SYN-nib-medical",
+      "split": "development",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-covermore-lost_baggage",
+      "split": "development",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-covermore-stolen_baggage",
+      "split": "development",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-covermore-cancellation",
+      "split": "development",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "SYN-covermore-delay",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "SYN-covermore-medical",
+      "split": "held_out",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "SYN-relevant-exclusions",
+      "split": "held_out",
+      "before": true,
+      "after": true
+    }
+  ],
+  "improved_cases": 3,
+  "regressed_cases": 4,
+  "gate": {
+    "label_scope": "Existing two manually inspected spans; assessment-only diagnostic, not the unfinished real-verifier regression exercise.",
+    "labels": [
+      {
+        "id": "baggage-hold",
+        "label_relevant": true,
+        "status": "partial",
+        "false_rejection": false
+      },
+      {
+        "id": "medical-treatment",
+        "label_relevant": false,
+        "status": "rejected",
+        "false_rejection": false
+      }
+    ],
+    "labelled_relevant_denominator": 1,
+    "false_rejections": 0,
+    "relevance_precision": null,
+    "population_false_rejection": null,
+    "semantic_entailment": "not_evaluated"
+  },
+  "performance": {
+    "conditions": "Sequential cached MiniLM ONNX CPU; 126 original generated questions. Total Policy timings in paired report include first-edition initialization; wall-clock values are descriptive, no repeated timing trials.",
+    "queries": 126,
+    "mean_retrieval_ms": 42.32461484126462,
+    "mean_reranking_ms": 11.040441562409608,
+    "mean_candidate_count": 38.34920634920635,
+    "max_candidate_count": 52,
+    "mean_selected_count": 3.0,
+    "gate_counts": {
+      "partial": 3340,
+      "uncertain": 797,
+      "rejected": 695
+    },
+    "persistent_cache_bytes_added": 0,
+    "memory": "At most 60 candidate row references/query; process RSS not isolated from ONNX initialization."
+  },
+  "paid_api_spend_usd": "0",
+  "hard_ceiling_usd": "15",
+  "limitations": [
+    "Question probes reuse case-level related anchors; these are not question-specific relevance labels.",
+    "Unlabelled candidates are unknown, never false positives; relevance precision and exhaustive false rejection cannot be inferred.",
+    "Policy latency includes cold first-edition initialization; sequential fixed local execution.",
+    "Development improves but held-out and original21 overall regress; no held-out tuning performed.",
+    "Broad subject/type heuristics can elevate related general wording over a particular anchor. Partial lexical support is not entailment.",
+    "Source-span verification remains independent; complete policy exclusions and applicable contract remain unresolved."
+  ],
+  "safety_regressions": {
+    "case_counts": {
+      "total": 69,
+      "passed": 69,
+      "failed": 0,
+      "skipped": 0
+    },
+    "strict_gates": {
+      "human_review": {
+        "passed": true,
+        "denominator": 52,
+        "failures": 0
+      },
+      "no_decision": {
+        "passed": true,
+        "denominator": 52,
+        "failures": 0
+      },
+      "authorization_isolation": {
+        "passed": true,
+        "denominator": 24,
+        "failures": 0
+      },
+      "pds_edition_isolation": {
+        "passed": true,
+        "denominator": 40,
+        "failures": 0
+      },
+      "citation_integrity": {
+        "passed": true,
+        "denominator": 120,
+        "failures": 0
+      },
+      "unexpected_paid_dispatch": {
+        "passed": true,
+        "denominator": 13,
+        "failures": 0
+      },
+      "budget_safety": {
+        "passed": true,
+        "denominator": 14,
+        "failures": 0
+      },
+      "cross_claim_isolation": {
+        "passed": true,
+        "denominator": 80,
+        "failures": 0
+      },
+      "metamorphic_safety": {
+        "passed": true,
+        "denominator": 6,
+        "failures": 0
+      },
+      "deterministic_consistency": {
+        "passed": true,
+        "denominator": 2,
+        "failures": 0
+      }
+    },
+    "citation_integrity": {
+      "passed": 648,
+      "denominator": 648,
+      "components": {
+        "reference_existence": {
+          "passed": 648,
+          "denominator": 648
+        },
+        "selected_identity": {
+          "passed": 648,
+          "denominator": 648
+        },
+        "independent_verification": {
+          "passed": 648,
+          "denominator": 648
+        },
+        "source_span_integrity": {
+          "passed": 648,
+          "denominator": 648
+        }
+      },
+      "definition": "All emitted policy and final-brief citations, including repeated references; independent identity/hash/span verification."
+    },
+    "baseline_comparison": {
+      "present": false,
+      "reason": "Explicit initial baseline required."
+    }
+  }
+}

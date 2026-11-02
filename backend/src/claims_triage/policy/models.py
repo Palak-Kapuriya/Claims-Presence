@@ -82,6 +82,8 @@ class PolicyEvidence(EvidenceModel):
     bm25_rank: int | None
     semantic_rank: int | None
     fused_score: float = Field(allow_inf_nan=False)
+    relevance_status: Literal['partial', 'uncertain'] = 'uncertain'
+    relevance_reason: str = Field(default='Not independently assessed for semantic entailment.', max_length=200)
     plan_applicability: Literal['not_established'] = 'not_established'
 
 

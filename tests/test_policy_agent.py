@@ -304,3 +304,29 @@ def test_default_api_missing_selection_is_visible_abstention():
     result=response.json()['agent_results'][1]
     assert result['status']=='not_configured'
     assert result['policy_analysis']['error_codes']==['policy_selection_missing']
+
+
+def test_sprint12_only_uncertain_evidence_abstains(context):
+    """Synthetic source fixture; deliberately not the learner's real-PDS exercise."""
+    from claims_triage.policy.engine import collect_evidence
+    def uncertain(state,selected,top_k,candidate_k):
+        collect_evidence(state,selected,top_k,candidate_k)
+        state.evidence=[e.model_copy(update={'relevance_status':'uncertain'}) for e in state.evidence]
+    workflow=PolicyWorkflow(resolver=context[2].resolver,factory=context[2].factory,collector=uncertain)
+    c=claim();report=workflow.run(c,document_agent(c))
+    assert report.evidence and not report.findings
+    assert report.status=='abstained' and report.support_status=='insufficient_evidence'
+    assert report.error_codes==['evidence_relevance_insufficient']
+    assert report.requires_human_review and report.decision=='not_made'
+
+
+def test_uncertain_reference_cannot_be_promoted_by_model_proposal(context):
+    from claims_triage.policy.engine import AnalysisState, verify_findings
+    c = claim()
+    report = context[2].run(c, document_agent(c))
+    citation = report.evidence[0].model_copy(update={'relevance_status': 'uncertain'})
+    state = AnalysisState(evidence=[citation])
+    proposals = Proposals(findings=[{'category': 'relevant_section',
+                                    'evidence_id': citation.evidence_id, 'claim_fact_ids': []}])
+    with pytest.raises(ValueError, match='Insufficient relevance'):
+        verify_findings(proposals, state, context[1])
