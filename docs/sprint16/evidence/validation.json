@@ -1,0 +1,43 @@
+{
+  "base_commit": "669e5dcaca01c5668cb3461197d6e777cae065ec",
+  "date": "2026-11-04 Australia/Sydney",
+  "backend": {
+    "exit_code": 0,
+    "passed": 699,
+    "skipped": 25,
+    "failed": 0
+  },
+  "focused_security_accounting_deployment": {
+    "exit_code": 0,
+    "passed": 130
+  },
+  "frontend": {
+    "exit_code": 0,
+    "named_tests_passed": 7,
+    "typescript_exit_code": 0,
+    "production_build_exit_code": 0
+  },
+  "initial_reproductions": {
+    "exit_code": 1,
+    "failed": 10,
+    "duplicate_additional_failure": true,
+    "base_ui_draft_loss": true
+  },
+  "source_checks": {
+    "unknown-insurer": {
+      "exit_code": 2,
+      "result": "unknown_insurer_denied"
+    },
+    "chubb-au": {
+      "exit_code": 1,
+      "result": "blocked_missing_verified_index"
+    }
+  },
+  "prerequisites": {
+    "exit_code": 2,
+    "ready_editions": 0,
+    "catalog_editions": 6
+  },
+  "paid_application_provider_spend_usd": "0",
+  "provider_calls": 0
+}

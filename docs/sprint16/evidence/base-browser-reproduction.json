@@ -1,0 +1,8 @@
+{
+  "base_commit": "669e5dc",
+  "actual_patch_delayed": true,
+  "pending_notes_editable": true,
+  "newer_draft_overwritten": true,
+  "exact_accessible_note_label_missing_when_populated": true,
+  "provider_calls": 0
+}

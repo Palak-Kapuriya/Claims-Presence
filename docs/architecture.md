@@ -1,3 +1,6 @@
+> Current architecture and threat model: [Sprint 16](sprint16/architecture.md).
+> The following walkthrough records earlier sprint behavior.
+
 # Architecture and learning guide: Sprint 4B
 
 ## Repository structure

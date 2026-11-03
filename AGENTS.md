@@ -160,3 +160,16 @@ The six practice exercises in docs/learning/SPRINT_15_LEARNING.md are intentiona
 unsolved; do not implement them without a separate user request. Preserve the
 separately completed Sprint13 SQLite exercise. Do not start Sprint16, merge or
 modify main/archive/previous sprint branches. Paid application API spending US$0.
+
+
+Sprint 16 is explicitly authorized on build/sprint16-final-hardening, based on
+669e5dc. Preserve historical sprint evidence and branches. Keep all existing
+no-decision, human-review, RBAC, source-integrity and US$0 paid-provider safeguards.
+Validate existing accounting before reads/writes; never repair/reset a damaged
+ledger or continuity marker. Sprint16 isolated validation uses scripts/sprint16_demo.py
+with a distinct fixed project/state/volume and unchanged launcher safety checks.
+Run full backend, named frontend/TypeScript/build, real Chromium and degraded
+Compose checks before finalizing; report genuine-source skips honestly. See
+docs/sprint16 for fresh bugs, independent reviews, actual results and release limits.
+Do not merge, publish a GitHub release, deploy publicly or start another sprint
+without a separate request.

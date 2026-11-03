@@ -1,0 +1,56 @@
+{
+  "boundary": "real_chromium_ui_loopback_api_graph_stdio_mcp",
+  "public_health_ui": {
+    "real_probes": "passed",
+    "focused_probe_fault_injection": "passed",
+    "slow_readiness_independent_liveness": "passed",
+    "refresh_recovery": "passed",
+    "protected_diagnostics_denied": "passed"
+  },
+  "scenarios": [
+    {
+      "scenario": "baggage",
+      "ui_login_upload_triage_review_logout": "passed",
+      "verified_citations": 0,
+      "injection_exposed": false
+    },
+    {
+      "scenario": "missing",
+      "ui_login_upload_triage_review_logout": "passed",
+      "verified_citations": 0,
+      "injection_exposed": false
+    },
+    {
+      "scenario": "injection",
+      "ui_login_upload_triage_review_logout": "passed",
+      "verified_citations": 0,
+      "injection_exposed": true
+    }
+  ],
+  "invalid_token_ui": "passed",
+  "expired_token_ui_and_server": "passed",
+  "native_session_expiry_cleanup": "passed",
+  "wrong_reviewer_ui": "passed",
+  "genuine_source_coverage": "unavailable_missing_corpus",
+  "provider_calls": 0,
+  "workflow_response_routes_mocked": false,
+  "focused_public_probe_routes_mocked": true,
+  "audit_role_claim_modify_denied": "passed",
+  "pending_review_save_serialization": "passed_actual_upstream_response_delayed",
+  "restart": {
+    "status": "accounting_preserved",
+    "canary": "dispatched_survived_then_zero_reconciled",
+    "preexisting_rows_and_settings": "preserved",
+    "actual_provider_calls": 0,
+    "process_local_reviews": "lost_as_documented",
+    "browser_transport_offline_then_recovery": "passed",
+    "late_response_session_race": {
+      "boundary": "harness_delayed_actual_upstream_patch_response",
+      "positive_old_note_response_exposure": true,
+      "session_switched_before_delivery": true,
+      "reply_disposition": "delivered_then_ignored",
+      "stale_progress_rendered": false,
+      "fabricated_responses": false
+    }
+  }
+}
