@@ -19,14 +19,12 @@ export function LocalHealthStatus({base}: {base: string}) {
 
   useEffect(() => {
     const abort = new AbortController();
-    void Promise.all([
-      check(base, '/health/live', abort.signal),
-      check(base, '/health/ready', abort.signal),
-    ]).then(([liveness, readiness]) => {
-      if (!abort.signal.aborted) {
-        setLive(liveness);
-        setReady(readiness);
-      }
+    // A slow readiness probe must not hold back an already completed live probe.
+    void check(base, '/health/live', abort.signal).then(status => {
+      if (!abort.signal.aborted) setLive(status);
+    });
+    void check(base, '/health/ready', abort.signal).then(status => {
+      if (!abort.signal.aborted) setReady(status);
     });
     return () => abort.abort();
   }, [base, revision]);

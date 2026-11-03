@@ -19,6 +19,56 @@ from scripts.sprint15_smoke import (API, assert_safe, load_scenarios, operator_p
 FRONTEND = 'http://127.0.0.1:5173'
 
 
+def verify_health_status(page, *, require_corpus):
+    """Real degraded probes first; separate fault injection tests public UI only."""
+    from playwright.sync_api import expect
+    panel = page.get_by_role('region', name='Local service status', exact=True)
+    expect(panel.get_by_text('Process liveness: healthy', exact=True)).to_be_visible()
+    expect(panel.get_by_text('Service readiness: ' + ('healthy' if require_corpus else 'unavailable'), exact=True)).to_be_visible()
+    request('/api/v1/demo/diagnostics', expected=401)
+    request('/api/v1/demo/observability', expected=401)
+    seen = []
+    held = []
+    mode = {'value': 'degraded'}
+    def probe(route):
+        endpoint = route.request.url.rsplit('/', 1)[-1]
+        seen.append(endpoint)
+        if mode['value'] == 'slow' and endpoint == 'ready':
+            held.append(route)
+        elif mode['value'] == 'network-error':
+            route.abort('failed')
+        else:
+            route.fulfill(status=503 if endpoint == 'ready' and mode['value'] == 'degraded' else 200,
+                          content_type='application/json', body='{"private":"SYN-DO-NOT-DISPLAY"}')
+    pattern = API + '/health/*'
+    page.route(pattern, probe)
+    try:
+        mode['value'] = 'slow'
+        panel.get_by_role('button', name='Refresh service status', exact=True).click()
+        expect(panel.get_by_text('Process liveness: healthy', exact=True)).to_be_visible()
+        expect(panel.get_by_text('Service readiness: checking', exact=True)).to_be_visible()
+        assert len(held) == 1
+        held.pop().fulfill(status=503, body='{}')
+        expect(panel.get_by_text('Service readiness: unavailable', exact=True)).to_be_visible()
+        for value, live, ready in [('degraded', 'healthy', 'unavailable'),
+                                   ('network-error', 'unavailable', 'unavailable'),
+                                   ('recovered', 'healthy', 'healthy')]:
+            mode['value'] = value
+            panel.get_by_role('button', name='Refresh service status', exact=True).click()
+            expect(panel.get_by_text('Process liveness: ' + live, exact=True)).to_be_visible()
+            expect(panel.get_by_text('Service readiness: ' + ready, exact=True)).to_be_visible()
+            assert 'SYN-DO-NOT-DISPLAY' not in panel.inner_text()
+        assert seen.count('live') == seen.count('ready') == 4
+    finally:
+        page.unroute(pattern, probe)
+    panel.get_by_role('button', name='Refresh service status', exact=True).click()
+    expect(panel.get_by_text('Process liveness: healthy', exact=True)).to_be_visible()
+    expect(panel.get_by_text('Service readiness: ' + ('healthy' if require_corpus else 'unavailable'), exact=True)).to_be_visible()
+    return {'real_probes': 'passed', 'focused_probe_fault_injection': 'passed',
+            'slow_readiness_independent_liveness': 'passed',
+            'refresh_recovery': 'passed', 'protected_diagnostics_denied': 'passed'}
+
+
 def assert_intake_cleared(page):
     for name in ['claim_id', 'customer_id', 'incident_date', 'incident_description', 'amount']:
         assert page.locator(f'[name="{name}"]').input_value() == '', 'session_intake_not_cleared'
@@ -214,6 +264,7 @@ def run(*, require_corpus, python, restart, chromium):
             page = context.new_page()
             page.set_default_timeout(15_000)
             page.goto(FRONTEND)
+            health_report = verify_health_status(page, require_corpus=require_corpus)
             valid = accesses[rows[0]['subject']]
             parts = valid.split('.')
             parts[2] = ('A' if parts[2][0] != 'A' else 'B') + parts[2][1:]
@@ -303,9 +354,11 @@ def run(*, require_corpus, python, restart, chromium):
             request('/api/v1/claims/SYN-001/review',access=admin,method='PATCH',body={'status':'needs_more_information'},expected=404)
             logout(page)
             report = {'boundary': 'real_chromium_ui_loopback_api_graph_stdio_mcp',
+                'public_health_ui': health_report,
                 'scenarios': outcomes, 'invalid_token_ui': 'passed','expired_token_ui_and_server':'passed','native_session_expiry_cleanup':'passed', 'wrong_reviewer_ui': 'passed',
                 'genuine_source_coverage': 'verified' if require_corpus else 'unavailable_missing_corpus',
-                'provider_calls': 0, 'response_routes_mocked': False,'audit_role_claim_modify_denied':'passed'}
+                'provider_calls': 0, 'workflow_response_routes_mocked': False,
+                'focused_public_probe_routes_mocked': True,'audit_role_claim_modify_denied':'passed'}
             if restart:
                 report['restart'] = restart_check(require_corpus=require_corpus, python=python)
                 for source in rows:
