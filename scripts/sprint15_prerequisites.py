@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'backend/src'),str(ROOT)]
 
 from rag.core import RagError, atomic_json, verify_quote
-from rag.ingest import download, ingest, verify_pdf_bytes
+from rag.ingest import download, ingest, verify_pdf_bytes, MAX_BYTES
 from rag.selection import load_catalog, resolve_policy
 from rag.service import index_directory, open_selected
 
@@ -96,7 +96,7 @@ def _edition_report(insurer, product, binding, selection, cache_root: Path,
     reasons: list[str] = []
     if source_path.is_file():
         try:
-            data = source_path.read_bytes()
+            with source_path.open('rb') as source:data = source.read(MAX_BYTES+1)
             verify_pdf_bytes(data, policy.sha256)
             source_status = 'verified'
         except (OSError, RagError):

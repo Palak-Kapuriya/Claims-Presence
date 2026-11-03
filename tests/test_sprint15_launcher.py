@@ -114,3 +114,15 @@ def test_promotion_refuses_incomplete_corpus_without_changing_state(monkeypatch,
     monkeypatch.setattr(local_demo,'prepare_corpus',lambda mode:(_ for _ in ()).throw(ValueError('registered_policy_prerequisites_unavailable')))
     with pytest.raises(ValueError):local_demo.promote_operator()
     assert local_demo.read_operator(root)==original
+
+@pytest.mark.parametrize('shutdown_evidence',[True,False])
+def test_stop_requires_new_graceful_evidence_and_never_removes_volumes(monkeypatch,shutdown_evidence):
+    calls=[];logs=iter(['old Application shutdown complete.','old Application shutdown complete.'+(' new Application shutdown complete.' if shutdown_evidence else '')])
+    def output(args,**kwargs):
+        return 'backend\nfrontend\n' if 'ps' in args else next(logs)
+    monkeypatch.setattr(local_demo.subprocess,'check_output',output)
+    monkeypatch.setattr(local_demo.subprocess,'run',lambda args,**kwargs:calls.append(args))
+    if shutdown_evidence:assert local_demo.stop_demo({})['graceful_shutdown']=='passed'
+    else:
+        with pytest.raises(ValueError,match='shutdown_not_observed'):local_demo.stop_demo({})
+    assert all('-v' not in command and '--volumes' not in command for command in calls)

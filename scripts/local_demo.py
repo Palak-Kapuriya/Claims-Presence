@@ -144,11 +144,11 @@ def local_response(path, headers=None):
     request=urllib.request.Request('http://127.0.0.1:8000'+path,headers=headers or {})
     return opener.open(request,timeout=3)
 
-def issue_local_token(subject):
+def issue_local_token(subject, lifetime=900):
     env=load_operator_environment()
     with patch.dict(os.environ,{k:v for k,v in env.items() if k.startswith(('CLAIMS_','POLICY_'))}):
         from claims_triage.security import issue_token
-        return issue_token(subject)
+        return issue_token(subject,lifetime=lifetime)
 
 def diagnostics():
     token=issue_local_token('demo-admin')
@@ -209,12 +209,23 @@ def require_free_ports(env):
             try:probe.bind(('127.0.0.1',port))
             except OSError:raise ValueError('local_demo_port_in_use') from None
 
+def stop_demo(env):
+    running=subprocess.check_output(compose_command()+['ps','--status','running','--services'],env=env,text=True,timeout=20).split()
+    was_running='backend' in running
+    before=subprocess.check_output(compose_command()+['logs','--no-color','backend'],env=env,text=True,timeout=20).count('Application shutdown complete.') if was_running else 0
+    subprocess.run(compose_command()+['stop','--timeout','130'],env=env,check=True,timeout=150)
+    if was_running:
+        after=subprocess.check_output(compose_command()+['logs','--no-color','backend'],env=env,text=True,timeout=20).count('Application shutdown complete.')
+        if after<=before:raise ValueError('graceful_shutdown_not_observed')
+    subprocess.run(compose_command()+['down','--timeout','130'],env=env,check=True,timeout=150)
+    return {'stopped':True,'budget_volume':'retained','operator_state':'retained','graceful_shutdown':'passed' if was_running else 'not_running'}
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
     up=commands.add_parser('up');up.add_argument('--without-corpus',action='store_true')
     for name in ['status','restart','down','promote']:commands.add_parser(name)
-    token=commands.add_parser('token');token.add_argument('--subject',required=True)
+    token=commands.add_parser('token');token.add_argument('--subject',required=True);token.add_argument('--lifetime',type=int,default=900)
     args=parser.parse_args()
     try:
         if args.command=='up':
@@ -235,7 +246,7 @@ def main():
         body=read_operator()
         if args.command=='token':
             # Intentional operator-only stdout; never an HTTP issuer or startup log.
-            print(issue_local_token(args.subject))
+            print(issue_local_token(args.subject,args.lifetime))
             return 0
         if args.command=='status':
             print(json.dumps({'mode':body['mode'],'project':PROJECT,'health':health(),'providers':'disabled','review_storage':'process-local','budget_storage':'retained named SQLite volume'}));return 0
@@ -257,8 +268,7 @@ def main():
             subprocess.run(compose_command()+['restart','--timeout','130','backend'],env=env,check=True)
             result=wait_ready(body['mode'])
         else:
-            subprocess.run(compose_command()+['down','--timeout','130'],env=env,check=True)
-            result={'stopped':True,'budget_volume':'retained','operator_state':'retained'}
+            result=stop_demo(env)
         print(json.dumps(result));return 0
     except (OSError,ValueError,subprocess.SubprocessError) as exc:
         # Never print subprocess env, private JSON, JWTs or credential-bearing URLs.

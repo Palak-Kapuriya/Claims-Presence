@@ -14,7 +14,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.sprint15_smoke import (API, assert_safe, load_scenarios, operator_python,
-    request, restart_check, token, wait_ready)
+    request, restart_check, token, wait_ready, operator)
 
 FRONTEND = 'http://127.0.0.1:5173'
 
@@ -222,6 +222,29 @@ def run(*, require_corpus, python, restart, chromium):
                 page.get_by_role('button', name='Use local token', exact=True).click()
             assert invalid.value.status == 401
             page.get_by_text('Demo authentication failed (401).', exact=True).wait_for()
+            # A genuinely signed short-lived local token expires on the real
+            # clock. UI refuses dispatch; the real server independently denies it.
+            expired=operator(['token','--subject','demo-reviewer-a','--lifetime','1'],python=python).strip()
+            page.wait_for_timeout(1500)
+            expired_requests=[]
+            def observe_expired(req):
+                if req.url==API+'/api/v1/session':expired_requests.append(True)
+            page.on('request',observe_expired)
+            try:
+                page.get_by_label('Local access token',exact=True).fill(expired)
+                page.get_by_role('button',name='Use local token',exact=True).click()
+                page.get_by_text('Demo session expired. Issue a new local token.',exact=True).wait_for()
+                assert not expired_requests
+                request('/api/v1/session',access=expired,expected=401)
+            finally:page.remove_listener('request',observe_expired)
+            short=operator(['token','--subject','demo-reviewer-a','--lifetime','3'],python=python).strip()
+            login(page,short,'demo-reviewer-a')
+            page.get_by_label('Synthetic scenario',exact=True).select_option('baggage')
+            page.locator('[name="incident_description"]').fill('SYN-S15-EXPIRY-PRIVATE-DRAFT')
+            page.get_by_label('Local access token',exact=True).wait_for(timeout=10_000)
+            assert_intake_cleared(page)
+            assert page.get_by_text('Authenticated synthetic identity.',exact=True).count()==0
+            request('/api/v1/session',access=short,expected=401)
             for row in rows:
                 access = accesses[row['subject']]
                 request('/api/v1/claims/' + row['claim_id'] + '/review', access=access, expected=404)
@@ -280,7 +303,7 @@ def run(*, require_corpus, python, restart, chromium):
             request('/api/v1/claims/SYN-001/review',access=admin,method='PATCH',body={'status':'needs_more_information'},expected=404)
             logout(page)
             report = {'boundary': 'real_chromium_ui_loopback_api_graph_stdio_mcp',
-                'scenarios': outcomes, 'invalid_token_ui': 'passed', 'wrong_reviewer_ui': 'passed',
+                'scenarios': outcomes, 'invalid_token_ui': 'passed','expired_token_ui_and_server':'passed','native_session_expiry_cleanup':'passed', 'wrong_reviewer_ui': 'passed',
                 'genuine_source_coverage': 'verified' if require_corpus else 'unavailable_missing_corpus',
                 'provider_calls': 0, 'response_routes_mocked': False,'audit_role_claim_modify_denied':'passed'}
             if restart:
