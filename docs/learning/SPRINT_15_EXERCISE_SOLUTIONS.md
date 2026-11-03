@@ -10,9 +10,9 @@
 
 **Concept:** `GET /health/live` answers whether the process is responsive; `GET /health/ready` answers whether configured prerequisites can serve genuine work. The compatibility `/health` endpoint is **not** a readiness check. In no-corpus mode, the expected pair is **live 200 / ready 503**.
 
-**Implementation approach:** Place a public, read-only status component alongside (not inside) the administrator-only `Observability` panel. Fetch the two fixed loopback endpoints independently using the existing `base` resolved by `localApiBase`; do not accept a URL from documents or users. Render one of `healthy`, `unavailable`, or `checking` for each. Interpret HTTP 503 from readiness as `unavailable`, not as a failed liveness probe. Display only safe public status fields, never exception text, file paths, tokens or protected diagnostics. Keep administrator-only metrics behind existing authentication.
+**Implemented on this branch:** `frontend/src/LocalHealthStatus.tsx` is integrated into `frontend/src/main.tsx` for the local demo, alongside (not inside) the administrator-only `Observability` panel. It displays independent public probe statuses with safe messaging. Fetch the two fixed loopback endpoints independently using the existing `base` resolved by `localApiBase`; do not accept a URL from documents or users. Render one of `healthy`, `unavailable`, or `checking` for each. Interpret HTTP 503 from readiness as `unavailable`, not as a failed liveness probe. Display only safe public status fields, never exception text, file paths, tokens or protected diagnostics. Keep administrator-only metrics behind existing authentication.
 
-**Example logic (illustrative, not a claim of merged implementation):**
+**Core logic (excerpt of the added component):**
 
 ```tsx
 type Probe = 'checking' | 'healthy' | 'unavailable';
@@ -159,4 +159,4 @@ The smoke script uses an isolated empty corpus for this mode, deterministic extr
 
 ## What remains to execute
 
-These worked solutions cover the six questions, exact commands, implementation guidance, expected invariants and interview explanations. They do **not** claim to reproduce the six lost uncommitted implementations. To turn the answers into a newly verified implementation, use a functioning development runner to add the status UI and targeted regression tests, execute the browser and Docker checks, and attach actual logs. Keep the genuine Chubb comparison blocked until lawful exact artifacts are available. Do not overwrite the historical Sprint 15 report or alter the original learning guide.
+These worked solutions cover the six questions, exact commands, implementation guidance, expected invariants and interview explanations. Exercise 1's UI component was newly implemented and integrated on this branch, but has not been compiled or runtime-tested. Exercises 2–6 are repository-grounded worked procedures rather than newly executed tests or recreated versions of the six lost uncommitted implementations. To turn the answers into a newly verified implementation, use a functioning development runner to add the status UI and targeted regression tests, execute the browser and Docker checks, and attach actual logs. Keep the genuine Chubb comparison blocked until lawful exact artifacts are available. Do not overwrite the historical Sprint 15 report or alter the original learning guide.
