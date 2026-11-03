@@ -218,21 +218,20 @@ def test_signed_api_deadline_cancels_async_graph_without_storing_and_next_call_r
     asyncio.run(asyncio.wait_for(scenario(), 10))
 
 
-def test_concurrent_signed_duplicate_intake_runs_twice_but_preserves_one_immutable_brief(
+def test_concurrent_signed_duplicate_intake_executes_once_and_preserves_immutable_brief(
         monkeypatch, signed_demo):
     import claims_triage.supervisor as supervisor
     app, store, headers = signed_demo
 
     async def scenario():
-        both_entered = asyncio.Event()
+        entered, release = asyncio.Event(), asyncio.Event()
         calls = 0
 
         async def document(request, upstream):
             nonlocal calls
             calls += 1
-            if calls == 2:
-                both_entered.set()
-            await asyncio.wait_for(both_entered.wait(), 2)
+            entered.set()
+            await asyncio.wait_for(release.wait(), 5)
             return await DEFAULT_SPECIALISTS[AgentName.DOCUMENT](request, upstream)
 
         monkeypatch.setattr(supervisor, 'graph', build_graph(
@@ -241,13 +240,19 @@ def test_concurrent_signed_duplicate_intake_runs_twice_but_preserves_one_immutab
         async with httpx.AsyncClient(transport=transport, base_url='http://localhost', headers=headers) as client:
             bodies = [claim().model_dump(mode='json') for _ in range(2)]
             bodies[1]['claimed_amount_aud'] = 200
-            responses = await asyncio.gather(*[
-                client.post('/api/v1/claims/triage', json=body) for body in bodies])
+            first = asyncio.create_task(client.post('/api/v1/claims/triage', json=bodies[0]))
+            try:
+                await asyncio.wait_for(entered.wait(), 5)
+                duplicate = await client.post('/api/v1/claims/triage', json=bodies[1])
+                assert duplicate.status_code == 409  # Denied while the first graph is still running.
+            finally:
+                release.set()
+            responses = [await first, duplicate]
             assert sorted(r.status_code for r in responses) == [200, 409]
             winner = next(r for r in responses if r.status_code == 200)
             loser = next(r for r in responses if r.status_code == 409)
             assert loser.json() == {'detail': 'claim_id_already_registered'}
-            assert calls == 2  # Storage conflict does not promise deduplicated execution.
+            assert calls == 1  # In-flight identity reservation prevents duplicate graph work.
             before = store.read('SYN-001')
             assert len(store.items) == 1
             assert before[0].model_dump(mode='json') == winner.json()['review_brief']
@@ -258,6 +263,7 @@ def test_concurrent_signed_duplicate_intake_runs_twice_but_preserves_one_immutab
             progressed = store.read('SYN-001')
             replay = await client.post('/api/v1/claims/triage', json=bodies[1])
             assert replay.status_code == 409
+            assert calls == 1
             assert store.read('SYN-001') == progressed
             assert progressed[0] == before[0]
             assert progressed[1].decision == 'not_made'

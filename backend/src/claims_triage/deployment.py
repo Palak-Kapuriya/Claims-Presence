@@ -114,10 +114,9 @@ class Readiness:
         checks = {k: v for k, v in self.checks.items() if k.endswith('_artifacts')}
         try:
             # Read-only short connection: probes cannot initialize or repair accounting.
-            with sqlite3.connect(f'file:{self.config.budget_db}?mode=ro', uri=True, timeout=.2) as db:
-                row = db.execute('SELECT value FROM settings WHERE key="total"').fetchone()
-                if row is None:
-                    raise ValueError()
+            from claims_triage.model_runtime.ledger import accounting_snapshot, CEILING
+            with sqlite3.connect(self.config.budget_db.resolve().as_uri()+'?mode=ro', uri=True, timeout=.2) as db:
+                accounting_snapshot(db, CEILING)
             with tempfile.TemporaryFile(dir=self.config.budget_db.parent) as handle:
                 handle.write(b'write-probe')
             checks['budget'] = True

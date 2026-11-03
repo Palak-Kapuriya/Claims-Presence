@@ -1,6 +1,7 @@
 """Bounded process-local demo state. Authentication is enforced by the API; no persistence claims."""
 from collections import OrderedDict
 from threading import RLock
+from contextlib import contextmanager
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from claims_triage.agents.review import HumanReviewBrief
@@ -22,7 +23,19 @@ class ReviewProgress(ReviewUpdate):
 
 class DemoStore:
     def __init__(self,capacity=100):
-        self.capacity=capacity; self.items=OrderedDict(); self.lock=RLock()
+        self.capacity=capacity; self.items=OrderedDict(); self.lock=RLock(); self.pending=set()
+    @contextmanager
+    def intake(self, claim_id):
+        """Reserve a demo identity before work; release on cancellation/failure too."""
+        with self.lock:
+            if claim_id in self.items or claim_id in self.pending:
+                raise ValueError('claim_id_already_registered')
+            self.pending.add(claim_id)
+        try:
+            yield
+        finally:
+            with self.lock:
+                self.pending.discard(claim_id)
     def put(self,brief: HumanReviewBrief):
         with self.lock:
             if brief.claim_id in self.items:
@@ -33,6 +46,11 @@ class DemoStore:
         with self.lock:
             brief,progress=self.items[claim_id]
             return brief.model_copy(deep=True),progress.model_copy(deep=True)
+    def update_with_previous(self, claim_id, update, actor):
+        """Return the actual transition under the same lock as the mutation."""
+        with self.lock:
+            previous = self.items[claim_id][1].status
+            return previous, self.update(claim_id, update, actor=actor)
     def update(self,claim_id,update,actor="not_authenticated"):
         with self.lock:
             brief,old=self.items[claim_id]

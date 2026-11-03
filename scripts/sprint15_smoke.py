@@ -19,6 +19,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'backend/src')]
 API = 'http://127.0.0.1:8000'
+OPERATOR_SCRIPT = ROOT / 'scripts/local_demo.py'
 
 
 def operator_python():
@@ -29,7 +30,7 @@ def operator_python():
 
 
 def operator(command, *, python=None):
-    result = subprocess.run([python or operator_python(), str(ROOT / 'scripts/local_demo.py'), *command],
+    result = subprocess.run([python or operator_python(), str(OPERATOR_SCRIPT), *command],
         cwd=ROOT, capture_output=True, text=True, timeout=240)
     if result.returncode:
         raise RuntimeError('local_operator_operation_failed')

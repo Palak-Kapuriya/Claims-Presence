@@ -5,7 +5,7 @@ Unfinished reservations survive restarts and are never automatically refunded.
 import json
 import sqlite3
 from contextlib import contextmanager
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from uuid import uuid4
 
@@ -14,14 +14,52 @@ CEILING = Decimal('15')
 class BudgetError(ValueError): pass
 
 def money(value):
-    amount=Decimal(str(value))
+    try:
+        amount=Decimal(str(value))
+    except (InvalidOperation, ValueError):
+        raise BudgetError('configuration') from None
     if not amount.is_finite() or amount < 0: raise BudgetError('configuration')
     return amount
+
+def accounting_snapshot(db, total):
+    """Validate existing accounting without writes; corrupt rows never restore credit."""
+    try:
+        if db.execute('PRAGMA quick_check').fetchone() != ('ok',):
+            raise BudgetError('configuration')
+        row = db.execute("SELECT value FROM settings WHERE key='total'").fetchone()
+        if row is None or money(row[0]) != total:
+            raise BudgetError('configuration')
+        rows = db.execute('SELECT amount,actual,state FROM reservations').fetchall()
+        confirmed = active = Decimal('0')
+        outstanding = 0
+        for amount, actual, state in rows:
+            reserved = money(amount)
+            if reserved <= 0 or state not in {'reserved', 'dispatched', 'uncertain', 'reconciled', 'released'}:
+                raise BudgetError('configuration')
+            if state == 'reconciled':
+                used = money(actual)
+                if used > reserved and not db.execute("SELECT 1 FROM settings WHERE key='frozen'").fetchone():
+                    raise BudgetError('configuration')
+                confirmed += used
+            else:
+                if actual is not None:
+                    raise BudgetError('configuration')
+                if state != 'released':
+                    active += reserved
+                    outstanding += 1
+        return {'total': str(total), 'confirmed_usage': str(confirmed),
+                'active_reservations': str(active),
+                'available': str(max(Decimal('0'), total-confirmed-active)),
+                'outstanding_count': outstanding, 'overrun': confirmed+active > total}
+    except (sqlite3.Error, InvalidOperation, OverflowError):
+        raise BudgetError('configuration') from None
+
 
 class BudgetLedger:
     def __init__(self, path=Path('.cache/models/budget.sqlite3'), *, total='15', legacy_paths=None):
         self.path=Path(path)
         self.total=money(total)
+        self.initialized = self.path.exists()
         if self.total > CEILING: raise BudgetError('configuration')
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.transaction() as db:
@@ -46,12 +84,16 @@ class BudgetLedger:
                 if liability:
                     db.execute('INSERT INTO reservations VALUES (?,?,NULL,?)', ('legacy-liability', str(liability), 'uncertain'))
                 db.execute("INSERT INTO settings VALUES ('legacy_imported','true')")
+            accounting_snapshot(db, self.total)
+        self.initialized = True
 
     @contextmanager
     def transaction(self):
         db=sqlite3.connect(self.path, timeout=10, isolation_level=None)
         try:
             db.execute('BEGIN IMMEDIATE')
+            if self.initialized:
+                accounting_snapshot(db, self.total)
             yield db
             db.commit()
         except BaseException:
@@ -60,13 +102,7 @@ class BudgetLedger:
         finally: db.close()
 
     def _snapshot(self, db):
-        rows=db.execute('SELECT amount,actual,state FROM reservations').fetchall()
-        confirmed=sum((money(actual) for _,actual,state in rows if state=='reconciled'), Decimal('0'))
-        active=sum((money(amount) for amount,_,state in rows if state in {'reserved','dispatched','uncertain'}), Decimal('0'))
-        return {'total':str(self.total), 'confirmed_usage':str(confirmed), 'active_reservations':str(active),
-                'available':str(max(Decimal('0'),self.total-confirmed-active)),
-                'outstanding_count':sum(state in {'reserved','dispatched','uncertain'} for _,_,state in rows),
-                'overrun':confirmed+active > self.total}
+        return accounting_snapshot(db, self.total)
 
     def snapshot(self):
         with self.transaction() as db: return self._snapshot(db)

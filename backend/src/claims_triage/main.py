@@ -3,11 +3,11 @@ from claims_triage.model_runtime.telemetry import span, telemetry
 import base64
 import os
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Annotated
 from uuid import uuid4
 from claims_triage.security import authenticate, authorize, claim_permission, capability, audit, Identity, IDENTITIES, CLAIM_TEAMS, registry_lock
 from dataclasses import replace
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from claims_triage.schemas import Claim, TriageResponse
@@ -89,7 +89,7 @@ def workflow_dependency():
 
 @app.post('/api/v1/documents')
 async def upload_document(request: Request,
-                          document_id: str = Query(min_length=1, max_length=100),
+                          document_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100), Query()],
                           kind: Literal['claim_form', 'invoice', 'itinerary', 'police_report', 'other'] = 'other',
                           identity: Identity = Depends(claim_permission('document:parse'))):
     content = bytearray()
@@ -113,14 +113,23 @@ async def upload_document(request: Request,
 @app.post("/api/v1/claims/triage", response_model=TriageResponse)
 async def triage_claim(claim: Claim, request: Request, identity: Identity = Depends(authenticate), workflow=Depends(workflow_dependency)) -> TriageResponse:
     authorize(request, identity, 'claim:triage', claim.claim_id)
-    response = await atriage(claim, workflow)
-    if workflow is not None:
-        response.mode = "live_extraction"
-    if os.getenv("CLAIMS_LOCAL_REVIEW_DEMO") == "true" and request.client and request.client.host in {"127.0.0.1", "::1"}:
+    from contextlib import nullcontext
+    review_enabled = os.getenv("CLAIMS_LOCAL_REVIEW_DEMO") == "true" and request.client and request.client.host in {"127.0.0.1", "::1"}
+    if review_enabled:
         local_demo(request)
-        if response.review_brief is not None:
-            try: store.put(response.review_brief)
-            except ValueError: raise HTTPException(409, "claim_id_already_registered") from None
+    # Enter the reservation before running the graph, without holding the store lock.
+    reservation = store.intake(claim.claim_id) if review_enabled else nullcontext()
+    try:
+        with reservation:
+            response = await atriage(claim, workflow)
+            if workflow is not None:
+                response.mode = "live_extraction"
+            if review_enabled and response.review_brief is not None:
+                store.put(response.review_brief)
+    except ValueError as exc:
+        if str(exc) == 'claim_id_already_registered':
+            raise HTTPException(409, "claim_id_already_registered") from None
+        raise
     return response
 
 # Every demo read/write requires an actual loopback peer; forwarding headers are ignored.
@@ -150,8 +159,7 @@ def review_progress(claim_id: str, identity: Identity = Depends(claim_permission
 @app.patch('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
 def update_review(claim_id: str, update: ReviewUpdate, request: Request, identity: Identity = Depends(claim_permission('review:update'))):
     try:
-        old = store.read(claim_id)[1].status
-        progress = store.update(claim_id, update, actor=identity.subject)
+        old, progress = store.update_with_previous(claim_id, update, actor=identity.subject)
         request.state.transition = {'from': old, 'to': progress.status}
         return progress
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None

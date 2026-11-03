@@ -52,14 +52,21 @@ def valid_vectors(vectors, count):
     if len(vectors) != count or not vectors or not vectors[0]:
         raise RagError('Missing embeddings')
     dimension = len(vectors[0])
-    if any(len(v) != dimension or not all(math.isfinite(x) for x in v) or sum(x*x for x in v) <= 0 for v in vectors):
+    if any(len(v) != dimension or not all(math.isfinite(x) for x in v) or not math.isfinite(sum(x*x for x in v)) or sum(x*x for x in v) <= 0 for v in vectors):
         raise RagError('Corrupt, zero, non-finite or mismatched embedding vectors')
 
 
 def cosine(left, right):
     if len(left) != len(right):
         raise RagError('Embedding dimensions differ')
-    return sum(a*b for a,b in zip(left,right)) / math.sqrt(sum(x*x for x in left) * sum(x*x for x in right))
+    valid_vectors([left, right], 2)
+    # Normalize before multiplication so even finite norms cannot overflow as a product.
+    lnorm = math.sqrt(sum(x*x for x in left))
+    rnorm = math.sqrt(sum(x*x for x in right))
+    score = sum((a/lnorm)*(b/rnorm) for a,b in zip(left,right))
+    if not math.isfinite(score):
+        raise RagError('Non-finite cosine score')
+    return max(-1.0, min(1.0, score))
 
 
 class Semantic:
