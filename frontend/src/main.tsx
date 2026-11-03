@@ -5,6 +5,7 @@ import {ReviewDashboard, type Brief} from './ReviewDashboard';
 
 import {demoSession} from './session';
 import {Observability} from './Observability';
+import {LocalHealthStatus} from './LocalHealthStatus';
 import {DemoLogin} from './DemoLogin';
 import scenarios from './demoScenarios.json';
 import {localApiBase} from './localApiBase';
@@ -114,7 +115,7 @@ function App() {
   }
   const brief=result?.review_brief??existingBrief;
   return <main><h1>Australian travel claims triage</h1><p>Synthetic demonstration only. All claims require human review. No approval or rejection is made.</p>
-    {localDemo&&<><DemoLogin base={base}/><Observability base={base}/></>}
+    {localDemo&&<><LocalHealthStatus base={base}/><DemoLogin base={base}/><Observability base={base}/></>}
     <section aria-label="Synthetic demonstration scenarios"><h2>Provider-disabled local demonstration</h2><p>All scenario inputs and history are synthetic. Document loading calls the real upload parser and graph; no model provider is used. Verified policy references require actual local registered PDS/model artifacts. Missing artifacts produce abstention, never substitute citations.</p>
       <label>Synthetic scenario<select aria-label="Synthetic scenario" value={scenarioId} onChange={e=>chooseScenario(e.target.value)}><option value="">Choose a synthetic example</option>{scenarios.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
       {scenario&&<p>This example uses {scenario.claim_id}; authenticate as {scenario.subject} or an identity already permitted for that claim. No permission is granted by choosing it.</p>}
