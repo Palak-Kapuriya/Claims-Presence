@@ -156,11 +156,45 @@ def submit(page, *, expected=200):
     return result
 
 
+def verify_pending_review_save(page):
+    """Delay an actual upstream save; editing/duplicate saves must be serialized."""
+    from playwright.sync_api import expect
+    dashboard = page.get_by_role('region', name='Human review dashboard')
+    notes = dashboard.get_by_label('Demonstration reviewer notes', exact=True)
+    notes.fill('Synthetic pending save snapshot.')
+    pending = []
+    pattern = API + '/api/v1/claims/*/review'
+    def hold(route):
+        if route.request.method != 'PATCH':
+            return route.continue_()
+        response = route.fetch()
+        assert response.status == 200
+        pending.append((route, response))
+    page.route(pattern, hold)
+    try:
+        dashboard.get_by_role('button', name='Save notes', exact=True).click()
+        for _ in range(100):
+            if pending:
+                break
+            page.wait_for_timeout(50)
+        assert len(pending) == 1
+        expect(notes).to_be_disabled()
+        expect(dashboard.get_by_role('button', name='Save notes', exact=True)).to_be_disabled()
+        expect(dashboard.get_by_role('button', name='Request more information', exact=True)).to_be_disabled()
+    finally:
+        for route, response in pending:
+            route.fulfill(response=response)
+        page.unroute(pattern, hold)
+    expect(notes).to_be_enabled()
+    expect(notes).to_have_value('Synthetic pending save snapshot.')
+
+
 def save_review(page, row):
     dashboard = page.get_by_role('region', name='Human review dashboard')
     with page.expect_response(lambda r: r.url.endswith('/review') and r.request.method == 'PATCH') as changed:
         dashboard.get_by_role('button', name='Start review', exact=True).click()
     assert changed.value.status == 200
+    verify_pending_review_save(page)
     dashboard.get_by_label('Demonstration reviewer notes', exact=True).fill('Synthetic browser verification note.')
     if row['id'] == 'missing':
         button, status = 'Request more information', 'needs_more_information'
@@ -359,6 +393,7 @@ def run(*, require_corpus, python, restart, chromium):
                 'genuine_source_coverage': 'verified' if require_corpus else 'unavailable_missing_corpus',
                 'provider_calls': 0, 'workflow_response_routes_mocked': False,
                 'focused_public_probe_routes_mocked': True,'audit_role_claim_modify_denied':'passed'}
+            report['pending_review_save_serialization'] = 'passed_actual_upstream_response_delayed'
             if restart:
                 report['restart'] = restart_check(require_corpus=require_corpus, python=python)
                 for source in rows:
