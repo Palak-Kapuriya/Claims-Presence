@@ -146,3 +146,17 @@ The routed SQLite restart-persistence learner exercise was separately authorized
 and completed before Sprint 14 in commit 4b9362c; preserve it unchanged.
 Do not start Sprint 15 or Sprint 16. Paid API spending remains US$0; hard ceiling
 remains US$15. Synthetic local test success is not production or policy readiness.
+
+
+Sprint 15 was explicitly authorized and implemented on
+`build/sprint15-deployment-integration`, based on Sprint 14 e7753bd. Preserve the
+fixed-loopback provider-disabled demo, private local JWT handling, continuity
+guards and retained named SQLite volume. Canonical startup is scripts/local_demo.py;
+full policy readiness requires verified real sources and pinned model artifacts.
+Degraded startup must verify positive MCP/accounting health, not merely HTTP503.
+Read docs/sprint15/final-report.md, audit.md and failure-register.md for evidence
+and limitations. Do not imply synthetic tests demonstrate genuine-policy quality.
+The six practice exercises in docs/learning/SPRINT_15_LEARNING.md are intentionally
+unsolved; do not implement them without a separate user request. Preserve the
+separately completed Sprint13 SQLite exercise. Do not start Sprint16, merge or
+modify main/archive/previous sprint branches. Paid application API spending US$0.

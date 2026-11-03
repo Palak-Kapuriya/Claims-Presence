@@ -274,6 +274,17 @@ corpus is baked into images. `/health/live` reports process health; cached
 Follow [the executable operator runbook](docs/operations_runbook.md) for artifact
 staging, secret setup, build/start, authentication, smoke, stop/restart and backup.
 [Readiness and limitations](docs/deployment_readiness.md) records the audit, limits,
-Linux host-network trust boundary and deliberately unimplemented SQLite learner
-exercise. This is a synthetic local demo, not external staging or production
+Linux host-network trust boundary. The SQLite restart-persistence learner
+exercise was subsequently authorized and completed before Sprint 14. This is a synthetic local demo, not external staging or production
 certification. Do not remove the budget volume or reset its ledger.
+
+
+## Sprint 15: reproducible local demonstration
+
+Follow the [single local startup and three-scenario walkthrough](docs/sprint15/demo.md).
+The provider-disabled Linux demo has real Chromium/API/restart evidence, with
+conditional readiness because genuine PDS/model artifacts remain unavailable.
+See [exact results and limitations](docs/sprint15/final-report.md),
+[independent audit](docs/sprint15/audit.md), and the required
+[learning guide with unsolved practice exercises](docs/learning/SPRINT_15_LEARNING.md).
+No public deployment or paid provider calls were made.

@@ -114,3 +114,15 @@ Execution results belong in the Sprint 15 validation record. The existence of
 these scripts or a prior Sprint 13/14 pass is not evidence that this checkout's
 current container/browser run passed. Keep missing prerequisites and skipped
 source coverage visible in that record.
+
+
+## Verified execution prerequisites and final results
+
+This workspace used host Python3.12.14, Node24.19.0/npm11.9.0,
+Playwright1.62.0 with Debian Chromium154.0.8037.57 at `/usr/bin/chromium`,
+Docker28.4, and existing pinned application dependencies. No browser dependency
+was installed by this sprint. A fresh host needs a trusted supported browser and
+Playwright installation; no untrusted executable acquisition is part of the launcher.
+The browser additionally proves real signed-token expiry and native clock-driven
+session/draft cleanup. See [final results](final-report.md) for exact counts and
+[failures/audit](failure-register.md) for resolved findings.
