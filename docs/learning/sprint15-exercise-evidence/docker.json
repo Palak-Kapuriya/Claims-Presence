@@ -1,0 +1,12 @@
+{
+  "http_auth": "passed",
+  "real_graph": "passed",
+  "real_mcp_history": "passed",
+  "verified_citations": 0,
+  "readiness": "unavailable",
+  "corpus_mode": "missing-corpus-abstention",
+  "decision": "not_made",
+  "human_review_required": true,
+  "container_recreate_budget": "preserved",
+  "graceful_shutdown": "passed"
+}

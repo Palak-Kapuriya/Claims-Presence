@@ -1,0 +1,29 @@
+{
+  "backend": {
+    "passed": 679,
+    "skipped": 25,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest tests -q -ra"
+  },
+  "frontend": {
+    "named_tests_passed": 7,
+    "typescript": "passed",
+    "production_build": "passed"
+  },
+  "focused": {
+    "passed": 7,
+    "authorization_cases": 6,
+    "backup_cases": 1
+  },
+  "paid_application_api_spend_usd": "0",
+  "policy_checks": {
+    "unknown-insurer": {
+      "exit_status": 2,
+      "result": "unknown_insurer_denied"
+    },
+    "chubb-au": {
+      "exit_status": 1,
+      "result": "blocked_missing_verified_index"
+    }
+  }
+}
