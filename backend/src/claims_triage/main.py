@@ -21,6 +21,10 @@ from claims_triage.documents.parsing import MAX_FILE_BYTES, ParseIssue, parse_by
 
 from claims_triage.deployment import lifespan
 from claims_triage.admission import AdmissionLimit
+from claims_triage.hosted.config import enabled as hosted_enabled
+from claims_triage.hosted import service as hosted_service
+from claims_triage.hosted.api import call as hosted_call
+from claims_triage.hosted.storage import StateUnavailable
 
 app = FastAPI(title="Australian Claims Triage", version="0.1.0", lifespan=lifespan)
 # Validation responses must not echo narratives, document bytes, tokens or values.
@@ -41,14 +45,26 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 async def security_audit(request: Request, call_next):
     request.state.correlation_id = str(uuid4())
     protected = request.url.path.startswith('/api/v1/')
+    async def append(status):
+        if hosted_enabled() and getattr(request.state, 'audit_committed', False):
+            return
+        if hosted_enabled() and getattr(request.state, 'subject', None):
+            await asyncio.to_thread(hosted_service.audit_append, request, status)
+        else:
+            audit.append(request, status)
     try:
         with span('request', trace_id=request.state.correlation_id) as request_span:
             response = await call_next(request)
             request_span['status']='ok' if response.status_code<400 else 'failed'
     except Exception:
-        if protected: audit.append(request, 500)
+        if protected:
+            try: await append(500)
+            except StateUnavailable: pass
         raise
-    if protected: audit.append(request, response.status_code)
+    if protected:
+        try: await append(response.status_code)
+        except StateUnavailable:
+            return JSONResponse({'detail': 'durable_audit_unavailable'}, status_code=503)
     response.headers['X-Request-ID'] = request.state.correlation_id
     return response
 
@@ -112,6 +128,18 @@ async def upload_document(request: Request,
 
 @app.post("/api/v1/claims/triage", response_model=TriageResponse)
 async def triage_claim(claim: Claim, request: Request, identity: Identity = Depends(authenticate), workflow=Depends(workflow_dependency)) -> TriageResponse:
+    if hosted_enabled():
+        lease = await asyncio.to_thread(hosted_call, hosted_service.intake_start, identity.subject, claim.claim_id)
+        request.state.action = 'claim:triage'; request.state.claim_id = claim.claim_id
+        try:
+            response = await atriage(claim, workflow)
+            if response.review_brief is None:
+                raise HTTPException(503, 'review_brief_unavailable')
+            await asyncio.to_thread(hosted_call, hosted_service.intake_finish, identity.subject, claim.claim_id, lease, response.review_brief, hosted_service.event_for(request, 200))
+            request.state.audit_committed = True
+            return response
+        finally:
+            await asyncio.to_thread(hosted_call, hosted_service.intake_release, claim.claim_id, lease)
     authorize(request, identity, 'claim:triage', claim.claim_id)
     from contextlib import nullcontext
     review_enabled = os.getenv("CLAIMS_LOCAL_REVIEW_DEMO") == "true" and request.client and request.client.host in {"127.0.0.1", "::1"}
@@ -134,6 +162,8 @@ async def triage_claim(claim: Claim, request: Request, identity: Identity = Depe
 
 # Every demo read/write requires an actual loopback peer; forwarding headers are ignored.
 def local_demo(request: Request):
+    if hosted_enabled():
+        return  # Hosted routes still require verified auth and transactional object scope.
     if os.getenv('CLAIMS_LOCAL_REVIEW_DEMO') != 'true':
         raise HTTPException(404, 'local_review_demo_disabled')
     if request.client is None or request.client.host not in {'127.0.0.1','::1'}:
@@ -148,16 +178,25 @@ from claims_triage.agents.review import HumanReviewBrief
 
 @app.get('/api/v1/claims/{claim_id}/review-brief', response_model=HumanReviewBrief, dependencies=[Depends(local_demo)])
 def review_brief(claim_id: str, identity: Identity = Depends(claim_permission('brief:read'))):
+    if hosted_enabled():
+        return JSONResponse(hosted_call(hosted_service.claim_read, identity.subject, claim_id, True))
     try: return store.read(claim_id)[0]
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
 
 @app.get('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
 def review_progress(claim_id: str, identity: Identity = Depends(claim_permission('review:read'))):
+    if hosted_enabled():
+        return JSONResponse(hosted_call(hosted_service.claim_read, identity.subject, claim_id))
     try: return store.read(claim_id)[1]
     except KeyError: raise HTTPException(404,'demo_claim_not_found') from None
 
 @app.patch('/api/v1/claims/{claim_id}/review', response_model=ReviewProgress, dependencies=[Depends(local_demo)])
 def update_review(claim_id: str, update: ReviewUpdate, request: Request, identity: Identity = Depends(claim_permission('review:update'))):
+    if hosted_enabled():
+        old, progress = hosted_call(hosted_service.review_update, identity.subject, claim_id, update, request.headers.get('if-match'), hosted_service.event_for(request, 200))
+        request.state.audit_committed = True
+        request.state.transition = {'from': old, 'to': progress['status']}
+        return JSONResponse(progress)
     try:
         old, progress = store.update_with_previous(claim_id, update, actor=identity.subject)
         request.state.transition = {'from': old, 'to': progress.status}
@@ -168,6 +207,8 @@ def update_review(claim_id: str, update: ReviewUpdate, request: Request, identit
 
 @app.get('/api/v1/session')
 def session(identity: Identity = Depends(authenticate)):
+    if hosted_enabled():
+        return hosted_call(hosted_service.session, identity.subject)
     return {'subject': identity.subject, 'role': identity.role, 'team': identity.team,
             'permitted_claims': sorted(c for c in CLAIM_TEAMS if permitted(identity, 'brief:read', c))}
 
@@ -180,7 +221,11 @@ class AssignmentUpdate(BaseModel):
     assigned: bool
 
 @app.patch('/api/v1/demo/assignments')
-def assignment_update(update: AssignmentUpdate, identity: Identity = Depends(capability('assignments:manage'))):
+def assignment_update(update: AssignmentUpdate, request: Request, identity: Identity = Depends(capability('assignments:manage'))):
+    if hosted_enabled():
+        result = hosted_call(hosted_service.assignment, identity.subject, update, hosted_service.event_for(request, 200))
+        request.state.audit_committed = True
+        return result
     with registry_lock:
         target = IDENTITIES.get(update.subject)
         if target is None or target.role != 'reviewer' or CLAIM_TEAMS.get(update.claim_id) != target.team:
@@ -197,7 +242,11 @@ class IdentityUpdate(BaseModel):
     active: bool
 
 @app.patch('/api/v1/demo/identities')
-def identity_update(update: IdentityUpdate, identity: Identity = Depends(capability('identities:manage'))):
+def identity_update(update: IdentityUpdate, request: Request, identity: Identity = Depends(capability('identities:manage'))):
+    if hosted_enabled():
+        result = hosted_call(hosted_service.activation, identity.subject, update, hosted_service.event_for(request, 200))
+        request.state.audit_committed = True
+        return result
     with registry_lock:
         target = IDENTITIES.get(update.subject)
         if target is None or target.role == 'administrator':
@@ -207,11 +256,17 @@ def identity_update(update: IdentityUpdate, identity: Identity = Depends(capabil
 
 @app.get('/api/v1/demo/audit')
 def audit_metadata(identity: Identity = Depends(capability('audit:read'))):
+    if hosted_enabled():
+        return hosted_call(hosted_service.administrative_read, identity.subject, 'audit')
     return {'storage': 'bounded_in_memory_not_tamper_proof', 'events': audit.read()}
 
 
 @app.get('/api/v1/demo/observability')
 def observability(identity: Identity = Depends(capability('audit:read'))):
+    if hosted_enabled():
+        budget = hosted_call(hosted_service.administrative_read, identity.subject, 'budget')
+        return {'metrics': telemetry.snapshot(), 'budget': budget, 'timeline': telemetry.read(),
+                'limitations': 'Hosted synthetic preview: Firestore accounting and audit; telemetry is process-local.'}
     # Existing admin capability includes local-mode and actual-loopback authentication.
     from claims_triage.model_runtime.ledger import BudgetLedger
     try:
@@ -241,3 +296,17 @@ def diagnostics(request: Request, identity: Identity = Depends(capability('audit
     return {'status': state.public()['status'] if state else 'unavailable',
             'checks': state.checks if state else {},
             'limitations': 'Local demo only; artifact presence is not retrieval certification.'}
+
+
+@app.exception_handler(StateUnavailable)
+async def safe_hosted_storage_error(request, exc):
+    return JSONResponse({'detail': 'durable_state_unavailable'}, status_code=503)
+
+@app.get('/health/startup')
+def startup_health(request: Request):
+    state = getattr(request.app.state, 'readiness', None)
+    healthy = state and not state.stopping and state.checks.get('budget') and state.checks.get('mcp')
+    return JSONResponse({'status': 'operational' if healthy else 'unavailable'}, status_code=200 if healthy else 503)
+
+from claims_triage.hosted.boundary import HostedBoundary
+app.add_middleware(HostedBoundary)

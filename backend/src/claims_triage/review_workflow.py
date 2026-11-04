@@ -16,7 +16,7 @@ class ReviewUpdate(BaseModel):
 
 class ReviewProgress(ReviewUpdate):
     claim_id: str
-    storage: Literal['bounded_in_memory_demo_lost_on_restart'] = 'bounded_in_memory_demo_lost_on_restart'
+    storage: Literal['bounded_in_memory_demo_lost_on_restart','durable_firestore_preview'] = 'bounded_in_memory_demo_lost_on_restart'
     reviewer_identity: str = Field(default='not_authenticated', max_length=100)
     decision: Literal['not_made'] = 'not_made'
     human_review_required: Literal[True] = True

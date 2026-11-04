@@ -68,3 +68,6 @@ volumes:
 secrets:
   proxy_ca:
     file: ${CODEX_PROXY_CERT:-/etc/ssl/certs/ca-certificates.crt}
+# Cloud Run uses deploy/cloud-run.service.template.yaml, not this host-network demo.
+# The shared image entrypoint retains 127.0.0.1 for controlled-local; only the
+# separately validated hosted-preview profile binds 0.0.0.0:$PORT.

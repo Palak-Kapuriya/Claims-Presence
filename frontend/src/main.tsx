@@ -8,7 +8,10 @@ import {Observability} from './Observability';
 import {LocalHealthStatus} from './LocalHealthStatus';
 import {DemoLogin} from './DemoLogin';
 import scenarios from './demoScenarios.json';
-import {localApiBase} from './localApiBase';
+import {previewBase} from './previewConfig';
+import {HostedLogin} from './HostedLogin';
+const previewEnv=(import.meta as ImportMeta & {env:Record<string,string|undefined>}).env;
+const hostedPreview=previewEnv.VITE_HOSTED_PREVIEW==='true';
 const localDemo=(import.meta as ImportMeta & {env:{VITE_LOCAL_AUTH_DEMO?:string}}).env.VITE_LOCAL_AUTH_DEMO==='true' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);
 
 type ExecutionStatus = 'completed' | 'not_configured' | 'failed' | 'timed_out' | 'blocked';
@@ -27,7 +30,7 @@ const emptyForm=()=>({claim_id:'',customer_id:'',incident_date:'',state:'ACT',in
 const subscribeSession=(listener:()=>void)=>demoSession.subscribe(listener);
 const readSessionSnapshot=()=>demoSession.snapshot;
 let base='';let configurationError='';
-try{base=localApiBase((import.meta as ImportMeta & {env:{VITE_API_BASE?:string}}).env.VITE_API_BASE);}catch(e){configurationError=e instanceof Error?e.message:'Invalid local API configuration.';}
+try{base=previewBase(previewEnv,window.location.origin);}catch{configurationError='Invalid or unapproved API configuration.';}
 
 function App() {
   const sessionVersion=useSyncExternalStore(subscribeSession,readSessionSnapshot);
@@ -53,7 +56,7 @@ function App() {
   useEffect(()=>{
     if(!demoSession.identity)return;
     const version=demoSession.version;const abort=new AbortController();
-    void fetch(`${base}/api/v1/policies/catalog`,{headers:demoSession.headers(),signal:abort.signal}).then(async response=>{
+    void fetch(`${base}/api/v1/policies/catalog`,{redirect:'error',headers:demoSession.headers(),signal:abort.signal}).then(async response=>{
       if(!response.ok)throw Error('Registered policy catalog unavailable.');
       const data=await response.json() as Catalog;
       if(version===demoSession.version&&!abort.signal.aborted)setCatalog(data);
@@ -70,7 +73,7 @@ function App() {
     const selected=scenarios.find(s=>s.id===id);
     setForm(selected?{claim_id:selected.claim_id,customer_id:selected.customer_id,incident_date:selected.incident_date,state:'NSW',incident_description:selected.description,amount:String(selected.amount),incident_type:selected.incident_type}:emptyForm());
   }
-  function begin(){controller.current?.abort();const abort=new AbortController();controller.current=abort;return {abort,run:++epoch.current,session:demoSession.version,headers:demoSession.headers()};}
+  function begin(){controller.current?.abort();const abort=new AbortController();controller.current=abort;return {abort,run:++epoch.current,session:demoSession.version,redirect:'error',headers:demoSession.headers()};}
   async function uploadFiles(files:{file:File;kind:string}[]){
     if(!files.length)return;
     if(!allowed){setError('Use a claim assigned to this synthetic identity.');return;}
@@ -84,7 +87,7 @@ function App() {
         if(!current())return;
         if(item.file.size>512*1024)throw Error('Each file must be at most 512 KiB.');
         const id=`SYN-DOC-${Date.now()}-${index}`;
-        const response=await fetch(`${base}/api/v1/documents?claim_id=${encodeURIComponent(claimId)}&document_id=${id}&kind=${item.kind}`,{method:'POST',headers:{...request.headers,'Content-Type':item.file.type||(item.file.name.endsWith('.txt')?'text/plain':'application/octet-stream')},body:item.file,signal:request.abort.signal});
+        const response=await fetch(`${base}/api/v1/documents?claim_id=${encodeURIComponent(claimId)}&document_id=${id}&kind=${item.kind}`,{redirect:'error',method:'POST',headers:{...request.headers,'Content-Type':item.file.type||(item.file.name.endsWith('.txt')?'text/plain':'application/octet-stream')},body:item.file,signal:request.abort.signal});
         if(!response.ok)throw Error(`Document could not be parsed (${response.status}). No unsupported content was attached.`);
         added.push((await response.json()).document as DocumentInput);
       }
@@ -97,9 +100,9 @@ function App() {
     const request=begin();const current=()=>request.run===epoch.current&&request.session===demoSession.version&&!request.abort.signal.aborted;
     setBusy(true);setError('');clearResults();
     try{
-      const response=await fetch(`${base}/api/v1/claims/triage`,{method:'POST',headers:{...request.headers,'Content-Type':'application/json'},signal:request.abort.signal,
+      const response=await fetch(`${base}/api/v1/claims/triage`,{redirect:'error',method:'POST',headers:{...request.headers,'Content-Type':'application/json'},signal:request.abort.signal,
         body:JSON.stringify({claim_id:form.claim_id,insurance_type:'travel',state:form.state,incident_description:form.incident_description,claimed_amount_aud:Number(form.amount),documents,synthetic_customer_id:form.customer_id||null,incident_date:form.incident_date||null,incident_type:form.incident_type,policy_selection:Object.values(policy).some(Boolean)?policy:null})});
-      if(response.status===409)throw Error('This claim is already registered. Open its existing brief; stored evidence cannot be overwritten. Restarting the local service clears demo briefs, never budget accounting.');
+      if(response.status===409)throw Error('This claim is already registered. Open its existing brief; stored evidence cannot be overwritten. Use the existing brief; hosted preview records are durable and cannot be overwritten.');
       if(!response.ok)throw Error(`Request failed (${response.status}). Check the form, session and backend.`);
       const data=await response.json() as Result;if(current())setResult(data);
     }catch(e){if(current())setError(e instanceof Error?e.message:'Request failed');}
@@ -108,14 +111,14 @@ function App() {
   async function openExisting(){
     if(!allowed)return;const request=begin();const current=()=>request.run===epoch.current&&request.session===demoSession.version&&!request.abort.signal.aborted;
     setBusy(true);setError('');clearResults();
-    try{const response=await fetch(`${base}/api/v1/claims/${encodeURIComponent(form.claim_id)}/review-brief`,{headers:request.headers,signal:request.abort.signal});
+    try{const response=await fetch(`${base}/api/v1/claims/${encodeURIComponent(form.claim_id)}/review-brief`,{redirect:'error',headers:request.headers,signal:request.abort.signal});
       if(!response.ok)throw Error(`Existing brief unavailable (${response.status}).`);
       const brief=await response.json() as Brief;if(current())setExistingBrief(brief);
     }catch(e){if(current())setError(e instanceof Error?e.message:'Existing brief unavailable.');}finally{if(current())setBusy(false);}
   }
   const brief=result?.review_brief??existingBrief;
   return <main><h1>Australian travel claims triage</h1><p>Synthetic demonstration only. All claims require human review. No approval or rejection is made.</p>
-    {localDemo&&<><LocalHealthStatus base={base}/><DemoLogin base={base}/><Observability base={base}/></>}
+    {(localDemo||hostedPreview)&&<><LocalHealthStatus base={base}/>{hostedPreview?<HostedLogin base={base}/>:<DemoLogin base={base}/>}<Observability base={base}/></>}
     <section aria-label="Synthetic demonstration scenarios"><h2>Provider-disabled local demonstration</h2><p>All scenario inputs and history are synthetic. Document loading calls the real upload parser and graph; no model provider is used. Verified policy references require actual local registered PDS/model artifacts. Missing artifacts produce abstention, never substitute citations.</p>
       <label>Synthetic scenario<select aria-label="Synthetic scenario" value={scenarioId} onChange={e=>chooseScenario(e.target.value)}><option value="">Choose a synthetic example</option>{scenarios.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
       {scenario&&<p>This example uses {scenario.claim_id}; authenticate as {scenario.subject} or an identity already permitted for that claim. No permission is granted by choosing it.</p>}

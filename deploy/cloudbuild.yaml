@@ -1,0 +1,10 @@
+# Configure the trigger manually: ^build/free-cloud-deployment$ only.
+# BUILD ONLY: publishing/deploying this image needs separate owner approval.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'deploy/backend.Dockerfile', '-t', '${_IMAGE}:$COMMIT_SHA', '.']
+images: ['${_IMAGE}:$COMMIT_SHA']
+substitutions:
+  _IMAGE: australia-southeast1-docker.pkg.dev/claims-presence-demo/claims-preview/backend
+options:
+  logging: CLOUD_LOGGING_ONLY

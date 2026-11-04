@@ -18,7 +18,7 @@ export class DemoSession {
   // Decoding only schedules UI cleanup; the server independently verifies JWTs.
   const body=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))) as {exp:number};
   if(!Number.isFinite(body.exp)||body.exp*1000<=this.now())throw Error('Demo session expired. Issue a new local token.');
-  const response=await fetcher(`${base}/api/v1/session`,{headers:{Authorization:`Bearer ${token}`}});
+  const response=await fetcher(`${base}/api/v1/session`,{redirect:'error',headers:{Authorization:`Bearer ${token}`}});
   if(!response.ok)throw Error(`Demo authentication failed (${response.status}).`);
   const identity=await response.json() as DemoIdentity;
   if(attempt!==this.generation)return;

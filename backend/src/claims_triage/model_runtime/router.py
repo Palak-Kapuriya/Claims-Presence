@@ -92,6 +92,8 @@ class ModelRouter:
     def last_usage(self, value): self._usage.set(value)
 
     def _gate(self, task):
+        if os.getenv('CLAIMS_DEPLOYMENT_PROFILE') == 'hosted-preview':
+            raise RouteError('disabled')
         if task == Task.DOCUMENT:
             ready=os.getenv('CLAIMS_EXTRACTOR')=='openai' and os.getenv('CLAIMS_ENABLE_LIVE_EXTRACTION')=='true'
         else:
@@ -194,7 +196,11 @@ class ModelRouter:
 def configured_router():
     try:
         catalog=Catalog.model_validate_json(os.getenv('CLAIMS_MODEL_CATALOG','{}'))
-        ledger=BudgetLedger(os.getenv('CLAIMS_BUDGET_DB','.cache/models/budget.sqlite3'))
+        if os.getenv('CLAIMS_DEPLOYMENT_PROFILE') == 'hosted-preview':
+            from claims_triage.hosted.storage import HostedLedger
+            ledger = HostedLedger()
+        else:
+            ledger=BudgetLedger(os.getenv('CLAIMS_BUDGET_DB','.cache/models/budget.sqlite3'))
     except Exception:
         raise RouteError('configuration') from None
     return ModelRouter(catalog,ledger)

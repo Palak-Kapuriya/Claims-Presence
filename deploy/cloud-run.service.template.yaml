@@ -1,0 +1,51 @@
+# TEMPLATE ONLY. Do not apply before owner provisioning/migration approval.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: claims-presence-api
+  labels:
+    cloud.googleapis.com/location: australia-southeast1
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '1'
+        run.googleapis.com/cpu-throttling: 'true'
+    spec:
+      serviceAccountName: claims-preview-runtime@claims-presence-demo.iam.gserviceaccount.com
+      containerConcurrency: 2
+      timeoutSeconds: 300
+      containers:
+        - image: australia-southeast1-docker.pkg.dev/claims-presence-demo/claims-preview/backend:REPLACE_WITH_APPROVED_COMMIT
+          ports: [{containerPort: 8000}]
+          resources:
+            limits: {cpu: '1', memory: 2Gi}
+          startupProbe:
+            httpGet: {path: /health/startup, port: 8000}
+            timeoutSeconds: 3
+            periodSeconds: 10
+            failureThreshold: 24
+          livenessProbe:
+            httpGet: {path: /health/live, port: 8000}
+            timeoutSeconds: 3
+            periodSeconds: 30
+          env:
+            - {name: CLAIMS_DEPLOYMENT_PROFILE, value: hosted-preview}
+            - {name: CLAIMS_FIREBASE_PROJECT, value: claims-presence-demo}
+            - {name: CLAIMS_FIRESTORE_DOCUMENT, value: claims_previews/sprint16}
+            - {name: CLAIMS_HOSTED_FRONTEND_ORIGIN, value: 'https://REPLACE_NEW_PROJECT.vercel.app'}
+            - {name: CLAIMS_HOSTED_API_ORIGIN, value: 'https://REPLACE_CANONICAL_SERVICE.run.app'}
+            - {name: CLAIMS_HOSTED_ALLOWED_UIDS, value: 'REPLACE_WITH_JSON_UID_LIST'}
+            - {name: CLAIMS_DEMO_AUTH, value: 'false'}
+            - {name: CLAIMS_LOCAL_REVIEW_DEMO, value: 'false'}
+            - {name: CLAIMS_EXTRACTOR, value: deterministic}
+            - {name: CLAIMS_ENABLE_LIVE_EXTRACTION, value: 'false'}
+            - {name: POLICY_ANALYSIS_MODE, value: deterministic}
+            - {name: POLICY_ENABLE_LIVE_ANALYSIS, value: 'false'}
+            - {name: CLAIMS_MODEL_CATALOG, value: '{}'}
+            - {name: CLAIMS_MAX_CONCURRENCY, value: '2'}
+            - {name: CLAIMS_REQUEST_TIMEOUT, value: '240'}
+# No allUsers IAM policy is applied here. Initial service must require IAM invoker.

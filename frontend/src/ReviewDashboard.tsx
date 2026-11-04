@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {demoSession} from './session';
 type Question = {id:string;text:string;category:string;reason:string;supporting_references:string[];verification_action:string;priority:string;status:string};
 export type Brief = {claim_id:string;synthetic_customer_id:string|null;incident_category:string;review_status:string;review_priority:string;priority_rule_ids:string[];neutral_summary:string;declared_fact_references:string[];document_fact_references:string[];verified_policy_evidence:{evidence_id:string;quote:string;page:number;document_title:string;edition:string;source_url:string}[];policy_applicability_limitations:string[];history_availability:string;history_summary:string;review_signals:{code:string;explanation:string;references:{origin:string;ref:string}[]}[];missing_information:string[];contradictions:string[];reviewer_questions:Question[];recommended_verification_steps:string[];agent_statuses:Record<string,string>;provenance:{ref:string;origin:string;summary:string;state:string}[];uncertainty_and_limitations:string[];decision:'not_made';human_review_required:true};
-type Progress={status:string;notes:string;answered_question_ids:string[];acknowledged_evidence_refs:string[]};
+type Progress={version?:number;storage?:string;status:string;notes:string;answered_question_ids:string[];acknowledged_evidence_refs:string[]};
 const items=(values:string[]) => <ul>{values.map((v,i)=><li key={i}>{v}</li>)}</ul>;
 export function ReviewDashboard({brief,base}:{brief:Brief;base:string}) {
  const [progress,setProgress]=useState<Progress|null>(null); const [message,setMessage]=useState('Local demonstration workflow is disabled or unavailable. Source evidence remains visible.');
@@ -13,10 +13,10 @@ export function ReviewDashboard({brief,base}:{brief:Brief;base:string}) {
   const current=++epoch.current;const version=demoSession.version;session.current=version;
   const abort=new AbortController();active.current=abort;setProgress(null);savingNow.current=false;setSaving(false);
   setMessage('Loading authenticated local review progress.');
-  void fetch(`${base}/api/v1/claims/${encodeURIComponent(brief.claim_id)}/review`,{headers:demoSession.headers(),signal:abort.signal}).then(async r=>{
+  void fetch(`${base}/api/v1/claims/${encodeURIComponent(brief.claim_id)}/review`,{redirect:'error',headers:demoSession.headers(),signal:abort.signal}).then(async r=>{
    if(!r.ok)throw Error(`Review access denied or unavailable (${r.status}).`);
    const value=await r.json() as Progress;
-   if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted){setProgress(value);setMessage('Local demonstration only: authenticated synthetic reviewer; all progress is lost on restart.');}
+   if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted){setProgress(value);setMessage(value.storage==='durable_firestore_preview'?'Synthetic preview: progress is stored durably.':'Local demonstration only: authenticated synthetic reviewer; all progress is lost on restart.');}
   }).catch(e=>{if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted)setMessage(e instanceof Error?e.message:'Review unavailable.');});
   return()=>{epoch.current++;abort.abort();active.current?.abort();};
  },[base,brief.claim_id]);
@@ -26,10 +26,10 @@ export function ReviewDashboard({brief,base}:{brief:Brief;base:string}) {
   const current=epoch.current;const version=demoSession.version;const claimId=brief.claim_id;
   active.current?.abort();const abort=new AbortController();active.current=abort;
   try{
-   const r=await fetch(`${base}/api/v1/claims/${encodeURIComponent(claimId)}/review`,{method:'PATCH',headers:{...demoSession.headers(),'Content-Type':'application/json'},signal:abort.signal,body:JSON.stringify({status,notes:progress.notes,answered_question_ids:progress.answered_question_ids,acknowledged_evidence_refs:progress.acknowledged_evidence_refs})});
+   const r=await fetch(`${base}/api/v1/claims/${encodeURIComponent(claimId)}/review`,{redirect:'error',method:'PATCH',headers:{...demoSession.headers(),'Content-Type':'application/json',...(progress.version===undefined?{}:{'If-Match':String(progress.version)})},signal:abort.signal,body:JSON.stringify({status,notes:progress.notes,answered_question_ids:progress.answered_question_ids,acknowledged_evidence_refs:progress.acknowledged_evidence_refs})});
    if(!r.ok)throw Error(`Review update failed (${r.status}).`);
    const value=await r.json() as Progress;
-   if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted){setProgress(value);setMessage('Demonstration progress saved in memory; no insurance decision was made.');}
+   if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted){setProgress(value);setMessage(value.storage==='durable_firestore_preview'?'Preview progress saved durably; no insurance decision was made.':'Demonstration progress saved in memory; no insurance decision was made.');}
   }catch(e){if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted)setMessage(e instanceof Error?e.message:'Review update unavailable');}
   finally{if(current===epoch.current&&version===demoSession.version&&!abort.signal.aborted){savingNow.current=false;setSaving(false);}}
  }

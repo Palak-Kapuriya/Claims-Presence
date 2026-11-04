@@ -16,4 +16,4 @@ USER 10001:10001
 EXPOSE 8000
 STOPSIGNAL SIGTERM
 HEALTHCHECK --interval=30s --timeout=3s --start-period=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"
-CMD ["python", "-m", "uvicorn", "claims_triage.main:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1", "--limit-concurrency", "12", "--timeout-keep-alive", "5", "--timeout-graceful-shutdown", "120", "--no-access-log"]
+CMD ["python", "-m", "claims_triage.server"]

@@ -45,9 +45,12 @@ def signing_secret():
     return secret
 
 def demo_enabled():
-    return os.getenv('CLAIMS_DEMO_AUTH') == 'true' and os.getenv('CLAIMS_ENV') == 'local'
+    return os.getenv('CLAIMS_DEPLOYMENT_PROFILE') != 'hosted-preview' and os.getenv('CLAIMS_DEMO_AUTH') == 'true' and os.getenv('CLAIMS_ENV') == 'local'
 
 def local_identity(request: Request):
+    from claims_triage.hosted.config import enabled
+    if enabled():
+        return  # Hosted authentication below always verifies real issuer/key/audience.
     if not demo_enabled():
         raise HTTPException(503, 'demo_identity_unavailable')
     if request.client is None or request.client.host not in {'127.0.0.1', '::1'}:
@@ -68,6 +71,14 @@ def issue_token(subject: str, lifetime: int = 900):
 
 bearer = HTTPBearer(auto_error=False)
 def authenticate(request: Request, credentials: HTTPAuthorizationCredentials | None = Depends(bearer), _=Depends(local_identity)):
+    from claims_triage.hosted.config import enabled
+    if enabled():
+        from claims_triage.hosted.auth import identity
+        if credentials is None or credentials.scheme.lower() != 'bearer':
+            raise HTTPException(401, 'authentication_required')
+        person = identity(credentials.credentials)
+        request.state.subject = person.subject
+        return person
     try:
         if credentials is None or credentials.scheme.lower() != 'bearer' or len(credentials.credentials) > 4096:
             raise ValueError()
@@ -88,6 +99,11 @@ def authenticate(request: Request, credentials: HTTPAuthorizationCredentials | N
         raise HTTPException(401, 'authentication_required', headers={'WWW-Authenticate': 'Bearer'}) from None
 
 def permitted(identity: Identity, action: str, claim_id: str | None = None):
+    from claims_triage.hosted.config import enabled
+    if enabled():
+        from claims_triage.hosted.storage import repository
+        from claims_triage.hosted.service import allowed
+        return allowed(repository().read(), identity.subject, action, claim_id)
     current = IDENTITIES.get(identity.subject)
     if current != identity or not identity.active or action not in PERMISSIONS.get(identity.role, ()):
         return False

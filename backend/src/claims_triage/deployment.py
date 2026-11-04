@@ -16,7 +16,7 @@ class DeploymentSettings(BaseModel):
     model_config = ConfigDict(frozen=True, extra='forbid')
     profile: str = 'development'
     max_concurrency: int = Field(default=2, ge=1, le=4)
-    request_timeout: float = Field(default=90, gt=0, le=120)
+    request_timeout: float = Field(default=90, gt=0, le=240)
     probe_interval: float = Field(default=30, ge=10, le=120)
     budget_db: Path = Path('.cache/models/budget.sqlite3')
 
@@ -31,12 +31,24 @@ def settings():
             max_concurrency=os.getenv('CLAIMS_MAX_CONCURRENCY', '2'),
             request_timeout=os.getenv('CLAIMS_REQUEST_TIMEOUT', '90'),
             budget_db=os.getenv('CLAIMS_BUDGET_DB', '.cache/models/budget.sqlite3'))
-        if result.profile not in {'development', 'controlled-local'}:
+        if result.profile not in {'development', 'controlled-local', 'hosted-preview'}:
+            raise ValueError()
+        if result.profile != 'hosted-preview' and result.request_timeout > 120:
             raise ValueError()
         from rag.relevance import retrieval_settings
         retrieval_settings()
         from claims_triage.model_runtime.router import Catalog
         catalog = Catalog.model_validate_json(os.getenv('CLAIMS_MODEL_CATALOG', '{}'))
+        if result.profile == 'hosted-preview':
+            from claims_triage.hosted.config import config as hosted_config
+            hosted_config()
+            required = {'CLAIMS_DEMO_AUTH': 'false', 'CLAIMS_LOCAL_REVIEW_DEMO': 'false',
+                'CLAIMS_EXTRACTOR': 'deterministic', 'CLAIMS_ENABLE_LIVE_EXTRACTION': 'false',
+                'POLICY_ANALYSIS_MODE': 'deterministic', 'POLICY_ENABLE_LIVE_ANALYSIS': 'false'}
+            if (any(os.getenv(k) != v for k,v in required.items()) or catalog.models
+                    or catalog.routes or catalog.allowlist or os.getenv('CLAIMS_DEMO_JWT_SECRET')
+                    or os.getenv('FIRESTORE_EMULATOR_HOST') or result.max_concurrency > 2):
+                raise ValueError()
         if result.profile == 'controlled-local':
             from claims_triage.security import signing_secret
             signing_secret()
@@ -113,12 +125,16 @@ class Readiness:
         from claims_triage.mcp_tools.client import local_gateway
         checks = {k: v for k, v in self.checks.items() if k.endswith('_artifacts')}
         try:
-            # Read-only short connection: probes cannot initialize or repair accounting.
-            from claims_triage.model_runtime.ledger import accounting_snapshot, CEILING
-            with sqlite3.connect(self.config.budget_db.resolve().as_uri()+'?mode=ro', uri=True, timeout=.2) as db:
-                accounting_snapshot(db, CEILING)
-            with tempfile.TemporaryFile(dir=self.config.budget_db.parent) as handle:
-                handle.write(b'write-probe')
+            if self.config.profile == 'hosted-preview':
+                from claims_triage.hosted.storage import repository
+                await asyncio.to_thread(repository().read)
+            else:
+                # Read-only short connection: probes cannot initialize or repair accounting.
+                from claims_triage.model_runtime.ledger import accounting_snapshot, CEILING
+                with sqlite3.connect(self.config.budget_db.resolve().as_uri()+'?mode=ro', uri=True, timeout=.2) as db:
+                    accounting_snapshot(db, CEILING)
+                with tempfile.TemporaryFile(dir=self.config.budget_db.parent) as handle:
+                    handle.write(b'write-probe')
             checks['budget'] = True
         except Exception:
             checks['budget'] = False
@@ -141,15 +157,22 @@ async def lifespan(app):
     config = settings()
     app.state.deployment = config
     app.state.readiness = readiness = Readiness(config)
-    if config.profile == 'controlled-local':
-        prepare_state(config)
+    if config.profile in {'controlled-local', 'hosted-preview'}:
+        if config.profile == 'controlled-local':
+            prepare_state(config)
+        else:
+            from claims_triage.hosted.storage import repository
+            try:
+                await asyncio.to_thread(repository().read)
+            except Exception:
+                raise ConfigurationError('hosted_durable_state_or_migration_unavailable') from None
         readiness.checks = await asyncio.to_thread(artifact_status)
         await readiness.refresh()
     async def periodic():
         while True:
             await asyncio.sleep(config.probe_interval)
             await readiness.refresh()
-    task = asyncio.create_task(periodic()) if config.profile == 'controlled-local' else None
+    task = asyncio.create_task(periodic()) if config.profile in {'controlled-local', 'hosted-preview'} else None
     try:
         yield
     finally:
