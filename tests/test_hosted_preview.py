@@ -297,3 +297,18 @@ def test_export_import_snapshot_preserves_bytes_and_refuses_overwrite(hosted,tmp
     original=target.read_bytes()
     with pytest.raises(FileExistsError):export(source,target)
     assert target.read_bytes()==original and source.read_bytes()==before
+
+
+def test_full_length_firebase_uid_can_review_and_be_managed(hosted,monkeypatch):
+    client,token,repo=hosted
+    uid='u'*128
+    def add(state):
+        row=deepcopy(state['identities']['test-reviewer-a']);row['subject']=uid
+        state['identities'][uid]=row
+    repo.transact(add)
+    monkeypatch.setenv('CLAIMS_HOSTED_ALLOWED_UIDS',json.dumps(['test-reviewer-a','test-reviewer-b','test-reviewer-c','test-admin',uid]))
+    assert client.patch('/api/v1/demo/identities',headers=headers(token('test-admin')),json={'subject':uid,'active':True}).status_code==200
+    r=client.post('/api/v1/claims/triage',headers=headers(token(uid)),json={'claim_id':'SYN-001','insurance_type':'travel','state':'NSW','incident_description':'Synthetic full UID review','claimed_amount_aud':100})
+    assert r.status_code==200
+    progress=client.patch('/api/v1/claims/SYN-001/review',headers={**headers(token(uid)),'If-Match':'0'},json={'status':'in_review'})
+    assert progress.status_code==200 and progress.json()['reviewer_identity']==uid

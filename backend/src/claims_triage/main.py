@@ -216,7 +216,7 @@ from claims_triage.security import permitted
 
 class AssignmentUpdate(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    subject: str = Field(max_length=100)
+    subject: str = Field(max_length=128)
     claim_id: str = Field(max_length=100)
     assigned: bool
 
@@ -238,7 +238,7 @@ def assignment_update(update: AssignmentUpdate, request: Request, identity: Iden
 
 class IdentityUpdate(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    subject: str = Field(max_length=100)
+    subject: str = Field(max_length=128)
     active: bool
 
 @app.patch('/api/v1/demo/identities')

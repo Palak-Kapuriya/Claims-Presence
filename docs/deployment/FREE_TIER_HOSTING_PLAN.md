@@ -30,6 +30,17 @@ Branch: `build/free-cloud-deployment`. Preserve existing Vercel production proje
 6. Add integration, negative security, restart, recovery, real-browser and container tests. Verify all five agents, real MCP, degraded policy abstention, no decision, no paid calls. Require independent audit and full Sprint 16 regression suite.
 7. Deploy to **new** isolated preview resources only after owner authorizes provisioning, domain exposure and any potential cost. Smoke test from a phone and verify existing production remains unchanged.
 
-## Current status
+## Original proposal status
 
 Planning branch created. No hosted backend, cloud VM, database, secrets or new Vercel project provisioned. No public deployment performed. This plan is not an implementation or security certification.
+
+## Implementation update
+
+The subsequent owner request selected Cloud Run rather than the original VM
+proposal. `hosted-preview` is now implemented on this branch with Firebase ID-token
+verification, transactional Firestore state/accounting, a separate hosted frontend,
+Cloud Run PORT support and deterministic local verification. No Cloud SQL is needed.
+Read [exact deployment steps](CLOUD_RUN_VERCEL.md), [security evidence](SECURITY_VERIFICATION.md)
+and [cost review](COST_REVIEW.md). Cloud resources, identity configuration, approved
+accounting migration and a new Vercel project still require owner action/approval.
+No live deployment or production configuration change is implied by the local tests.

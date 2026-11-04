@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-05 Australia/Sydney",
+  "baseline_commit": "547a4057179b7cb5b0dc453b7c74026ca548823f",
+  "retained_plan_commit": "1536a9c21c24613e3e018878269097e4ffb0039b",
+  "backend": {
+    "command": ".venv/bin/python -m pytest tests -q -ra",
+    "exit_code": 0,
+    "passed": 728,
+    "skipped": 25,
+    "failed": 0,
+    "new_hosted_cases": 29
+  },
+  "frontend": {
+    "command": "npm run test:frontend; npx tsc --noEmit; npm run build",
+    "named_tests_passed": 11,
+    "test_exit_code": 0,
+    "typescript_exit_code": 0,
+    "build_exit_code": 0
+  },
+  "docker": {
+    "command": "docker build -f deploy/backend.Dockerfile -t claims-cloud-preview:test . (configured CA secret)",
+    "exit_code": 0,
+    "port_binding_test": "0.0.0.0 with PORT=18000",
+    "unconfigured_hosted_startup": "refused_without_ADC_or_approved_state"
+  },
+  "hosted_browser": {
+    "command": "python scripts/cloud_preview_smoke.py",
+    "exit_code": 0,
+    "scenarios_passed": 3,
+    "external_services_mocked": [
+      "Firebase REST/signing-key source",
+      "Firestore",
+      "HTTPS edge transport"
+    ],
+    "real_components": [
+      "production image entrypoint",
+      "FastAPI parser",
+      "all five graph results",
+      "stdio MCP",
+      "browser UI",
+      "container recreation"
+    ],
+    "actual_cloud_deployment": false
+  },
+  "controlled_local": {
+    "browser_exit_code": 0,
+    "compose_exit_code": 0,
+    "named_budget_volumes_retained": true
+  },
+  "dependencies": {
+    "pip_check_exit_code": 0,
+    "lock_check_exit_code": 0,
+    "dev_pins": 86,
+    "runtime_pins": 77,
+    "pypi_audit_exit_code": 0,
+    "pypi_dependencies_checked": 86,
+    "pypi_vulnerabilities_reported": 0,
+    "npm_audit_exit_code": 0,
+    "npm_vulnerabilities_reported": 0,
+    "limitation": "Point-in-time advisory results, not a vulnerability-free guarantee"
+  },
+  "provider_calls": 0,
+  "paid_application_api_spend_usd": "0",
+  "provisioned_resources": [],
+  "cloud_live_validation": "not_run_no_authorized_resources_or_configuration",
+  "blockers": [
+    "Owner-approved Firestore/Firebase/Cloud Build/Artifact Registry/IAM/Vercel provisioning",
+    "Authoritative accounting continuity investigation, approved snapshot and create-only migration",
+    "Real Firebase UID roster, ADC/rules/IAM and exact HTTPS origins",
+    "IAM-private Cloud Run cannot directly accept Firebase browser tokens; separate invoker approval or BFF required",
+    "Genuine registered Chubb/PDS/index/pinned MiniLM absent"
+  ]
+}

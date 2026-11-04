@@ -25,6 +25,17 @@ The default path makes **zero paid provider calls**. Exact registered Chubb
 PDS/index/pinned MiniLM artifacts are currently absent; genuine retrieval quality
 and full policy readiness remain **unvalidated**. Synthetic tests do not replace them.
 
+## Separate hosted preview
+
+The `build/free-cloud-deployment` branch adds an explicitly selected hosted profile
+for Cloud Run and a **new** Vercel project. It uses Firebase OIDC, durable Firestore
+state and approved accounting migration; local demo protections remain intact.
+See [deployment settings and blockers](docs/deployment/CLOUD_RUN_VERCEL.md),
+[security verification](docs/deployment/SECURITY_VERIFICATION.md) and
+[cost review](docs/deployment/COST_REVIEW.md). No cloud resources or existing
+production settings were changed. Do not deploy before required provisioning,
+identity/ADC settings, exact origins and accounting continuity are approved.
+
 ## Quick start
 
 Use the existing isolated checkout. Requirements: Python3.12+, Node22.12+ (tested
@@ -134,8 +145,8 @@ on. Smoke teardown retains its separate named budget volume.
 - [Historical Sprint15 report](docs/sprint15/final-report.md) and
   [exercise verification](docs/learning/SPRINT_15_EXERCISE_SOLUTIONS.md)
 
-Known boundaries: local synthetic issuer rather than production OIDC; process-local
-review progress; no OCR/evidence authenticity; missing genuine policy/model corpus;
+Known boundaries: the controlled-local profile uses a synthetic issuer and process-local
+review progress; hosted-preview requires configured Firebase OIDC, durable state and approved migration; no OCR/evidence authenticity; missing genuine policy/model corpus;
 no production tenant isolation, disaster recovery certification or public deployment.
 Dependency advisory results are point-in-time checks, not a vulnerability-free guarantee.
 Historical evaluation reports remain unchanged. Release candidate means reviewed

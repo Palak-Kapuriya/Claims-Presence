@@ -1,0 +1,35 @@
+{
+  "boundary": "local_cloud_run_image_real_chromium_graph_stdio_mcp_mocked_external_services",
+  "external_services_mocked": [
+    "Firebase REST sign-in and signing keys",
+    "Firestore transactional persistence"
+  ],
+  "actual_cloud_deployment": false,
+  "provider_calls": 0,
+  "unconfigured_production_startup": "refused_without_ADC_or_approved_migration",
+  "scenarios": [
+    {
+      "scenario": "baggage",
+      "hosted_login_upload_selection_triage_review_logout": "passed",
+      "verified_citations": 0
+    },
+    {
+      "scenario": "missing",
+      "hosted_login_upload_selection_triage_review_logout": "passed",
+      "verified_citations": 0
+    },
+    {
+      "scenario": "injection",
+      "hosted_login_upload_selection_triage_review_logout": "passed",
+      "verified_citations": 0
+    }
+  ],
+  "port_binding": "0.0.0.0:$PORT=18000",
+  "startup": "200",
+  "readiness": "503_missing_policy",
+  "real_mcp": "passed",
+  "all_five_agents": "passed",
+  "container_recreation": "review_audit_assignments_accounting_preserved_in_mock_external_store",
+  "retained_fixture_volume": "claims-hosted-fixture-state-1793799785",
+  "graceful_shutdown": "passed"
+}

@@ -173,3 +173,16 @@ Compose checks before finalizing; report genuine-source skips honestly. See
 docs/sprint16 for fresh bugs, independent reviews, actual results and release limits.
 Do not merge, publish a GitHub release, deploy publicly or start another sprint
 without a separate request.
+
+
+The owner explicitly authorized hosted-preview implementation on
+build/free-cloud-deployment, based on Sprint16 547a405. Preserve the local profiles
+and existing production/Vercel projects. Hosted uses verified Firebase RS256 identity,
+server UID allowlist + durable role/object scope, exact HTTPS origins and Firestore
+transactional state. No synthetic token issuer, proxy-header bypass, model dispatch
+or automatic accounting initializer is allowed. All business mutations and their
+audit event must commit atomically. Missing/corrupt/unapproved accounting fails
+closed; never reset/replace active state to permit hosting. Tests may mock external
+services only through test fixtures not shipped or enabled by production flags.
+Cloud Run/Firestore/Firebase/Vercel provisioning, billing changes, ledger migration
+and public invoker grants require separate owner approval. See docs/deployment.
