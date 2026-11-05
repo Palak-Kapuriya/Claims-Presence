@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import signal
 import subprocess
 import sys
@@ -90,13 +91,23 @@ def main():
         parser.error('--without-corpus requires --container for an isolated empty corpus mount')
     os.chdir(ROOT)
     env = {k: v for k, v in os.environ.items() if k not in {'OPENAI_API_KEY','DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'}}
+    # Compose Bake requests a host CA file entitlement on newer runners; use
+    # the standard Compose builder for this local-only smoke test.
+    env['COMPOSE_BAKE'] = 'false'
     env.update(CLAIMS_ENV='local', CLAIMS_DEMO_AUTH='true', CLAIMS_DEMO_TOKEN_CLI='true',
         CLAIMS_LOCAL_REVIEW_DEMO='true', CLAIMS_DEPLOYMENT_PROFILE='controlled-local',
         CLAIMS_DEMO_JWT_SECRET=secrets.token_urlsafe(48), CLAIMS_EXTRACTOR='deterministic',
         CLAIMS_ENABLE_LIVE_EXTRACTION='false', POLICY_ANALYSIS_MODE='deterministic',
         POLICY_ENABLE_LIVE_ANALYSIS='false', CLAIMS_MODEL_CATALOG='{}')
     os.environ.update({k: v for k, v in env.items() if k.startswith(('CLAIMS_', 'POLICY_'))})
-    with tempfile.TemporaryDirectory(prefix='claims-smoke-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='claims-smoke-', dir=ROOT) as temporary:
+        # Keep the BuildKit secret source inside the build context. Newer
+        # Compose/Bake versions reject reading arbitrary host paths.
+        source_ca = Path(os.environ.get('CODEX_PROXY_CERT', '/etc/ssl/certs/ca-certificates.crt'))
+        if source_ca.is_file():
+            local_ca = Path(temporary) / 'proxy-ca.crt'
+            shutil.copyfile(source_ca, local_ca)
+            env['CODEX_PROXY_CERT'] = str(local_ca)
         server_log = Path(temporary)/'server.log'
         log_handle = None
         if args.without_corpus:
