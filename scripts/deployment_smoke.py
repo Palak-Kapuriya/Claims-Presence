@@ -90,7 +90,10 @@ def main():
         parser.error('--without-corpus requires --container for an isolated empty corpus mount')
     os.chdir(ROOT)
     env = {k: v for k, v in os.environ.items() if k not in {'OPENAI_API_KEY','DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'}}
-    # Compose Bake requests a host CA file entitlement on newer runners; use\n    # the standard Compose builder for this local-only smoke test.\n    env['COMPOSE_BAKE'] = 'false'\n    env.update(CLAIMS_ENV='local', CLAIMS_DEMO_AUTH='true', CLAIMS_DEMO_TOKEN_CLI='true',
+    # Compose Bake requests a host CA file entitlement on newer runners; use
+    # the standard Compose builder for this local-only smoke test.
+    env['COMPOSE_BAKE'] = 'false'
+    env.update(CLAIMS_ENV='local', CLAIMS_DEMO_AUTH='true', CLAIMS_DEMO_TOKEN_CLI='true',
         CLAIMS_LOCAL_REVIEW_DEMO='true', CLAIMS_DEPLOYMENT_PROFILE='controlled-local',
         CLAIMS_DEMO_JWT_SECRET=secrets.token_urlsafe(48), CLAIMS_EXTRACTOR='deterministic',
         CLAIMS_ENABLE_LIVE_EXTRACTION='false', POLICY_ANALYSIS_MODE='deterministic',
